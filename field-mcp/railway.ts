@@ -14,11 +14,33 @@ registerCameraTools(server);
 registerAttendanceTool(server);
 const attendance = createAttendanceHandler({ assets: attendanceAssets });
 
+async function cameraDemo(request: Request) {
+  const headers = { "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" };
+  if (request.method !== "GET") return new Response(null, { status: 405, headers });
+
+  const url = new URL(request.url);
+  const cameraId = url.searchParams.get("camera_id");
+  const tool = cameraId === null ? {
+    name: "find_nyc_cameras",
+    arguments: { center: { latitude: 40.7505, longitude: -73.9934 }, limit: 3 },
+  } : { name: "get_nyc_camera_frame", arguments: { camera_id: cameraId } };
+
+  // The local HTML demo can invoke these two public camera tools without a browser preflight.
+  const response = await server.fetch(new Request(new URL("/mcp", url), {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: tool }),
+  }));
+  const type = response.headers.get("Content-Type") ?? "application/json";
+  return new Response(response.body, { status: response.status, headers: { ...headers, "Content-Type": type } });
+}
+
 Bun.serve({
   port: Number(Bun.env.PORT || 8080),
   idleTimeout: 90,
   async fetch(request: Request) {
     const path = new URL(request.url).pathname;
+    if (path === "/api/camera-demo") return cameraDemo(request);
     const attendanceResponse = await attendance(request);
     if (attendanceResponse) return attendanceResponse;
     if (["/", "/slides", "/slides/"].includes(path) && (request.method === "GET" || request.method === "HEAD")) {
