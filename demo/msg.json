@@ -1573,6 +1573,19 @@
       "wait_upper_bound_exclusive_minutes": null,
       "access_without_ticket": null,
       "source": "https://www.legendsbarnyc.com/about-us"
+    },
+    {
+      "observed_at": "2026-12-05T18:41:07.409Z",
+      "venue": "Mustang Harry's",
+      "phase": "during_game",
+      "staff_estimate_minutes": null,
+      "staff_estimate_range_minutes": null,
+      "note": "36-second call completed. No audible staff answer captured.",
+      "response": null,
+      "wait_minutes": null,
+      "wait_upper_bound_exclusive_minutes": null,
+      "access_without_ticket": null,
+      "source": "https://www.mustangharrys.com/contact/"
     }
   ],
   "venue_desks": [
