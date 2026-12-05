@@ -1,10 +1,10 @@
-# NYC Field MCP
+# Kenny
 
 **Give a trader an agent that can go check.**
 
 At the December 5, 2026 Agentic Finance Hack in New York, we asked whether nearby bars quoted longer waits after the St. John’s game at Madison Square Garden. Neon, our phone agent, used AgentPhone and Gemini Hydrogen to ask hosts directly. At 12:58 p.m. ET, The Keg Room reported **no wait for two**. At 2:39 p.m. ET, the same bar quoted **10–15 minutes**. A trader can open the two observations, see the question and compare the answers. [Inspect the MSG evidence](https://github.com/msmalls54/nyc-field-mcp/blob/field-data/demo/msg.json)
 
-Field MCP gives agents a phone, street cameras and a way to commission a local runner. We built it for the event’s **Markets & Trading** and **Agentic Payments** tracks. An agent can collect fresh evidence for a research question. A buyer can specify what counts as delivery, check research permission and settle the agreed price. [Hackathon brief](https://luma.com/financehack) · [Open the system map](https://nyc-field-production.up.railway.app/) · [Connect an MCP client](field-mcp/README.md)
+Kenny is an alternative-data MCP that gives agents a phone, street cameras and a way to commission a local runner. We built it for the event’s **Markets & Trading** and **Agentic Payments** tracks. An agent can collect fresh evidence for a research question. A buyer can specify what counts as delivery, check research permission and settle the agreed price. [Hackathon brief](https://luma.com/financehack) · [Open the system map](https://nyc-field-production.up.railway.app/) · [Connect an MCP client](field-mcp/README.md)
 
 ## What the agent found at MSG
 
@@ -30,7 +30,7 @@ The two MSG runners each received a **$5 Stripe sandbox customer-balance credit*
 
 ```mermaid
 flowchart LR
-    T[Trader asks a question] --> M[Field MCP]
+    T[Trader asks a question] --> M[Kenny MCP]
     M --> C[Check a camera]
     M --> V[Call a venue]
     M --> R[Commission a runner]
@@ -109,6 +109,6 @@ curl -fsSL 'https://raw.githubusercontent.com/msmalls54/nyc-field-mcp/field-data
 
 ## Run the MCP
 
-The [Field MCP README](field-mcp/README.md) covers local setup and the [public Railway endpoint](https://nyc-field-production.up.railway.app/mcp). It supplies live public camera and station tools. Credentials for the phone, payment and private MongoDB integrations live in the operator environment.
+The [Kenny setup guide](field-mcp/README.md) covers local setup and the [public Railway endpoint](https://nyc-field-production.up.railway.app/mcp). It supplies live public camera and station tools. Credentials for the phone, payment and private MongoDB integrations live in the operator environment.
 
 The operator's MongoDB database is `nyc_field`. It holds the underlying evidence and the exact UI payload in `interface_snapshots`, keyed by the SHA-256 of the exported JSON. The operator can run `node field-mcp/interface-feed.js --github` after a collection round to archive and publish the current payload. The local SMS/voice service and its private runtime are separate from this repository.

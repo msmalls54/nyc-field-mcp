@@ -3,7 +3,7 @@ import { registerCitiBikeTools, getCitiBikeObservation, readCitiBikeStation } fr
 import { registerDelphiTool } from "./delphi.js";
 import { registerCameraTools } from "./cameras.js";
 
-const server = new MCPServer({ name: "nyc-field", title: "NYC Field Observations", version: "0.1.0" });
+const server = new MCPServer({ name: "nyc-field", title: "Kenny", version: "0.1.0" });
 registerCitiBikeTools(server);
 registerDelphiTool(server);
 registerCameraTools(server);
