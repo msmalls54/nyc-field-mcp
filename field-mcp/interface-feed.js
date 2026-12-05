@@ -49,7 +49,8 @@ async function buildFeed() {
     game:topic("msg_game").map(r=>project(r,["observed_at","phase","period","clock","scores","source"])),
     camera_samples:cameraSamples,restaurants:phones("msg_restaurant"),venue_desks:phones("msg_venue_desk"),
     bike_stations:bikes.map(r=>project(r,["station_id","station_name","reported_at","fetched_at","available_bikes","available_docks","disabled_bikes","disabled_docks"])),
-    runner_receipts:topic("msg_runner").map(r=>project(r,["observed_at","phase","media_kind","verified_receipt","runner_reported_count","interval_seconds"])),
+    runner_receipts:topic("msg_runner").map(r=>({...project(r,["observed_at","phase","media_kind","verified_receipt","runner_reported_count","interval_seconds"]),
+      game_phase_at_receipt:r.game_context?.phase_at_receipt ?? null})),
     target:target ? {...project(target,["observed_at","full_frame_counts","sidewalk_person_candidates","store_entries","store_exits"]),review:target.review} : null,
     photos};
 }
