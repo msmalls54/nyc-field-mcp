@@ -4,12 +4,15 @@ NYC Field MCP gives a trader’s research agent a way to collect alternative dat
 
 | What the agent needs | How the field desk gets it |
 | --- | --- |
-| Eyes on a location | An MCP client can find a nearby NYC DOT camera, inspect its latest image, and run OpenCV to locate people and vehicles in that frame. |
-| An answer from a person | Neon uses the operator’s phone service to call a public business line. A host’s estimate can appear alongside the camera evidence with its own timestamp and source. |
-| A better view | The private MCP queues a task for an opt-in runner. Runners can speak or text with Neon and submit field photos or short videos. Private media stays with the operator. |
-| A purchase receipt | The buyer’s private MCP tool checks the delivered evidence and the runner’s permission to use it before making a Stripe sandbox purchase. The demo also records the amount owed to the runner. [Buyer and runner payment flow](field-mcp/BUYER.md) |
+| Eyes on a location | NYC DOT supplies street-camera stills. OpenCV detects people and vehicles in each frame. Gemini Hydrogen reviews the image and describes what the camera angle actually shows. |
+| An answer from a person | AgentPhone gives Neon a phone number for calls and texts. Gemini Hydrogen handles the business survey conversation. A host’s wait estimate gets its own timestamp and source. |
+| A better view | The private MCP queues a task for an opt-in runner. Luma carries the invitation when an event is used. Runners can send Neon a photo or short video. Primitive provides an email upload and confirmation channel during phone assignments. |
+| Evidence a buyer can check | MongoDB stores the observation history, camera photos and interface snapshots. Archil archives selected station readings and runner-approved summaries under a content hash that another agent can verify. |
+| A purchase receipt | After checking the evidence and the runner’s permission, the buyer tool makes a Stripe sandbox purchase. The runner demo records the amount owed. The phone rehearsal can also post a Stripe test credit and send a confirmation through Primitive. [Buyer and runner payment flow](field-mcp/BUYER.md) |
 
-An agent can connect over Streamable HTTP. The public Railway server exposes observation tools. The operator runs the private tools and the phone service. [System map](https://nyc-field-production.up.railway.app/) · [Connect an MCP client](field-mcp/README.md)
+The server uses `mcp-use` and exposes its public tools on Railway over Streamable HTTP. Any compatible agent can connect. The operator runs the private tools and the phone service. [System map](https://nyc-field-production.up.railway.app/) · [Connect an MCP client](field-mcp/README.md)
+
+**Trading context is optional.** Neon can look up holdings through the operator’s Alpaca paper connection and read Kalshi quotes and settlement rules through a separate local market service. The public MCP can search Gensyn Delphi for open evidence bounties and their deadlines. A buyer can commission an observation directly through the private MCP, independently of those markets.
 
 ### Demo at Madison Square Garden
 
