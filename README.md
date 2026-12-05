@@ -1,6 +1,46 @@
 # NYC Field MCP
 
-NYC Field MCP gives a trader’s research agent a way to collect alternative data on demand. When the answer to a question is out on the street, the agent can check a camera or commission an observation from someone on the ground. Neon, the field desk’s phone agent, can call a business for a measurement. The buyer receives evidence with a time and source and can pay for it through Stripe.
+**Give a trader an agent that can go check.**
+
+A trader following Madison Square Garden can look up the final score. What happened at the bars around the arena after the buzzer? Field MCP gives a research agent three ways to find out. It can inspect a street camera, call a host, or pay a local runner for a photo or clip. A second agent can retrieve the evidence and see who observed what, where and when.
+
+**[Open the system map](https://nyc-field-production.up.railway.app/)** · **[Inspect the MSG evidence](https://github.com/msmalls54/nyc-field-mcp/blob/field-data/demo/msg.json)** · **[Connect an MCP client](field-mcp/README.md)**
+
+## What happened at the Garden
+
+During the St. John’s game, Neon called **16 restaurants and bars**. Six hosts reported **no wait for two**. One of those six was Tír na Nóg. On the postgame callback, its host said they could take tables again around **6:30–7 p.m.** and were taking no walk-ins. That was a change in seating availability at one venue. A trader can open both calls’ evidence and decide what weight to give it. [Field observations](https://github.com/msmalls54/nyc-field-mcp/blob/field-data/demo/msg.json)
+
+The street cameras answered a different question. They showed pedestrians at Seventh Avenue and West 32nd Street, where Penn Station and the Garden share a frontage. Two runners submitted **seven field receipts** from the area. Their photos and clips let the researcher inspect the scene from the sidewalk. Each runner received a **$5 Stripe sandbox credit** and a receipt. [Runner workflow](field-mcp/RUNNER.md)
+
+![OpenCV boxes around visible people and vehicles on the Seventh Avenue approach to MSG](demo/msg-seventh-and-32nd.jpg)
+
+*Seventh Avenue at West 32nd Street. NYC DOT frame retrieved December 5 at 2:22 p.m. ET. Each box marks a detection in this still.*
+
+## From a research question to a receipt
+
+1. **Ask for a measurement.** “How long would a walk-in party of two wait near MSG?” gives every host the same question.
+2. **Choose a source.** Use a camera for visible street activity, a phone for a host’s estimate, or a runner when the view is blocked.
+3. **Compare the evidence.** Match the restaurant or camera angle across observations. Keep each timestamp, source and unanswered question with the result.
+4. **Deliver it to a buyer.** In a separate buyer demo, the agent checked delivery and research permissions before completing an **$8 Stripe sandbox purchase**. [Buyer walkthrough](field-mcp/BUYER.md)
+
+```mermaid
+flowchart LR
+    A[Trader or buyer agent] --> M[Field MCP]
+    M --> C[Inspect a camera]
+    M --> V[Call a host]
+    M --> R[Commission a runner]
+    C --> E[Timestamped evidence]
+    V --> E
+    R --> E
+    E --> B[Buyer reviews delivery]
+    B --> P[Stripe settlement]
+```
+
+## A satellite question the same agent could ask
+
+**Historical example · proposed SkyFi connection.** On March 26, 2024, the *Dali* struck Baltimore’s Francis Scott Key Bridge. Maxar satellite imagery published that day showed the ship and the collapsed span. A trader researching freight disruption could ask **what obstruction was visible at the channel entrance and when it was observed**. [Contemporaneous report and Maxar image](https://news.usni.org/2024/03/26/coast-guard-heading-search-and-rescue-effort-after-container-ship-collapses-baltimore-bridge)
+
+With a SkyFi archive tool connected to Field MCP, an agent could search the same footprint before and after the collision, check acquisition times, resolution and cloud cover, then return suitable scene IDs, source attribution and permitted previews. A port authority notice would establish navigation restrictions. The imagery would document what was visible when the satellite passed. The published Maxar image establishes the historical example. Availability and licensing of a matching SkyFi scene would require an archive search. This is a proposed integration. The MSG demo used ground observations. [SkyFi archive API](https://app.skyfi.com/platform-api/docs)
 
 ## How we used the hackathon partners
 
@@ -32,10 +72,6 @@ These are proposed extensions for a production build. Each addresses a specific 
 - **NYC DOT and OpenCV** supply the street stills and object detections. **AgentPhone** gives Neon a number for calls, texts and runner media. **Luma** carried practice invitations. For the MSG session, Neon sent two assignments directly to the runners’ individual text threads. **Primitive** provides email uploads and receipt delivery. [Runner workflow](field-mcp/RUNNER.md)
 - **Stripe** makes the research purchase and runner compensation visible as separate transactions. The synthetic buyer completed an $8 sandbox purchase after evidence and research permission were available. For the MSG field session, each runner received a $5 Stripe sandbox customer-balance credit and a receipt. Live bank payouts remain future work. [Buyer settlement](field-mcp/BUYER.md)
 - **Alpaca paper and Kalshi** give Neon portfolio holdings and contract rules through separate operator connections. They help a trader decide what to investigate. A field observation can be useful before anyone decides to trade.
-
-### Demo at Madison Square Garden
-
-Ask whether nearby walk-in waits change after the game. Open the city-camera review, show the wide photo the runner supplied, then open the receipt for that field session. Finish with the host’s wait estimate and the time Neon called. The trader can see exactly who supplied each piece of evidence and when. The interface below reads the demo’s JSON feed.
 
 ## Build the interface
 
