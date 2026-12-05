@@ -257,6 +257,15 @@
         "slot": "2026-12-05T19:30:00.000Z",
         "status": "available",
         "width": 352
+      },
+      {
+        "captured_at": null,
+        "height": 240,
+        "photo_sha256": "a2ff406d98a5dd714e5e3dd23fae7970bb30c63b4e4bd7db4c08eefca66df5cf",
+        "retrieved_at": "2026-12-05T19:31:00.007Z",
+        "slot": "2026-12-05T19:31:00.000Z",
+        "status": "available",
+        "width": 352
       }
     ]
   },
@@ -417,6 +426,16 @@
         "ARIZ": "62"
       },
       "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401909745"
+    }
+  ],
+  "approach_traffic": [
+    {
+      "intersection": "7 Ave @ 32 St",
+      "previous_retrieved_at": "2026-12-05T19:22:12.040Z",
+      "retrieved_at": "2026-12-05T19:27:10.953Z",
+      "previous_visible_people": 2,
+      "visible_people": 2,
+      "change": 0
     }
   ],
   "camera_samples": [
