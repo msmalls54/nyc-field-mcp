@@ -33,7 +33,7 @@ At the December 5, 2026 Agentic Finance Hack in New York, we asked whether nearb
 
 We built Kenny for the event’s **Markets & Trading** and **Agentic Payments** tracks. A second agent bought those same two Keg Room observations for **$1 in the Stripe sandbox** after checking the delivery terms. [Purchase receipt](demo/keg-wait-receipt.json) · [Hackathon brief](https://luma.com/financehack) · [Open the system map](https://nyc-field-production.up.railway.app/) · [Connect an MCP client](field-mcp/README.md)
 
-Gemini called **16 restaurants and bars** during the game. Six hosts quoted no wait for a walk-in party of two. After the final, Gemini called seven restaurants back. The Keg Room gave the only numeric postgame wait. Tír na Nóg gave a seating availability update, two calls yielded no estimate, and three went unanswered. Two venue desks were tracked separately.
+Gemini called **16 restaurants and bars** during the game. Six hosts quoted no wait for a walk-in party of two. In its first round of callbacks after the final, Gemini called seven restaurants. The Keg Room gave the only numeric wait in that round. Tír na Nóg gave a seating availability update, two calls yielded no estimate, and three went unanswered. Two venue desks were tracked separately.
 
 | Measurement | During the game | After the game |
 | --- | --- | --- |
@@ -41,11 +41,13 @@ Gemini called **16 restaurants and bars** during the game. Six hosts quoted no w
 | Tír na Nóg · table for two | No wait | Staff said they could take tables again around 6:30–7 p.m. |
 | PENN 1 valet · time to retrieve a car | Under 10 minutes | About 20 minutes |
 
-![The Keg Room quoted zero minutes at 12:58 p.m. and 10–15 minutes at 2:39 p.m. Numeric waits came from six of 16 in-game calls and one of seven postgame callbacks.](demo/msg-waits-dec5.png)
+![The Keg Room quoted zero minutes at 12:58 p.m. and 10–15 minutes at 2:39 p.m. Numeric waits came from six of 16 in-game calls and one of seven first-round callbacks.](demo/msg-waits-dec5.png)
+
+At 3:37 p.m. ET, The Keg Room initially said the wait could exceed two hours, then checked and revised its estimate to about an hour without a guarantee. PENN 1 valet quoted five minutes to retrieve a car, following estimates of under ten minutes during the game and about 20 minutes just after it. The Penrose went to voicemail on the first comparison call and quoted about 35 minutes on the second. The Stumble Inn initially gave no estimate. On its callback, 20 minutes was audible and the start of the estimate was unclear. The field snapshot contains 40 venue and service calls. [Inspect the later call wave](https://github.com/msmalls54/nyc-field-mcp/blob/f014bf29884bf5da4a3fff3c2bbefcbb7438b014/demo/msg.json)
 
 **What did the ticket market show?** On December 3, Ticket Market Data reported 4,122 primary seats listed on Ticketmaster, starting at $58 including fees. The listing shows available inventory. Completed sales would require transaction records. ESPN reported attendance of 16,358, compared with 19,812 at each of two St. John's games at MSG in February 2025. The cheapest Hello Tickets listing, fees included, fell from $238 on October 6 to $72 on game day. These are listed prices, not completed sales. They fit the six in-game "no wait" quotes, but they don't measure the crowd on their own. [Ticket market snapshot](demo/msg-ticket-market.json)
 
-**How much weight should a trader give it?** The two calls establish a change in what one venue quoted. Numeric coverage was **6 of 16** in-game calls and **1 of 7** selected restaurant callbacks. The selection favors venues that answered earlier. A study of neighborhood demand needs repeated measurements across venues and comparable Saturdays.
+**How much weight should a trader give it?** The three Keg Room calls establish a change in what one venue quoted. Numeric coverage was **6 of 16** in-game calls and **1 of 7** restaurant calls in the first callback round. The selection favors venues that answered earlier. A study of neighborhood demand needs repeated measurements across venues and comparable Saturdays.
 
 **Baseline plan.** On Saturday, December 12, 2026, repeat the table-for-two question at the same seven venues at their December 5 call times, label that sample as preceding evening shows at both MSG venues, and repeat on a schedule-cleared Saturday and on later game days to test whether the difference recurs. [Arena calendar](https://msg.com/madison-square-garden) · [Theater event](https://www.msg.com/events-tickets/warriors-boxing-professional-boxing-infosys-theater-at-madison-square-garden-december-2026/3B0065568E6424E4)
 
@@ -107,6 +109,8 @@ python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
 Open [the starter data](http://127.0.0.1:8080/demo/msg.json). From a page on the same origin, use `fetch('/demo/msg.json').then(r => r.json())`. The committed snapshot includes both game phases and all seven runner receipts. It works offline. Sample photos are ready to render using `<img src={photo.data_url}>`.
+
+The [field watch dashboard](demo/index.html), contributed by [@jooozhu320-nyu](https://github.com/jooozhu320-nyu), visualizes a fixed snapshot of pedestrian detections, the score, Citi Bike dock availability and in-game restaurant calls. Open it at `http://127.0.0.1:8080/demo/` with internet access for Chart.js.
 
 During the December 5 watch, the desk publishes the latest shared snapshot to the public **field-data** branch. Refresh the local preview from the repository root.
 
