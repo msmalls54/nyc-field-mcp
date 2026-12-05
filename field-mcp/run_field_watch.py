@@ -25,6 +25,7 @@ def run_round():
     # Both tools use the same MCP process. Read the docks once OpenCV releases it.
     results.append(subprocess.run([sys.executable, str(HERE / "msg_bike_watch.py")]).returncode)
     results.append(subprocess.run([sys.executable, str(HERE / "msg_watch_timeline.py")]).returncode)
+    results.append(subprocess.run(["node", str(HERE / "msg-event-context.js")]).returncode)
     receipt = tool("sync_watch_evidence", {})["structuredContent"]
     print("MongoDB receipt:", receipt, flush=True)
     return int(any(results))

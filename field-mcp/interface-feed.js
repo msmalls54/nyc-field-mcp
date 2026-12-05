@@ -45,7 +45,13 @@ async function buildFeed() {
       kind:row.photo_kind,data_url:"data:image/jpeg;base64,"+Buffer.from(photo.bytes.buffer).toString("base64")});
   }
   const bikes = await db.collection("station_evidence").find({station_id:{$in:bikeIds},fetched_at:{$gte:day, $lt:"2026-12-06"}}).sort({fetched_at:1,_id:1}).toArray();
-  return {schema_version:1,event_id:"401909745",venue:"Madison Square Garden",timezone:"America/New_York",
+  const eventContext=await db.collection("event_context").findOne({_id:"401909745"},{projection:{_id:0}});
+  const approachWindow=await db.collection("approach_windows").findOne({_id:"401909745-seventh-32nd-late-game"});
+  const approachSamples=approachWindow ? await db.collection("approach_samples").find({window_id:approachWindow._id},
+    {projection:{_id:0,window_id:0}}).sort({slot:1}).toArray() : [];
+  return {schema_version:1,event_context:eventContext,approach_window:approachWindow ? {
+    ...project(approachWindow,["start","end_exclusive","interval_seconds","intersection","source"]),samples:approachSamples
+  } : null,event_id:"401909745",venue:"Madison Square Garden",timezone:"America/New_York",
     game:topic("msg_game").map(r=>project(r,["observed_at","phase","period","clock","scores","source"])),
     camera_samples:cameraSamples,restaurants:phones("msg_restaurant"),venue_desks:phones("msg_venue_desk"),
     bike_stations:bikes.map(r=>project(r,["station_id","station_name","reported_at","fetched_at","available_bikes","available_docks","disabled_bikes","disabled_docks"])),
