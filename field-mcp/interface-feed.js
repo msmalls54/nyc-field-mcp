@@ -32,7 +32,7 @@ async function buildFeed() {
     latest_dot_image:r.source
   }));
   const phones = name => topic(name).map(r=>({
-    ...project(r,["observed_at","venue","phase","staff_estimate_minutes","staff_estimate_range_minutes","note",
+    ...project(r,["observed_at","venue","phase","question","question_evidence","call_id","transcript_sha256","call_record_sha256","staff_estimate_minutes","staff_estimate_range_minutes","note",
       "staff_expected_walk_ins","staff_expectation_quote","response","wait_minutes","wait_upper_bound_exclusive_minutes","access_without_ticket"]),
     source:r.location_source ?? r.source
   }));
