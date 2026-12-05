@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "prepared_date": "2026-12-05",
+  "currency": "USD",
+  "company": "Kenny",
+  "market_estimates": [
+    {
+      "id": "investment_manager_alternative_data_spend",
+      "geography": "global",
+      "period_year": 2025,
+      "annual_usd": 2800000000,
+      "status": "published_estimate",
+      "publisher": "Neudata",
+      "published_date": "2026-02-25",
+      "source_url": "https://www.prnewswire.com/news-releases/ai-adoption-is-rising-but-alt-data-vendor-spend-hasnt-neudata-report-finds-302695960.html"
+    },
+    {
+      "id": "broad_alternative_data_market_credence",
+      "geography": "global",
+      "period_year": 2025,
+      "annual_usd": 6320000000,
+      "status": "published_estimate",
+      "publisher": "Credence Research",
+      "source_url": "https://www.prnewswire.com/news-releases/alternative-data-market-to-reach-usd-40-35-billion-by-2035-as-ai-developers-and-corporations-expand-data-buying-credence-research-finds-302915879.html"
+    },
+    {
+      "id": "broad_alternative_data_market_imarc",
+      "geography": "global",
+      "period_year": 2025,
+      "annual_usd": 12000000000,
+      "status": "published_estimate",
+      "publisher": "IMARC",
+      "source_url": "https://www.imarcgroup.com/alternative-data-market"
+    }
+  ],
+  "pricing_hypotheses": {
+    "field_assignment_usd": 25,
+    "hosted_mcp_per_desk_month_usd": 99,
+    "included_monthly_public_lookups": 1000,
+    "venue_wait_snapshot_per_desk_usd": 49,
+    "status": "illustrative_not_validated",
+    "source": "../README.md#how-kenny-can-earn-revenue"
+  },
+  "opportunity_scenarios": {
+    "status": "hypothetical_not_measured_tam_or_forecast",
+    "observations_per_location_year": 12,
+    "customer_price_per_observation_usd": 25,
+    "formula": "paid_locations * observations_per_location_year * customer_price_per_observation_usd",
+    "cases": [
+      { "paid_locations": 10000, "annual_observations": 120000, "annual_gross_billings_usd": 3000000 },
+      { "paid_locations": 100000, "annual_observations": 1200000, "annual_gross_billings_usd": 30000000 },
+      { "paid_locations": 1000000, "annual_observations": 12000000, "annual_gross_billings_usd": 300000000 }
+    ],
+    "notes": "Location counts are unvalidated. Gross billings include runner payments and delivery costs; retained revenue and profit are lower. These cases are alternatives, not additive."
+  },
+  "demo_dataset": {
+    "event_records": 3156,
+    "nba_games": 2543,
+    "college_games_and_sessions": 484,
+    "individual_concerts": 129,
+    "unknown_event_attendance": 510,
+    "separate_multi_show_concert_reports": 148,
+    "source": "./msg-attendance/msg_attendance.json",
+    "coverage": "partial_public_records"
+  },
+  "limitations": [
+    "Broad market estimates have different definitions and must not be added or averaged into Kenny's TAM.",
+    "A standalone TAM for smartphone field-evidence collection is not established.",
+    "Proposed prices are not validated customer willingness to pay or current paid ARR.",
+    "Public historical attendance does not establish exclusive dataset licensing rights."
+  ]
+}

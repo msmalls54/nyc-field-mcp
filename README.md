@@ -138,6 +138,10 @@ curl -fsSL 'https://raw.githubusercontent.com/msmalls54/nyc-field-mcp/field-data
 
 ## Historical MSG attendance
 
+Open the [attendance explorer](https://nyc-field-production.up.railway.app/attendance/) for date, NBA, college basketball and concert filters, source details, pagination, and filtered JSON/CSV downloads. The same page works in the repository preview at `/demo/msg-attendance/`. Filter URLs are shareable and preserve the current view.
+
+Agents can call the hosted MCP tool `query_msg_attendance` or use the paginated read-only API: `/api/msg-attendance?type=college_basketball&from=2025-01-01&to=2025-12-31&limit=25`. The API returns matched-result coverage, source records and a `links.next` URL. Use `view=concert_aggregates` for multi-show totals. [Query contract and deployment](field-mcp/README.md#historical-attendance-explorer)
+
 The [historical attendance package](demo/msg-attendance/README.md), contributed by [@whaslettiv](https://github.com/whaslettiv), contains 3,156 game, concert and tournament-session records spanning 1968–2026, plus 148 separate multi-show concert reports. It includes source links, explicit unknowns, capacity provenance and validation results. Coverage is partial; 510 event attendance figures are unknown.
 
 Use the [JSON dataset](demo/msg-attendance/msg_attendance.json) for the site and agents, validate it against the [JSON Schema](demo/msg-attendance/msg_attendance.schema.json), or inspect the [event CSV](demo/msg-attendance/msg_events.csv). From the repository-root preview, load `fetch("/demo/msg-attendance/msg_attendance.json").then(r => r.json())`. Percentages use a 0–100 scale and identify nominal basketball-capacity benchmarks. Multi-show totals and related tournament game references are non-additive and remain separate from the main records.
