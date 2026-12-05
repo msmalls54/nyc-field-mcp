@@ -18,10 +18,12 @@ def run_round():
     if now.date().isoformat() != "2026-12-05" or now.time() >= time(16, 17):
         return 0
     # Using separate processes keeps camera-specific failures independent.
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    with ThreadPoolExecutor(max_workers=2) as pool:
         futures = [pool.submit(subprocess.run, [sys.executable, str(HERE / script)])
-                   for script in ("msg_camera_watch.py", "target_watch.py", "msg_bike_watch.py")]
+                   for script in ("msg_camera_watch.py", "target_watch.py")]
         results = [job.result().returncode for job in futures]
+    # Both tools use the same MCP process. Read the docks once OpenCV releases it.
+    results.append(subprocess.run([sys.executable, str(HERE / "msg_bike_watch.py")]).returncode)
     results.append(subprocess.run([sys.executable, str(HERE / "msg_watch_timeline.py")]).returncode)
     receipt = tool("sync_watch_evidence", {})["structuredContent"]
     print("MongoDB receipt:", receipt, flush=True)
