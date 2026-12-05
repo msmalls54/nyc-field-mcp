@@ -1,4 +1,4 @@
-"""Collect a single Grand and Clinton camera observation per UTC quarter hour."""
+"""Collect one Grand and Clinton camera observation per five-minute watch interval."""
 import base64
 import fcntl
 import hashlib
@@ -123,7 +123,7 @@ def capture(folder, slot):
 
 def main():
     now = datetime.now(timezone.utc)
-    slot = now.replace(minute=now.minute//15*15, second=0, microsecond=0)
+    slot = now.replace(minute=now.minute // 5 * 5, second=0, microsecond=0)
     key = slot.strftime("%Y%m%dT%H%MZ")
     folder = OUT / key
     folder.mkdir(parents=True, exist_ok=True)
