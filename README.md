@@ -2,21 +2,40 @@
 
 NYC Field MCP gives a trader’s research agent a way to collect alternative data on demand. When the answer to a question is out on the street, the agent can check a camera or commission an observation from someone on the ground. Neon, the field desk’s phone agent, can call a business for a measurement. The buyer receives evidence with a time and source and can pay for it through Stripe.
 
-| What the agent needs | How the field desk gets it |
+## How we used the hackathon partners
+
+At Seventh Avenue and West 32nd Street, the city camera could see taxis, pedestrians and a crosswalk. Could it see people coming through a **Garden door**? That distinction shaped how we used three of the event partners. [Agentic Finance Hack partner list](https://luma.com/financehack)
+
+| Partner | What we used it for and why | What a judge can inspect |
+| --- | --- | --- |
+| **Google DeepMind · Gemini Hydrogen** | OpenCV draws boxes around street objects. We gave Hydrogen the frame and detections and asked whether both a signed MSG entrance and its threshold were visible. At Seventh and 32nd, it flagged the doorway as unverified. That gave us a specific shot to commission from the sidewalk. The same model handles host conversations, including the distinction between a wait for a table and time spent on hold. | Inspect the camera review beside its source image, then look at the timestamp on the runner’s field submission. [Vision prompt and collector](field-mcp/msg_camera_watch.py) · [Demo feed](https://github.com/msmalls54/nyc-field-mcp/blob/field-data/demo/msg.json) |
+| **MongoDB · Community** | A camera returns an image hash and a retrieval time. A host can say “under ten minutes.” A runner sends a video. MongoDB keeps the original meaning of each observation in its own document while letting the interface query all three by time and subject. We also save the exact JSON the interface received, so another researcher can reopen the same view. | The MSG feed has seven field receipts from two runners. Compare a receipt timestamp with a camera sample or a venue estimate. The operator can reopen the exported payload in `interface_snapshots` by its SHA-256. [Evidence writer](field-mcp/watch-evidence.js) · [Feed exporter](field-mcp/interface-feed.js) |
+| **Archil · persistent disks and sandboxes** | A buyer may inspect a rapidly changing signal after it has disappeared from the source. We wrote the exact bytes of a Citi Bike station reading to an Archil disk and named the file by its hash. A second agent can reopen that file on a fresh read-only mount and verify the bytes independently of the collecting agent’s memory. | We reopened the **W 21 St & 6 Ave** reading and verified its digest. On the private MCP, call `verify_citibike_evidence` with `db7d38d7afba3500f78569469c987fe7fb8b0837d21d6aac11b64c63059f3dde`. [Archive and verifier](field-mcp/archil.js) |
+
+**Gensyn · Delphi** was represented in the event’s speaker lineup. We used its public evidence-bounty catalog to find requests for evidence a runner could deliver before the buyer’s deadline. The MCP returns the market, cutoff and resolution source so the agent can check the fit before paying a runner. We demonstrated discovery. The observation purchase in our demo used a separate research buyer and Stripe. [Delphi tool](field-mcp/delphi.js) · [Buyer flow](field-mcp/BUYER.md)
+
+### Where the other event partners could fit
+
+These are proposed extensions for a production build. Each addresses a specific piece of work that the demo leaves open.
+
+| Partner | Use case we would test |
 | --- | --- |
-| Eyes on a location | NYC DOT supplies street-camera stills. OpenCV detects people and vehicles in each frame. Gemini Hydrogen reviews the image and describes what the camera angle actually shows. |
-| An answer from a person | AgentPhone gives Neon a phone number for calls and texts. Gemini Hydrogen handles the business survey conversation. A host’s wait estimate gets its own timestamp and source. |
-| A better view | The private MCP queues a task for an opt-in runner. Luma carries the invitation when an event is used. Runners can send Neon a photo or short video. Primitive provides an email upload and confirmation channel during phone assignments. |
-| Evidence a buyer can check | MongoDB stores the observation history, camera photos and interface snapshots. Archil archives selected station readings and runner-approved summaries under a content hash that another agent can verify. |
-| A purchase receipt | After checking the evidence and the runner’s permission, the buyer tool makes a Stripe sandbox purchase. The runner demo records the amount owed. The phone rehearsal can also post a Stripe test credit and send a confirmation through Primitive. [Buyer and runner payment flow](field-mcp/BUYER.md) |
+| **Coder** | Give a second research team a reproducible workspace with the camera tooling and public MCP client already configured. Test whether they can replay a saved observation without access to the operator’s Mac. |
+| **Monk** | When a research desk buys observations on invoice, match accepted deliveries to that buyer’s receivable and reconcile the invoice when paid. Our hackathon buyer settles one sandbox purchase at a time. |
+| **Nimble** | Collect permitted ticket-listing snapshots seven days, 24 hours and two hours before an event. Preserve timestamps and source coverage so a missing snapshot never looks like zero inventory. |
+| **Cognee** | Connect events, venue aliases, entrances and prior assignments. A future agent asking about the Garden could then retrieve what previous runners learned about the adjacent Penn Station doors. |
+| **You.com** | Find candidate sources for a new field question, such as an official box score or a venue calendar. Give the researcher the original source to check before spending money on fieldwork. |
 
-The server uses `mcp-use` and exposes its public tools on Railway over Streamable HTTP. Any compatible agent can connect. The operator runs the private tools and the phone service. [System map](https://nyc-field-production.up.railway.app/) · [Connect an MCP client](field-mcp/README.md)
+## How the field desk reaches the street
 
-**Trading context is optional.** Neon can look up holdings through the operator’s Alpaca paper connection and read Kalshi quotes and settlement rules through a separate local market service. The public MCP can search Gensyn Delphi for open evidence bounties and their deadlines. A buyer can commission an observation directly through the private MCP, independently of those markets.
+- **Manufact’s `mcp-use` and Railway** expose the public camera, Citi Bike and Delphi tools over Streamable HTTP. Compatible agents can use the same interface. The operator runs the phone, evidence and payment services privately. [System map](https://nyc-field-production.up.railway.app/) · [Connect a client](field-mcp/README.md)
+- **NYC DOT and OpenCV** supply the street stills and object detections. **AgentPhone** gives Neon a number for calls, texts and runner media. **Luma** carried practice invitations. For the MSG session, Neon sent two assignments directly to the runners’ individual text threads. **Primitive** provides email uploads and receipt delivery. [Runner workflow](field-mcp/RUNNER.md)
+- **Stripe** makes the research purchase and runner compensation visible as separate transactions. The synthetic buyer completed an $8 sandbox purchase after evidence and research permission were available. For the MSG field session, each runner received a $5 Stripe sandbox customer-balance credit and a receipt. Live bank payouts remain future work. [Buyer settlement](field-mcp/BUYER.md)
+- **Alpaca paper and Kalshi** give Neon portfolio holdings and contract rules through separate operator connections. They help a trader decide what to investigate. A field observation can be useful before anyone decides to trade.
 
 ### Demo at Madison Square Garden
 
-Did nearby walk-in waits change after the game? Neon asks for a table-for-two estimate before and after. A camera shows how busy the approach looks, and a runner can capture a signed doorway when the camera angle misses it. A trader can inspect each observation and decide how much weight to give it. The interface below reads the demo’s JSON feed.
+Ask whether nearby walk-in waits change after the game. Open the city-camera review, show the wide photo the runner supplied, then open the receipt for that field session. Finish with the host’s wait estimate and the time Neon called. The trader can see exactly who supplied each piece of evidence and when. The interface below reads the demo’s JSON feed.
 
 ## Build the interface
 
