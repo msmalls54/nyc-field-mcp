@@ -77,6 +77,8 @@ A low-confidence small pedestrian triggers one crop of that same frame. A result
 
 ## Local runner and evidence tools
 
+Kenny’s runner workflow connects a human contributor to the research agent. Luma carries the private assignment brief. Gemini uses AgentPhone for questions, claims and incoming media. The operator records the verified field session and issues the runner’s Stripe sandbox credit. For a linked assignment, the private `get_runner_observation` tool returns the Luma invitation URL and the channel for claiming the task. [Follow an assignment](RUNNER.md)
+
 The operator can enable the runner module with `FIELD_ENABLE_RUNNER=1` and Archil with `FIELD_ENABLE_ARCHIL=1` on a loopback listener. Use a second `PORT` for this instance. Archil reads `ARCHIL_DISK_ID`, `ARCHIL_API_KEY` and optionally `ARCHIL_REGION` from its environment. Keep credentials in the operator's runtime.
 
 To preserve a reading, call the station tool and then `save_citibike_evidence` with the returned `observation_id` on that same running instance. The instance holds up to 4,096 recent observations for at most 30 minutes. A second client can call `verify_citibike_evidence` with the saved evidence ID. The saved evidence persists independently of the local observation cache.

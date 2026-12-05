@@ -1,5 +1,21 @@
 # Runner observations
 
+A field runner is a person who collects an observation for the agent. Kenny coordinates the invitation, conversation, submission and receipt across four parts.
+
+| Part | Role in the field workflow |
+| --- | --- |
+| Luma | The operator creates a private, one-place assignment page through the authorized Luma MCP and links it to a Kenny request. The page carries the public location and field instructions. |
+| AgentPhone and Gemini | The runner calls or texts questions and claims the assignment from the invited number. Kenny records the first eligible claim and confirms it over SMS. |
+| Human runner | The runner goes to the site and sends the requested photo or clip. At Madison Square Garden, two runners submitted four photos and three videos by MMS. |
+| Stripe | After the MSG field sessions the operator issued each runner a $5 Stripe sandbox customer-balance credit. The phone worker sent receipts, including one by email. |
+
+## Retrieve a linked Luma assignment
+
+Call `get_runner_observation` on the private MCP with the `request_id` returned by `request_runner_observation`. After the operator links the Luma event, the result includes `invitation_url`, `claim_channel` and `status`. For the Citi Bike rehearsal, the private tool returned the verified Luma page and `claim_channel` of `verified_sms`. The runner reads the brief on Luma, then claims the request in the verified phone conversation. A standalone example event becomes part of this lookup when the operator links it to a request.
+
+## Queue a request
+
+
 The private MCP and the authenticated Gemini phone worker share a local SQLite file. Start the MCP with `FIELD_ENABLE_RUNNER=1` on loopback. By default the file is `~/.local/share/neon-fielddesk/runner.sqlite3`. Set `FIELD_RUNNER_DB` to the same private path for both processes if using a different location.
 
 Use `list_runner_sites` to discover the available questions. Call `request_runner_observation` with a supported site, measurement, and stable `client_request_id`. An optional `source_evidence_id` links an existing Archil snapshot. The call queues a two-hour request. Once invited, the runner can reply in their own words, such as “I’ll take the bike station.” Gemini confirms the claim from the runner’s registered number. If the reply could refer to two invitations, Gemini asks which one they mean. The Luma page has the location and invitation details.
