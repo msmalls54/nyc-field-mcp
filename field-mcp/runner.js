@@ -59,7 +59,7 @@ function describe(row) {
     archive_consent: row.consent_ms ? 'explicit_private_archil' : 'none',
     evidence_access: 'local_summary_only', raw_media_access: 'private_not_exposed',
     ...(status === 'awaiting_runner' && {
-      runner_action: `Reply to Neon in your own words to take the ${site.label} assignment. Neon will confirm who has it.`,
+      runner_action: `Reply to Gemini in your own words to take the ${site.label} assignment. Gemini will confirm who has it.`,
       claim_code: row.claim_code,
       dispatch_status: invited ? 'invitation_delivered' : 'queued_for_runner_opt_in',
       outbound_contact_sent: invited, payment_initiated: false,
@@ -70,7 +70,7 @@ function describe(row) {
 function evidence(row) {
   return {
     ...linkedContext(row.id), evidence_id: row.evidence_id, request_id: row.id, site_id: row.site_id, measurement: measurementOf(row),
-    photo_review: 'Neon detected the requested sign name in the submitted photo.',
+    photo_review: 'Gemini detected the requested sign name in the submitted photo.',
     photo_submitted_at: iso(row.matched_ms), location_basis: 'runner-selected assignment; address not independently verified',
     ...(row.kind === 'entrance_queue' && {
       count: row.queue_count, count_submitted_at: iso(row.count_ms), interval_seconds: 0,
@@ -126,7 +126,7 @@ export function registerRunnerTools(server) {
   db();
   server.tool({ name:'list_runner_sites', description:'List supported public locations, tickers, and measurements for opt-in runner observations.', inputSchema:z.object({}), annotations:read },
     async () => result({ sites:siteIds.map(id=>({site_id:id,name:sites[id].label,address:sites[id].address,ticker:sites[id].ticker,measurements:measurementsFor(sites[id])})), measurements:['storefront_sign','station_sign','entrance_queue'] }));
-  server.tool({ name:'request_runner_observation', description:'Queue a local field request. An invited runner accepts in conversation with Neon. Give the runner the site and task in ordinary language. The optional legacy claim code is for older integrations. Use a stable client_request_id when retrying.',
+  server.tool({ name:'request_runner_observation', description:'Queue a local field request. An invited runner accepts in conversation with Gemini. Give the runner the site and task in ordinary language. The optional legacy claim code is for older integrations. Use a stable client_request_id when retrying.',
     inputSchema:z.object({site_id:z.enum(siteIds),measurement:z.enum(['storefront_sign','station_sign','entrance_queue']),client_request_id:z.string().min(1).max(90).optional(),source_evidence_id:z.string().regex(/^[a-f0-9]{64}$/).optional().describe('Optional originating Archil snapshot ID for this observation question.')}),
     annotations:{readOnlyHint:false,destructiveHint:false,openWorldHint:false} },
     async (input) => result(requestRunnerObservation(input)));

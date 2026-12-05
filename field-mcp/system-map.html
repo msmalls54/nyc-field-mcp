@@ -126,10 +126,10 @@
         <path class="edge" d="M438 487 C411 462 411 412 440 371"/>
         <text class="edge-label" x="658" y="393">commission</text>
         <text class="edge-label" x="358" y="425">observation</text>
-        <g class="node dispatch-node" data-node="runner" role="button" tabindex="0" aria-pressed="false" aria-label="Runner dispatch through Luma and Neon phone workflow. Select for proof and gaps.">
+        <g class="node dispatch-node" data-node="runner" role="button" tabindex="0" aria-pressed="false" aria-label="Gemini runner dispatch by phone. Select for proof and gaps.">
           <rect class="shape" x="423" y="438" width="270" height="105" rx="16"/>
           <text class="node-mini" x="444" y="463">HUMAN FIELD INPUT · LIVE</text>
-          <text class="node-title" x="444" y="490">Luma → Neon runner</text>
+          <text class="node-title" x="444" y="490">Gemini runner dispatch</text>
           <text class="node-copy" x="444" y="514">Plain-language SMS · phone · photo</text>
           <text class="node-copy" x="444" y="532">Task-scoped consent</text>
         </g>
@@ -218,7 +218,7 @@
         <g class="node context-node" data-node="context" role="button" tabindex="0" aria-pressed="false" aria-label="Public context: Citi Bike and DOT OpenCV. Select for proof and gaps."><rect class="shape" x="30" y="363" width="320" height="70" rx="15"/><text class="node-mini" x="49" y="385">LIVE / PUBLIC SOURCES</text><text class="node-title" x="49" y="411">Citi Bike + DOT / OpenCV</text><text class="node-copy" x="49" y="427">Inventory · cameras · runner media</text></g>
 
         <path class="edge" d="M190 533 V564"/><text class="edge-label" x="202" y="555">when a person is needed</text>
-        <g class="node dispatch-node" data-node="runner" role="button" tabindex="0" aria-pressed="false" aria-label="Runner dispatch through Luma and Neon phone workflow. Select for proof and gaps."><rect class="shape" x="30" y="463" width="320" height="70" rx="15"/><text class="node-mini" x="49" y="485">HUMAN FIELD INPUT · LIVE</text><text class="node-title" x="49" y="511">Luma → Neon runner</text><text class="node-copy" x="49" y="527">plain-language SMS · phone · photo</text></g>
+        <g class="node dispatch-node" data-node="runner" role="button" tabindex="0" aria-pressed="false" aria-label="Gemini runner dispatch by phone. Select for proof and gaps."><rect class="shape" x="30" y="463" width="320" height="70" rx="15"/><text class="node-mini" x="49" y="485">HUMAN FIELD INPUT · LIVE</text><text class="node-title" x="49" y="511">Gemini runner dispatch</text><text class="node-copy" x="49" y="527">plain-language SMS · phone · photo</text></g>
 
         <path class="edge" d="M190 633 V664"/><text class="edge-label" x="202" y="655">store + verify</text>
         <g class="node verify-node" data-node="verify" role="button" tabindex="0" aria-pressed="false" aria-label="Evidence verification with Archil and MongoDB boundary. Select for proof and gaps."><rect class="shape" x="30" y="564" width="320" height="69" rx="15"/><text class="node-mini" x="49" y="586">PRIVATE EVIDENCE</text><text class="node-title" x="49" y="612">Archil original · MongoDB index</text><text class="node-copy" x="49" y="628">read-only hash verification</text></g>
@@ -259,7 +259,7 @@
     agent: ["AI agent", "Agent workflows selected a field job, called MCP tools, and requested verification.", "Behavior depends on the connected model and client; no autonomous payment is implied."],
     mcp: ["Manufact MCP", "Core agent interface is hosted on Railway; public read-only observation tools are served separately from private operator services.", "Runner intake and private evidence storage stay on the operator side of the boundary."],
     context: ["Public context", "Citi Bike live feed and DOT/OpenCV camera context can scope a question. Citi Bike example: 0 to 68 available bikes in 103 seconds.", "At 11:43, four nearby DOT views showed street/crosswalks, with no identifiable kiosk window or continuous queue. Queue count requires a runner; the bike snapshots do not explain the change."],
-    runner: ["Runner dispatch", "Live Luma-to-Neon workflow: runner claims by plain-language SMS, then sends a phone voice report or camera photo.", "A queue count comes from an on-site runner. Check response, task scope, provenance, and consent for each job."],
+    runner: ["Runner dispatch", "Gemini sends the assignment by text. A runner can claim it in plain language and reply with a photo or voice report.", "A queue count comes from an on-site runner. Check response, task scope, provenance, and consent for each job."],
     verify: ["Private evidence verification", "Archil verifies archived station readings and consented queue summaries by hash. MongoDB indexes station history.", "MongoDB is an index, not the evidence object. Consent to private storage does not authorize resale."],
     delivery: ["Delivery to buyer", "The demo returns a summary and a verifiable evidence reference after the buyer requirements are checked.", "Buyer-specific use permission does not expose private media or conversations."],
     payment: ["Stripe sandbox", "Stripe returned a successful $8 sandbox purchase receipt for the synthetic station observation.", "The $5 runner payable is recorded separately. A payout-enabled account is needed for transfer."],

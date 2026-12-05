@@ -1,6 +1,6 @@
 # Kenny
 
-This server gives MCP-compatible research agents tools to collect and buy field observations. The public service exposes city cameras, computer vision, station inventory and evidence-market discovery. The private service adds runner requests, evidence history and Stripe sandbox settlement. Neon handles calls, texts and runner media through the operator’s phone worker. [Product and demo](../README.md) · [Runner tools](RUNNER.md) · [Buyer tools](BUYER.md)
+This server gives MCP-compatible research agents tools to collect and buy field observations. The public service exposes city cameras, computer vision, station inventory and evidence-market discovery. The private service adds runner requests, evidence history and Stripe sandbox settlement. Gemini handles calls, texts and runner media through the operator’s phone worker. [Product and demo](../README.md) · [Runner tools](RUNNER.md) · [Buyer tools](BUYER.md)
 
 From this folder, with Node 22.22.2 or newer, install dependencies and start the public observation tools.
 

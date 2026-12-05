@@ -228,7 +228,7 @@ def finish(c, row, now):
 def handle_runner_message(
     event_id, who, body, attachments, received_at, reviewer=sign_matches
 ):
-    """Return a reply for a field-job turn, or None to continue Neon's normal conversation.
+    """Return a reply for a field-job turn, or None to continue Gemini's normal conversation.
 
     Entrypoint must follow provider signature verification and sender allowlisting.
     The timestamp is the provider's original event receipt time in UTC epoch seconds.
@@ -647,7 +647,7 @@ def handle_runner_message(
                 (int(count.group(1)) if count else natural_count, event_ms, row["id"]),
             )
         elif attachments:
-            # No SQLite writer lock while Neon downloads and reviews a photo.
+            # No SQLite writer lock while Gemini downloads and reviews a photo.
             c.commit()
             try:
                 matched = photo_matches or any(

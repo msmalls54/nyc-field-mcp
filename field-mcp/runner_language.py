@@ -1,4 +1,4 @@
-"""Interpret an unfamiliar reply to a runner invitation using the phone worker's Neon model."""
+"""Interpret an unfamiliar reply to a runner invitation using the phone worker's Gemini model."""
 
 import json
 
