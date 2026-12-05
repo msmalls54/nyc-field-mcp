@@ -25,7 +25,7 @@ flowchart TD
 
 **[Connect Claude or Codex and run the live MSG camera demo →](field-mcp/README.md#connect-your-agent-for-the-live-demo)**
 
-The public demo exposes camera, Citi Bike and Delphi tools. The field desk operates the phone, runner and payment tools through its private MCP connection. [Inspect the public tools](field-mcp/README.md)
+The public demo exposes the field desk contact card, MSG event context, cameras, Citi Bike and Delphi tools. The field desk operates the phone, runner and payment tools through its private MCP connection. [Inspect the public tools](field-mcp/README.md)
 
 ## What the agent observed at MSG
 
@@ -71,7 +71,7 @@ Runner compensation had its own receipts. The private phone worker issued a **$5
 
 ## How the agent reaches the street
 
-- **Manufact’s `mcp-use` and Railway** expose the public camera, Citi Bike and Delphi tools over Streamable HTTP. The operator runs the phone, payment and evidence tools on a private connection. [MCP setup](field-mcp/README.md)
+- **Manufact’s `mcp-use` and Railway** expose the public field desk contact, MSG research, camera, Citi Bike and Delphi tools over Streamable HTTP. The operator runs the phone, payment and evidence tools on a private connection. [MCP setup](field-mcp/README.md)
 - **NYC DOT and OpenCV** provide the street images and detections. **AgentPhone** gives Gemini a number for voice, texts and runner media. Gemini sent the MSG assignments to the runners’ individual text threads. The private worker uses **Primitive** for email uploads and receipts. **Luma** carried the practice invitations. [Runner workflow](field-mcp/RUNNER.md)
 - The operator connects privately to **Alpaca paper and Kalshi** for portfolio holdings and market rules. They give the trader a starting question and a way to decide which local observation is worth buying.
 

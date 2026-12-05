@@ -10,6 +10,10 @@ This server gives MCP-compatible research agents tools to collect and buy field 
 
 Use the hosted server from your own computer. A repo clone, API key and local server are unnecessary for the camera demo.
 
+**Stage prompt** · “Ask Kenny for its field desk phone number and assignment email. Then pull the MSG attendance, ticket asking prices and Keg Room waits with their timestamps.”
+
+The agent calls `get_field_desk_contact` and `get_msg_event_context`. Assigned runners can call or text **(240) 226-1926** and send media to **neon@green-slate.primitive.email**.
+
 ### Claude on the web or desktop
 
 1. Go to **Customize → Connectors → Add → Custom → Web**.
@@ -81,7 +85,7 @@ For a searchable station timeline, set `FIELD_MONGODB_URI` on the evidence-enabl
 
 ## Railway deployment
 
-The [system map](https://nyc-field-production.up.railway.app/) and the [public MCP endpoint](https://nyc-field-production.up.railway.app/mcp) run on the same Railway Function in the NYC Field MCP project. The public function registers the NYC camera, Citi Bike and Delphi tools. The private service on the operator’s Mac handles runner requests, evidence writes, payment tools and history.
+The [system map](https://nyc-field-production.up.railway.app/) and the [public MCP endpoint](https://nyc-field-production.up.railway.app/mcp) run on the same Railway Function in the NYC Field MCP project. The public function registers the field desk contact card, MSG event context, NYC camera, Citi Bike and Delphi tools. The private service on the operator’s Mac handles runner requests, evidence writes, payment tools and history.
 
 Build the single-file Railway Function source from this directory. Upload the generated file through Railway’s function source editor or its connector.
 

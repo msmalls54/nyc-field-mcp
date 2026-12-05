@@ -1,3 +1,4 @@
+import { registerFieldDeskTools } from "./field-desk.js";
 import { MCPServer } from "mcp-use";
 import { registerCitiBikeTools, getCitiBikeObservation, readCitiBikeStation } from "./citibike.js";
 import { registerDelphiTool } from "./delphi.js";
@@ -6,6 +7,7 @@ import { registerCameraTools } from "./cameras.js";
 const server = new MCPServer({ name: "nyc-field", title: "Kenny", version: "0.1.0" });
 registerCitiBikeTools(server);
 registerDelphiTool(server);
+registerFieldDeskTools(server);
 registerCameraTools(server);
 
 const enableRunner = process.env.FIELD_ENABLE_RUNNER === "1";
