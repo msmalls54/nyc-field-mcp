@@ -1,0 +1,21 @@
+{
+  "schema_validation": "passed",
+  "unique_ids": "passed",
+  "date_bounds": "passed",
+  "percentage_recalculation": "passed",
+  "missing_not_zero": "passed",
+  "concert_date_and_show_counts": "passed",
+  "csv_json_reconciliation": "passed",
+  "scope_separation": "passed",
+  "record_count": 3156,
+  "aggregate_report_count": 148,
+  "related_game_reference_count": 224,
+  "review_record_count": 1,
+  "missing_attendance": 510,
+  "reported_zero_attendance": 19,
+  "percentages_over_100": 45,
+  "unlinked_related_games": [
+    "college-msg-college-1984-03-07-providence-vs-seton-hall"
+  ],
+  "checks_run_at": "2026-12-05T20:45:38.997538+00:00"
+}

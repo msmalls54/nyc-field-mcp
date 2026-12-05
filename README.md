@@ -130,6 +130,12 @@ curl -fsSL 'https://raw.githubusercontent.com/msmalls54/nyc-field-mcp/field-data
 | `runner_receipts` | Submitted evidence metadata. An empty list means no verified submission is present. Photos, clips and conversations stay on the operator's private system. |
 | `target` | The latest Target camera review. Store entries and exits are unknown unless an actual threshold crossing can be verified. |
 
+## Historical MSG attendance
+
+The [historical attendance package](demo/msg-attendance/README.md) contains 3,156 game, concert and tournament-session records spanning 1968–2026, plus 148 separate multi-show concert reports. It includes source links, explicit unknowns, capacity provenance and validation results. Coverage is partial; 510 event attendance figures are unknown.
+
+Use the [JSON dataset](demo/msg-attendance/msg_attendance.json) for the site and agents, validate it against the [JSON Schema](demo/msg-attendance/msg_attendance.schema.json), or inspect the [event CSV](demo/msg-attendance/msg_events.csv). From the repository-root preview, load `fetch("/demo/msg-attendance/msg_attendance.json").then(r => r.json())`. Percentages use a 0–100 scale and identify nominal basketball-capacity benchmarks. Multi-show totals and related tournament game references are non-additive and remain separate from the main records.
+
 ## Run the MCP
 
 The [Kenny setup guide](field-mcp/README.md) covers local setup and the [public Railway endpoint](https://nyc-field-production.up.railway.app/mcp). It supplies live public camera and station tools. Credentials for the phone, payment and private MongoDB integrations live in the operator environment.

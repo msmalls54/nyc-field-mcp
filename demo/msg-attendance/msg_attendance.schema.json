@@ -1,0 +1,279 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:msg-attendance:schema:1.0.0",
+  "title": "Madison Square Garden historical attendance dataset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "created_at",
+    "data_cutoff",
+    "timezone",
+    "venue",
+    "coverage",
+    "summary",
+    "capacity_references",
+    "records",
+    "aggregate_reports",
+    "related_game_records",
+    "review_records"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "dataset_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "data_cutoff": {
+      "type": "string",
+      "format": "date"
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "venue": {
+      "type": "object"
+    },
+    "coverage": {
+      "type": "object"
+    },
+    "summary": {
+      "type": "object"
+    },
+    "capacity_references": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    },
+    "aggregate_reports": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    },
+    "related_game_records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    },
+    "review_records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "date",
+        "end_date",
+        "performance",
+        "performance_type",
+        "attendance",
+        "total_capacity",
+        "attendance_pct_of_capacity",
+        "record_scope",
+        "show_count",
+        "attendance_measure",
+        "attendance_status",
+        "capacity_basis",
+        "capacity_reference_id",
+        "capacity_source_url",
+        "source_url",
+        "source_title",
+        "source_type",
+        "api_source_url",
+        "source_locator",
+        "source_retrieved_at",
+        "source_details",
+        "season",
+        "reported_dates",
+        "related_record_ids",
+        "count_for_attendance_totals",
+        "notes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "end_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "performance": {
+          "type": "string",
+          "minLength": 1
+        },
+        "performance_type": {
+          "enum": [
+            "nba_basketball",
+            "college_basketball",
+            "music"
+          ]
+        },
+        "attendance": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Reported attendance or tickets sold, in people/tickets; null is unknown, not zero."
+        },
+        "total_capacity": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "Denominator matched to record scope. For multi-show reports this is a sum across shows, never a per-show capacity."
+        },
+        "attendance_pct_of_capacity": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "100 * attendance / total_capacity; 100 means 100%, not 1. Null when either input is unknown. Not capped at 100."
+        },
+        "record_scope": {
+          "enum": [
+            "single_game",
+            "multi_game_session",
+            "single_concert",
+            "multi_show_aggregate"
+          ]
+        },
+        "show_count": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of concerts for music reports; 1 for a game or admission session."
+        },
+        "attendance_measure": {
+          "enum": [
+            "reported_attendance",
+            "reported_tickets_sold"
+          ]
+        },
+        "attendance_status": {
+          "enum": [
+            "reported",
+            "reported_approximate",
+            "not_reported",
+            "unverified_source_zero"
+          ]
+        },
+        "capacity_basis": {
+          "enum": [
+            "historical_basketball_benchmark",
+            "reported_event_capacity",
+            "reported_aggregate_available_tickets",
+            "unknown"
+          ]
+        },
+        "capacity_reference_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "capacity_source_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source_title": {
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "official_primary",
+            "sports_data_provider",
+            "publisher_boxscore",
+            "secondary_compilation"
+          ]
+        },
+        "api_source_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "source_locator": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_retrieved_at": {
+          "type": "string"
+        },
+        "source_details": {
+          "type": "object",
+          "description": "Additional factual source metadata, including original verification labels and date/venue inferences."
+        },
+        "season": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reported_dates": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "format": "date"
+          },
+          "description": "Actual reported performance dates; repeated date entries denote multiple shows on that day."
+        },
+        "related_record_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "count_for_attendance_totals": {
+          "type": "boolean",
+          "description": "Only main records are additive observations. Totals are admissions/tickets, not unique visitors."
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

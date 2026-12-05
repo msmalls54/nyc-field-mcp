@@ -1,0 +1,1094 @@
+{
+  "nba": {
+    "scope": "Knicks regular season and playoffs at MSG IV plus1998/2015 AllStar; no comprehensive preseason coverage. ESPN venue exact-match; earlier BasketballReference home games exclude neutral-site designation, arena inferred.",
+    "start": "1968-02-14",
+    "end": "2026-11-29",
+    "rows": 2543,
+    "known": 2050,
+    "missing": 493,
+    "closed_door": 14,
+    "seasons": [
+      {
+        "season": "1967-68",
+        "events": 13,
+        "attendance_known": 1,
+        "attendance_missing": 12,
+        "attendance_total_known": 17333
+      },
+      {
+        "season": "1968-69",
+        "events": 42,
+        "attendance_known": 6,
+        "attendance_missing": 36,
+        "attendance_total_known": 115991
+      },
+      {
+        "season": "1969-70",
+        "events": 52,
+        "attendance_known": 8,
+        "attendance_missing": 44,
+        "attendance_total_known": 156000
+      },
+      {
+        "season": "1970-71",
+        "events": 48,
+        "attendance_known": 3,
+        "attendance_missing": 45,
+        "attendance_total_known": 57398
+      },
+      {
+        "season": "1971-72",
+        "events": 48,
+        "attendance_known": 7,
+        "attendance_missing": 41,
+        "attendance_total_known": 134384
+      },
+      {
+        "season": "1972-73",
+        "events": 49,
+        "attendance_known": 9,
+        "attendance_missing": 40,
+        "attendance_total_known": 177246
+      },
+      {
+        "season": "1973-74",
+        "events": 47,
+        "attendance_known": 5,
+        "attendance_missing": 42,
+        "attendance_total_known": 98470
+      },
+      {
+        "season": "1974-75",
+        "events": 42,
+        "attendance_known": 6,
+        "attendance_missing": 36,
+        "attendance_total_known": 114353
+      },
+      {
+        "season": "1975-76",
+        "events": 41,
+        "attendance_known": 3,
+        "attendance_missing": 38,
+        "attendance_total_known": 59082
+      },
+      {
+        "season": "1976-77",
+        "events": 41,
+        "attendance_known": 2,
+        "attendance_missing": 39,
+        "attendance_total_known": 38085
+      },
+      {
+        "season": "1977-78",
+        "events": 44,
+        "attendance_known": 2,
+        "attendance_missing": 42,
+        "attendance_total_known": 36239
+      },
+      {
+        "season": "1978-79",
+        "events": 41,
+        "attendance_known": 2,
+        "attendance_missing": 39,
+        "attendance_total_known": 34334
+      },
+      {
+        "season": "1979-80",
+        "events": 41,
+        "attendance_known": 3,
+        "attendance_missing": 38,
+        "attendance_total_known": 58723
+      },
+      {
+        "season": "1980-81",
+        "events": 42,
+        "attendance_known": 42,
+        "attendance_missing": 0,
+        "attendance_total_known": 559463
+      },
+      {
+        "season": "1981-82",
+        "events": 41,
+        "attendance_known": 41,
+        "attendance_missing": 0,
+        "attendance_total_known": 451140
+      },
+      {
+        "season": "1982-83",
+        "events": 44,
+        "attendance_known": 44,
+        "attendance_missing": 0,
+        "attendance_total_known": 491606
+      },
+      {
+        "season": "1983-84",
+        "events": 46,
+        "attendance_known": 46,
+        "attendance_missing": 0,
+        "attendance_total_known": 585684
+      },
+      {
+        "season": "1984-85",
+        "events": 41,
+        "attendance_known": 41,
+        "attendance_missing": 0,
+        "attendance_total_known": 457137
+      },
+      {
+        "season": "1985-86",
+        "events": 41,
+        "attendance_known": 41,
+        "attendance_missing": 0,
+        "attendance_total_known": 592484
+      },
+      {
+        "season": "1986-87",
+        "events": 41,
+        "attendance_known": 41,
+        "attendance_missing": 0,
+        "attendance_total_known": 538048
+      },
+      {
+        "season": "1987-88",
+        "events": 43,
+        "attendance_known": 43,
+        "attendance_missing": 0,
+        "attendance_total_known": 625934
+      },
+      {
+        "season": "1988-89",
+        "events": 46,
+        "attendance_known": 46,
+        "attendance_missing": 0,
+        "attendance_total_known": 844806
+      },
+      {
+        "season": "1989-90",
+        "events": 45,
+        "attendance_known": 45,
+        "attendance_missing": 0,
+        "attendance_total_known": 803280
+      },
+      {
+        "season": "1990-91",
+        "events": 42,
+        "attendance_known": 42,
+        "attendance_missing": 0,
+        "attendance_total_known": 672983
+      },
+      {
+        "season": "1991-92",
+        "events": 47,
+        "attendance_known": 47,
+        "attendance_missing": 0,
+        "attendance_total_known": 842906
+      },
+      {
+        "season": "1992-93",
+        "events": 49,
+        "attendance_known": 49,
+        "attendance_missing": 0,
+        "attendance_total_known": 962944
+      },
+      {
+        "season": "1993-94",
+        "events": 54,
+        "attendance_known": 53,
+        "attendance_missing": 1,
+        "attendance_total_known": 1047439
+      },
+      {
+        "season": "1994-95",
+        "events": 47,
+        "attendance_known": 47,
+        "attendance_missing": 0,
+        "attendance_total_known": 928861
+      },
+      {
+        "season": "1995-96",
+        "events": 44,
+        "attendance_known": 44,
+        "attendance_missing": 0,
+        "attendance_total_known": 869572
+      },
+      {
+        "season": "1996-97",
+        "events": 46,
+        "attendance_known": 46,
+        "attendance_missing": 0,
+        "attendance_total_known": 909098
+      },
+      {
+        "season": "1997-98",
+        "events": 46,
+        "attendance_known": 46,
+        "attendance_missing": 0,
+        "attendance_total_known": 907658
+      },
+      {
+        "season": "1998-99",
+        "events": 35,
+        "attendance_known": 35,
+        "attendance_missing": 0,
+        "attendance_total_known": 691705
+      },
+      {
+        "season": "1999-00",
+        "events": 49,
+        "attendance_known": 49,
+        "attendance_missing": 0,
+        "attendance_total_known": 968387
+      },
+      {
+        "season": "2000-01",
+        "events": 44,
+        "attendance_known": 44,
+        "attendance_missing": 0,
+        "attendance_total_known": 869572
+      },
+      {
+        "season": "2001-02",
+        "events": 41,
+        "attendance_known": 41,
+        "attendance_missing": 0,
+        "attendance_total_known": 810283
+      },
+      {
+        "season": "2002-03",
+        "events": 41,
+        "attendance_known": 41,
+        "attendance_missing": 0,
+        "attendance_total_known": 779479
+      },
+      {
+        "season": "2003-04",
+        "events": 43,
+        "attendance_known": 43,
+        "attendance_missing": 0,
+        "attendance_total_known": 825265
+      },
+      {
+        "season": "2004-05",
+        "events": 41,
+        "attendance_known": 41,
+        "attendance_missing": 0,
+        "attendance_total_known": 800144
+      },
+      {
+        "season": "2005-06",
+        "events": 41,
+        "attendance_known": 41,
+        "attendance_missing": 0,
+        "attendance_total_known": 776176
+      },
+      {
+        "season": "2006-07",
+        "events": 41,
+        "attendance_known": 41,
+        "attendance_missing": 0,
+        "attendance_total_known": 771017
+      },
+      {
+        "season": "2007-08",
+        "events": 41,
+        "attendance_known": 41,
+        "attendance_missing": 0,
+        "attendance_total_known": 783739
+      },
+      {
+        "season": "2008-09",
+        "events": 41,
+        "attendance_known": 41,
+        "attendance_missing": 0,
+        "attendance_total_known": 790801
+      },
+      {
+        "season": "2009-10",
+        "events": 41,
+        "attendance_known": 41,
+        "attendance_missing": 0,
+        "attendance_total_known": 799550
+      },
+      {
+        "season": "2010-11",
+        "events": 43,
+        "attendance_known": 43,
+        "attendance_missing": 0,
+        "attendance_total_known": 848405
+      },
+      {
+        "season": "2011-12",
+        "events": 35,
+        "attendance_known": 35,
+        "attendance_missing": 0,
+        "attendance_total_known": 691705
+      },
+      {
+        "season": "2012-13",
+        "events": 47,
+        "attendance_known": 47,
+        "attendance_missing": 0,
+        "attendance_total_known": 894551
+      },
+      {
+        "season": "2013-14",
+        "events": 41,
+        "attendance_known": 41,
+        "attendance_missing": 0,
+        "attendance_total_known": 812292
+      },
+      {
+        "season": "2014-15",
+        "events": 42,
+        "attendance_known": 42,
+        "attendance_missing": 0,
+        "attendance_total_known": 829490
+      },
+      {
+        "season": "2015-16",
+        "events": 41,
+        "attendance_known": 41,
+        "attendance_missing": 0,
+        "attendance_total_known": 812292
+      },
+      {
+        "season": "2016-17",
+        "events": 41,
+        "attendance_known": 41,
+        "attendance_missing": 0,
+        "attendance_total_known": 810741
+      },
+      {
+        "season": "2017-18",
+        "events": 41,
+        "attendance_known": 41,
+        "attendance_missing": 0,
+        "attendance_total_known": 792608
+      },
+      {
+        "season": "2018-19",
+        "events": 41,
+        "attendance_known": 41,
+        "attendance_missing": 0,
+        "attendance_total_known": 779087
+      },
+      {
+        "season": "2019-20",
+        "events": 33,
+        "attendance_known": 33,
+        "attendance_missing": 0,
+        "attendance_total_known": 620789
+      },
+      {
+        "season": "2020-21",
+        "events": 39,
+        "attendance_known": 39,
+        "attendance_missing": 0,
+        "attendance_total_known": 89944
+      },
+      {
+        "season": "2021-22",
+        "events": 41,
+        "attendance_known": 41,
+        "attendance_missing": 0,
+        "attendance_total_known": 763484
+      },
+      {
+        "season": "2022-23",
+        "events": 46,
+        "attendance_known": 46,
+        "attendance_missing": 0,
+        "attendance_total_known": 894170
+      },
+      {
+        "season": "2023-24",
+        "events": 48,
+        "attendance_known": 48,
+        "attendance_missing": 0,
+        "attendance_total_known": 947569
+      },
+      {
+        "season": "2024-25",
+        "events": 50,
+        "attendance_known": 50,
+        "attendance_missing": 0,
+        "attendance_total_known": 990102
+      },
+      {
+        "season": "2025-26",
+        "events": 49,
+        "attendance_known": 49,
+        "attendance_missing": 0,
+        "attendance_total_known": 970366
+      },
+      {
+        "season": "2026-27",
+        "events": 12,
+        "attendance_known": 12,
+        "attendance_missing": 0,
+        "attendance_total_known": 237744
+      }
+    ]
+  },
+  "stjohns": [
+    {
+      "season_end_year": 2002,
+      "schedule_events": 30,
+      "msg_events": 10,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2599/schedule?season=2002&seasontype=2",
+      "error": null
+    },
+    {
+      "season_end_year": 2003,
+      "schedule_events": 29,
+      "msg_events": 13,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2599/schedule?season=2003&seasontype=2",
+      "error": null
+    },
+    {
+      "season_end_year": 2004,
+      "schedule_events": 27,
+      "msg_events": 11,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2599/schedule?season=2004&seasontype=2",
+      "error": null
+    },
+    {
+      "season_end_year": 2005,
+      "schedule_events": 27,
+      "msg_events": 9,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2599/schedule?season=2005&seasontype=2",
+      "error": null
+    },
+    {
+      "season_end_year": 2006,
+      "schedule_events": 26,
+      "msg_events": 10,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2599/schedule?season=2006&seasontype=2",
+      "error": null
+    },
+    {
+      "season_end_year": 2007,
+      "schedule_events": 31,
+      "msg_events": 5,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2599/schedule?season=2007&seasontype=2",
+      "error": null
+    },
+    {
+      "season_end_year": 2008,
+      "schedule_events": 30,
+      "msg_events": 7,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2599/schedule?season=2008&seasontype=2",
+      "error": null
+    },
+    {
+      "season_end_year": 2009,
+      "schedule_events": 33,
+      "msg_events": 6,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2599/schedule?season=2009&seasontype=2",
+      "error": null
+    },
+    {
+      "season_end_year": 2010,
+      "schedule_events": 32,
+      "msg_events": 8,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2599/schedule?season=2010&seasontype=2",
+      "error": null
+    },
+    {
+      "season_end_year": 2011,
+      "schedule_events": 32,
+      "msg_events": 10,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2599/schedule?season=2011&seasontype=2",
+      "error": null
+    },
+    {
+      "season_end_year": 2012,
+      "schedule_events": 32,
+      "msg_events": 12,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2599/schedule?season=2012&seasontype=2",
+      "error": null
+    },
+    {
+      "season_end_year": 2013,
+      "schedule_events": 31,
+      "msg_events": 9,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2599/schedule?season=2013&seasontype=2",
+      "error": null
+    },
+    {
+      "season_end_year": 2014,
+      "schedule_events": 32,
+      "msg_events": 10,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2599/schedule?season=2014&seasontype=2",
+      "error": null
+    },
+    {
+      "season_end_year": 2015,
+      "schedule_events": 32,
+      "msg_events": 13,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2599/schedule?season=2015&seasontype=2",
+      "error": null
+    },
+    {
+      "season_end_year": 2016,
+      "schedule_events": 33,
+      "msg_events": 7,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2599/schedule?season=2016&seasontype=2",
+      "error": null
+    },
+    {
+      "season_end_year": 2017,
+      "schedule_events": 33,
+      "msg_events": 9,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2599/schedule?season=2017&seasontype=2",
+      "error": null
+    },
+    {
+      "season_end_year": 2018,
+      "schedule_events": 33,
+      "msg_events": 7,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2599/schedule?season=2018&seasontype=2",
+      "error": null
+    },
+    {
+      "season_end_year": 2019,
+      "schedule_events": 33,
+      "msg_events": 7,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2599/schedule?season=2019&seasontype=2",
+      "error": null
+    },
+    {
+      "season_end_year": 2020,
+      "schedule_events": 33,
+      "msg_events": 8,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2599/schedule?season=2020&seasontype=2",
+      "error": null
+    },
+    {
+      "season_end_year": 2021,
+      "schedule_events": 31,
+      "msg_events": 1,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2599/schedule?season=2021&seasontype=2",
+      "error": null
+    },
+    {
+      "season_end_year": 2022,
+      "schedule_events": 36,
+      "msg_events": 6,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2599/schedule?season=2022&seasontype=2",
+      "error": null
+    },
+    {
+      "season_end_year": 2023,
+      "schedule_events": 33,
+      "msg_events": 5,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2599/schedule?season=2023&seasontype=2",
+      "error": null
+    },
+    {
+      "season_end_year": 2024,
+      "schedule_events": 33,
+      "msg_events": 10,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2599/schedule?season=2024&seasontype=2",
+      "error": null
+    },
+    {
+      "season_end_year": 2025,
+      "schedule_events": 34,
+      "msg_events": 12,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2599/schedule?season=2025&seasontype=2",
+      "error": null
+    },
+    {
+      "season_end_year": 2026,
+      "schedule_events": 34,
+      "msg_events": 15,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2599/schedule?season=2026&seasontype=2",
+      "error": null
+    },
+    {
+      "season_end_year": 2027,
+      "schedule_events": 32,
+      "msg_events": 2,
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2599/schedule?season=2027&seasontype=2",
+      "error": null
+    }
+  ],
+  "college": {
+    "retrieved_on": "2026-12-05",
+    "venue_scope": "Current Madison Square Garden main arena, opened 1968. No Theater at MSG events.",
+    "session_data": {
+      "file": "college_attendance.json",
+      "records": 238,
+      "coverage": "BIG EAST men's basketball tournament ticketed sessions, 1983\u20132025; completed first round only in 2020.",
+      "primary_attendance_source": "https://s3.amazonaws.com/sidearm.sites/bigeast.com/documents/2025/3/11/Tournament_Record_Book_2025.pdf#page=154",
+      "2025_extension_source": "https://s3.amazonaws.com/sidearm.sites/bigeast.com/documents/2025/12/18/2025_26_MBB_Record_Book.pdf",
+      "date_basis": "Year-specific published tournament round schedules; mapping sessions to rounds and dates retained in builder. Secondary Wikipedia schedules used for most years, primary Notre Dame sources for 1996, 1997 and 2002.",
+      "aggregate_discrepancy": "Printed MSG cumulative total in 2025 tournament record book is 4,217,141; displayed 1983\u20132024 session rows sum to 4,316,201, exactly 99,060 more. Do not use stale printed aggregate as a reconciliation control.",
+      "2021_reporting": "Record book reports zero attendance in all five sessions while its footnote says immediate family attended; official zero retained as reporting convention, not proof no people were physically present."
+    },
+    "game_data": {
+      "file": "merged_college_games.json",
+      "records": 246,
+      "missing_attendance": 17,
+      "coverage": "Selected official BIG EAST series-history records, supplemented by ESPN St. John's schedule records. Not a complete census of all college games at MSG.",
+      "primary_source": "https://s3.amazonaws.com/sidearm.sites/bigeast.com/documents/2025/12/18/2025_26_MBB_Record_Book.pdf",
+      "merge_key": "Exact date plus both normalized teams; no date-only merging of different games.",
+      "priority": "Official reported attendance preferred over ESPN when both present; disagreements retained in notes and additional_sources.",
+      "known_conflict": "2011-01-03 Georgetown vs St. John's: official series history 8,765; ESPN 8,897; official value retained.",
+      "aggregation": "Individual games on dates already represented by BIG EAST sessions are excluded from additive game records and retained separately as related evidence."
+    },
+    "capacity": "No capacity invented or assigned in these source files. Attendance is reported crowd, not independently verified turnstile count."
+  },
+  "college_year_controls": [
+    {
+      "year": 1983,
+      "session_count": 5,
+      "total_attendance": 96078
+    },
+    {
+      "year": 1984,
+      "session_count": 5,
+      "total_attendance": 94508
+    },
+    {
+      "year": 1985,
+      "session_count": 5,
+      "total_attendance": 97955
+    },
+    {
+      "year": 1986,
+      "session_count": 5,
+      "total_attendance": 97955
+    },
+    {
+      "year": 1987,
+      "session_count": 5,
+      "total_attendance": 97955
+    },
+    {
+      "year": 1988,
+      "session_count": 5,
+      "total_attendance": 97955
+    },
+    {
+      "year": 1989,
+      "session_count": 5,
+      "total_attendance": 97955
+    },
+    {
+      "year": 1990,
+      "session_count": 5,
+      "total_attendance": 91060
+    },
+    {
+      "year": 1991,
+      "session_count": 5,
+      "total_attendance": 95405
+    },
+    {
+      "year": 1992,
+      "session_count": 5,
+      "total_attendance": 99148
+    },
+    {
+      "year": 1993,
+      "session_count": 5,
+      "total_attendance": 96607
+    },
+    {
+      "year": 1994,
+      "session_count": 5,
+      "total_attendance": 97720
+    },
+    {
+      "year": 1995,
+      "session_count": 5,
+      "total_attendance": 97720
+    },
+    {
+      "year": 1996,
+      "session_count": 6,
+      "total_attendance": 117264
+    },
+    {
+      "year": 1997,
+      "session_count": 6,
+      "total_attendance": 110843
+    },
+    {
+      "year": 1998,
+      "session_count": 6,
+      "total_attendance": 100687
+    },
+    {
+      "year": 1999,
+      "session_count": 6,
+      "total_attendance": 106438
+    },
+    {
+      "year": 2000,
+      "session_count": 6,
+      "total_attendance": 112847
+    },
+    {
+      "year": 2001,
+      "session_count": 6,
+      "total_attendance": 116343
+    },
+    {
+      "year": 2002,
+      "session_count": 6,
+      "total_attendance": 114558
+    },
+    {
+      "year": 2003,
+      "session_count": 6,
+      "total_attendance": 116472
+    },
+    {
+      "year": 2004,
+      "session_count": 6,
+      "total_attendance": 116813
+    },
+    {
+      "year": 2005,
+      "session_count": 6,
+      "total_attendance": 114387
+    },
+    {
+      "year": 2006,
+      "session_count": 6,
+      "total_attendance": 117564
+    },
+    {
+      "year": 2007,
+      "session_count": 6,
+      "total_attendance": 117564
+    },
+    {
+      "year": 2008,
+      "session_count": 6,
+      "total_attendance": 117372
+    },
+    {
+      "year": 2009,
+      "session_count": 8,
+      "total_attendance": 155000
+    },
+    {
+      "year": 2010,
+      "session_count": 8,
+      "total_attendance": 155000
+    },
+    {
+      "year": 2011,
+      "session_count": 8,
+      "total_attendance": 155000
+    },
+    {
+      "year": 2012,
+      "session_count": 8,
+      "total_attendance": 160456
+    },
+    {
+      "year": 2013,
+      "session_count": 7,
+      "total_attendance": 140399
+    },
+    {
+      "year": 2014,
+      "session_count": 5,
+      "total_attendance": 72779
+    },
+    {
+      "year": 2015,
+      "session_count": 5,
+      "total_attendance": 69595
+    },
+    {
+      "year": 2016,
+      "session_count": 5,
+      "total_attendance": 78222
+    },
+    {
+      "year": 2017,
+      "session_count": 5,
+      "total_attendance": 87781
+    },
+    {
+      "year": 2018,
+      "session_count": 5,
+      "total_attendance": 93949
+    },
+    {
+      "year": 2019,
+      "session_count": 5,
+      "total_attendance": 98782
+    },
+    {
+      "year": 2020,
+      "session_count": 1,
+      "total_attendance": 17534
+    },
+    {
+      "year": 2021,
+      "session_count": 5,
+      "total_attendance": 0
+    },
+    {
+      "year": 2022,
+      "session_count": 5,
+      "total_attendance": 96411
+    },
+    {
+      "year": 2023,
+      "session_count": 5,
+      "total_attendance": 99060
+    },
+    {
+      "year": 2024,
+      "session_count": 5,
+      "total_attendance": 99060
+    },
+    {
+      "year": 2025,
+      "session_count": 5,
+      "total_attendance": 99060
+    }
+  ],
+  "college_conflicts": [
+    {
+      "date": "2011-01-03",
+      "performance": "Georgetown Hoyas at St. John's Red Storm",
+      "primary_attendance": 8765,
+      "espn_attendance": 8897
+    }
+  ],
+  "music_exclusions": [
+    {
+      "date": "1970-06-12",
+      "end_date": "1970-06-13",
+      "performance": "Tom Jones",
+      "performance_type": "Music concert",
+      "attendance": 22000,
+      "capacity": 22000,
+      "source_url": "https://en.wikipedia.org/wiki/List_of_entertainment_events_at_Madison_Square_Garden",
+      "source_title": "List of entertainment events at Madison Square Garden \u2014 1970",
+      "notes": "Secondary-source reported concert boxscore; attendance typically represents tickets sold, not independently measured turnstile attendance. Reported total across dates 1970-06-12, 1970-06-13. Not allocated to individual shows. SCOPE AMBIGUITY: source rowspan spans multiple dates but reported figure resembles single-show capacity; excluded from usable data.",
+      "attendance_scope": "multi_show_total",
+      "show_count": 2,
+      "verification": "secondary_reported",
+      "capacity_basis": "Reported event configuration (sum across shows for aggregates)",
+      "source_line": 180
+    },
+    {
+      "date": "1971-07-30",
+      "end_date": "1971-08-01",
+      "performance": "Stephen Stills \u2014 Memphis Horns Tour",
+      "performance_type": "Music concert",
+      "attendance": 21000,
+      "capacity": 21000,
+      "source_url": "https://en.wikipedia.org/wiki/List_of_entertainment_events_at_Madison_Square_Garden",
+      "source_title": "List of entertainment events at Madison Square Garden \u2014 1971",
+      "notes": "Secondary-source reported concert boxscore; attendance typically represents tickets sold, not independently measured turnstile attendance. Reported total across dates 1971-07-30, 1971-08-01. Not allocated to individual shows. SCOPE AMBIGUITY: source rowspan spans multiple dates but reported figure resembles single-show capacity; excluded from usable data.",
+      "attendance_scope": "multi_show_total",
+      "show_count": 2,
+      "verification": "secondary_reported",
+      "capacity_basis": "Reported event configuration (sum across shows for aggregates)",
+      "source_line": 209
+    },
+    {
+      "date": "1979-09-07",
+      "end_date": "1979-09-12",
+      "performance": "Bee Gees \u2014 Spirits Having Flown Tour",
+      "performance_type": "Music concert",
+      "attendance": 39364,
+      "capacity": 39364,
+      "source_url": "https://en.wikipedia.org/wiki/List_of_entertainment_events_at_Madison_Square_Garden",
+      "source_title": "List of entertainment events at Madison Square Garden \u2014 1979",
+      "notes": "Secondary-source reported concert boxscore; attendance typically represents tickets sold, not independently measured turnstile attendance. Reported total across dates 1979-09-07, 1979-09-08, 1979-09-09, 1979-09-11, 1979-09-12. Not allocated to individual shows.",
+      "attendance_scope": "multi_show_total",
+      "show_count": 5,
+      "verification": "secondary_reported",
+      "capacity_basis": "Reported event configuration (sum across shows for aggregates)",
+      "source_line": 596
+    },
+    {
+      "date": "1980-11-27",
+      "end_date": "1980-12-19",
+      "performance": "Bruce Springsteen and the E Street Band \u2014 The River Tour",
+      "performance_type": "Music concert",
+      "attendance": 39860,
+      "capacity": 39860,
+      "source_url": "https://en.wikipedia.org/wiki/List_of_entertainment_events_at_Madison_Square_Garden",
+      "source_title": "List of entertainment events at Madison Square Garden \u2014 1980",
+      "notes": "Secondary-source reported concert boxscore; attendance typically represents tickets sold, not independently measured turnstile attendance. Reported total across dates 1980-11-27, 1980-11-28, 1980-12-18, 1980-12-19. Not allocated to individual shows.",
+      "attendance_scope": "multi_show_total",
+      "show_count": 4,
+      "verification": "secondary_reported",
+      "capacity_basis": "Reported event configuration (sum across shows for aggregates)",
+      "source_line": 646
+    },
+    {
+      "date": "1984-08-04",
+      "end_date": "1984-08-05",
+      "performance": "The Jacksons \u2014 Victory Tour",
+      "performance_type": "Music concert",
+      "attendance": 32000,
+      "capacity": 32000,
+      "source_url": "https://en.wikipedia.org/wiki/List_of_entertainment_events_at_Madison_Square_Garden",
+      "source_title": "List of entertainment events at Madison Square Garden \u2014 1984",
+      "notes": "Secondary-source reported concert boxscore; attendance typically represents tickets sold, not independently measured turnstile attendance. Reported total across dates 1984-08-04, 1984-08-05. Not allocated to individual shows.",
+      "attendance_scope": "multi_show_total",
+      "show_count": 2,
+      "verification": "secondary_reported",
+      "capacity_basis": "Reported event configuration (sum across shows for aggregates)",
+      "source_line": 741
+    },
+    {
+      "date": "1987-07-13",
+      "end_date": null,
+      "performance": "Madonna \u2014 Who's That Girl Tour",
+      "performance_type": "Music concert",
+      "attendance": 14262,
+      "capacity": 14262,
+      "source_url": "https://en.wikipedia.org/wiki/List_of_entertainment_events_at_Madison_Square_Garden",
+      "source_title": "List of entertainment events at Madison Square Garden \u2014 1987",
+      "notes": "Secondary-source reported concert boxscore; attendance typically represents tickets sold, not independently measured turnstile attendance.",
+      "attendance_scope": "event",
+      "show_count": 1,
+      "verification": "secondary_reported",
+      "capacity_basis": "Reported event configuration (sum across shows for aggregates)",
+      "source_line": 842
+    },
+    {
+      "date": "1987-09-08",
+      "end_date": "1987-09-09",
+      "performance": "Whitney Houston \u2014 Moment of Truth World Tour",
+      "performance_type": "Music concert",
+      "attendance": 58800,
+      "capacity": 58800,
+      "source_url": "https://en.wikipedia.org/wiki/List_of_entertainment_events_at_Madison_Square_Garden",
+      "source_title": "List of entertainment events at Madison Square Garden \u2014 1987",
+      "notes": "Secondary-source reported concert boxscore; attendance typically represents tickets sold, not independently measured turnstile attendance. Reported total across dates 1987-09-08, 1987-09-09. Not allocated to individual shows.",
+      "attendance_scope": "multi_show_total",
+      "show_count": 2,
+      "verification": "secondary_reported",
+      "capacity_basis": "Reported event configuration (sum across shows for aggregates)",
+      "source_line": 852
+    },
+    {
+      "date": "1993-12-17",
+      "end_date": "1993-12-23",
+      "performance": "Janet Jackson \u2014 Janet World Tour",
+      "performance_type": "Music concert",
+      "attendance": 14621,
+      "capacity": 14621,
+      "source_url": "https://en.wikipedia.org/wiki/List_of_entertainment_events_at_Madison_Square_Garden",
+      "source_title": "List of entertainment events at Madison Square Garden \u2014 1993",
+      "notes": "Secondary-source reported concert boxscore; attendance typically represents tickets sold, not independently measured turnstile attendance. Reported total across dates 1993-12-17, 1993-12-18, 1993-12-22, 1993-12-23. Not allocated to individual shows. SCOPE AMBIGUITY: source rowspan spans multiple dates but reported figure resembles single-show capacity; excluded from usable data.",
+      "attendance_scope": "multi_show_total",
+      "show_count": 4,
+      "verification": "secondary_reported",
+      "capacity_basis": "Reported event configuration (sum across shows for aggregates)",
+      "source_line": 1051
+    },
+    {
+      "date": "1994-06-20",
+      "end_date": "1994-06-30",
+      "performance": "Barbra Streisand \u2014 Barbra Streisand in Concert",
+      "performance_type": "Music concert",
+      "attendance": 94284,
+      "capacity": 94284,
+      "source_url": "https://en.wikipedia.org/wiki/List_of_entertainment_events_at_Madison_Square_Garden",
+      "source_title": "List of entertainment events at Madison Square Garden \u2014 1994",
+      "notes": "Secondary-source reported concert boxscore; attendance typically represents tickets sold, not independently measured turnstile attendance. Reported total across dates 1994-06-20, 1994-06-23, 1994-06-26, 1994-06-28, 1994-06-30. Not allocated to individual shows.",
+      "attendance_scope": "multi_show_total",
+      "show_count": 5,
+      "verification": "secondary_reported",
+      "capacity_basis": "Reported event configuration (sum across shows for aggregates)",
+      "source_line": 1065
+    },
+    {
+      "date": "1994-07-10",
+      "end_date": "1994-07-12",
+      "performance": "Barbra Streisand \u2014 Barbra Streisand in Concert",
+      "performance_type": "Music concert",
+      "attendance": 94284,
+      "capacity": 94284,
+      "source_url": "https://en.wikipedia.org/wiki/List_of_entertainment_events_at_Madison_Square_Garden",
+      "source_title": "List of entertainment events at Madison Square Garden \u2014 1994",
+      "notes": "Secondary-source reported concert boxscore; attendance typically represents tickets sold, not independently measured turnstile attendance. Reported total across dates 1994-07-10, 1994-07-12. Not allocated to individual shows.",
+      "attendance_scope": "multi_show_total",
+      "show_count": 2,
+      "verification": "secondary_reported",
+      "capacity_basis": "Reported event configuration (sum across shows for aggregates)",
+      "source_line": 1072
+    },
+    {
+      "date": "1997-04-12",
+      "end_date": null,
+      "performance": "Celine Dion \u2014 Falling Into You Around the World Tour",
+      "performance_type": "Music concert",
+      "attendance": 13524,
+      "capacity": 13524,
+      "source_url": "https://en.wikipedia.org/wiki/List_of_entertainment_events_at_Madison_Square_Garden",
+      "source_title": "List of entertainment events at Madison Square Garden \u2014 1997",
+      "notes": "Secondary-source reported concert boxscore; attendance typically represents tickets sold, not independently measured turnstile attendance.",
+      "attendance_scope": "event",
+      "show_count": 1,
+      "verification": "secondary_reported",
+      "capacity_basis": "Reported event configuration (sum across shows for aggregates)",
+      "source_line": 1166
+    },
+    {
+      "date": "2005-10-07",
+      "end_date": "2005-10-14",
+      "performance": "U2 \u2014 Vertigo Tour",
+      "performance_type": "Music concert",
+      "attendance": 130589,
+      "capacity": 130589,
+      "source_url": "https://en.wikipedia.org/wiki/List_of_entertainment_events_at_Madison_Square_Garden",
+      "source_title": "List of entertainment events at Madison Square Garden \u2014 2005",
+      "notes": "Secondary-source reported concert boxscore; attendance typically represents tickets sold, not independently measured turnstile attendance. Reported total across dates 2005-10-07, 2005-10-08, 2005-10-10, 2005-10-11, 2005-10-14. Not allocated to individual shows.",
+      "attendance_scope": "multi_show_total",
+      "show_count": 5,
+      "verification": "secondary_reported",
+      "capacity_basis": "Reported event configuration (sum across shows for aggregates)",
+      "source_line": 1470
+    },
+    {
+      "date": "2006-02-04",
+      "end_date": "2006-02-05",
+      "performance": "Rain \u2014 Rainy Day 2005 Tour",
+      "performance_type": "Music concert",
+      "attendance": 12000,
+      "capacity": 12000,
+      "source_url": "https://en.wikipedia.org/wiki/List_of_entertainment_events_at_Madison_Square_Garden",
+      "source_title": "List of entertainment events at Madison Square Garden \u2014 2006",
+      "notes": "Secondary-source reported concert boxscore; attendance typically represents tickets sold, not independently measured turnstile attendance. Reported total across dates 2006-02-04, 2006-02-05. Not allocated to individual shows. SCOPE AMBIGUITY: source rowspan spans multiple dates but reported figure resembles single-show capacity; excluded from usable data.",
+      "attendance_scope": "multi_show_total",
+      "show_count": 2,
+      "verification": "secondary_reported",
+      "capacity_basis": "Reported event configuration (sum across shows for aggregates)",
+      "source_line": 1493
+    },
+    {
+      "date": "2011-01-18",
+      "end_date": null,
+      "performance": "Prince \u2014 Welcome 2 America",
+      "performance_type": "Music concert",
+      "attendance": 70855,
+      "capacity": 72911,
+      "source_url": "https://en.wikipedia.org/wiki/List_of_entertainment_events_at_Madison_Square_Garden",
+      "source_title": "List of entertainment events at Madison Square Garden \u2014 2011",
+      "notes": "Secondary-source reported concert boxscore; attendance typically represents tickets sold, not independently measured turnstile attendance.",
+      "attendance_scope": "event",
+      "show_count": 1,
+      "verification": "secondary_reported",
+      "capacity_basis": "Reported event configuration (sum across shows for aggregates)",
+      "source_line": 1673
+    }
+  ]
+}

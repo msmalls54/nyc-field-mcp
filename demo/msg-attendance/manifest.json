@@ -1,0 +1,75 @@
+{
+  "dataset_id": "madison-square-garden-attendance",
+  "schema_version": "1.0.0",
+  "summary": {
+    "record_count": 3156,
+    "aggregate_report_count": 148,
+    "related_game_reference_count": 224,
+    "review_record_count": 1,
+    "by_type": {
+      "nba_basketball": {
+        "records": 2543,
+        "with_attendance": 2050,
+        "with_percentage": 2050,
+        "date_from": "1968-02-14",
+        "date_through": "2026-11-29"
+      },
+      "college_basketball": {
+        "records": 484,
+        "with_attendance": 467,
+        "with_percentage": 467,
+        "date_from": "1982-01-06",
+        "date_through": "2026-11-15"
+      },
+      "music": {
+        "records": 129,
+        "with_attendance": 129,
+        "with_percentage": 129,
+        "date_from": "1976-03-11",
+        "date_through": "2025-07-12"
+      }
+    }
+  },
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 7052,
+      "sha256": "4277cdf14c2c325d9bf094c77b1f75154b84f9d9bc1d00976b8830e3b3e47218"
+    },
+    {
+      "name": "collection_coverage.json",
+      "bytes": 37448,
+      "sha256": "1f4e49bd74cca89779090a49dca0f21a1e966ccf67a556bfba5646cd2a65ef30"
+    },
+    {
+      "name": "msg_attendance.json",
+      "bytes": 5465502,
+      "sha256": "af815afb1d93680d8385f5797567ba0a5165d7076b2aa58d70481fcfca9c8fdb"
+    },
+    {
+      "name": "msg_attendance.schema.json",
+      "bytes": 6640,
+      "sha256": "a2b4b5ecb5396f018a0606d1f83ca198014fc5c4eea29c779b81309c2e4d4189"
+    },
+    {
+      "name": "msg_concert_aggregates.csv",
+      "bytes": 136204,
+      "sha256": "7b8848b704c34756dd66ee72691f31de1e9a309ed4dd76416dcf9ead8df61efc"
+    },
+    {
+      "name": "msg_events.csv",
+      "bytes": 2431488,
+      "sha256": "80ffd22746044bcaa19d7e3d56d9eadf144bac058c6ee21e69a10ad35f6eeeea"
+    },
+    {
+      "name": "msg_related_college_games.csv",
+      "bytes": 222911,
+      "sha256": "ebc4e858820507674239efd4cee0f572862d42c475a7a1592e8288797700e104"
+    },
+    {
+      "name": "validation_report.json",
+      "bytes": 645,
+      "sha256": "aeedca59f92f05d4672a4742a92bd4a8107f441e358cdbff47bb98a14608e8f5"
+    }
+  ]
+}
