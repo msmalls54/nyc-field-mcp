@@ -65,7 +65,7 @@ At Seventh Avenue and West 32nd Street, Penn Station and the Garden share a fron
 
 *Seventh Avenue at West 32nd Street. NYC DOT frame retrieved December 5 at 2:22 p.m. ET. Each box marks a detection in this still.*
 
-The final field watch archived **638 camera sample records across 29 sweeps**. The last sweep started at 4:16 p.m. ET. Pedestrian detections moved in different directions across the two Eighth Avenue approaches. These counts describe people visible in individual frames. [Field watch recap](https://github.com/msmalls54/nyc-field-mcp/blob/0a63907f32cae4c5eef6dc44ca4a49c918a8f410/demo/msg-watch-recap.md)
+The final field watch archived **638 camera sample records across 29 sweeps**. The last sweep started at 4:16 p.m. ET. The two Eighth Avenue approaches showed different patterns in the number of pedestrians detected per frame. [Field watch recap](https://github.com/msmalls54/nyc-field-mcp/blob/0a63907f32cae4c5eef6dc44ca4a49c918a8f410/demo/msg-watch-recap.md)
 
 ## How the research gets bought
 
