@@ -8,7 +8,7 @@ A trader following Madison Square Garden can look up the final score. What happe
 
 ## What happened at the Garden
 
-During the St. John’s game, Neon called **16 restaurants and bars**. Six hosts reported **no wait for two**. One of those six was Tír na Nóg. On the postgame callback, its host said they could take tables again around **6:30–7 p.m.** and were taking no walk-ins. That was a change in seating availability at one venue. A trader can open both calls’ evidence and decide what weight to give it. [Field observations](https://github.com/msmalls54/nyc-field-mcp/blob/field-data/demo/msg.json)
+During the St. John’s game, Neon called **16 restaurants and bars**. Six hosts reported **no wait for two**. At **The Keg Room**, the estimate went from **no wait during the game to 10–15 minutes afterward**. Asked if they expected more walk-ins in the next half hour, the host said “We do.” Tír na Nóg also reported no wait during the game. On the callback its host said they could take tables again around **6:30–7 p.m.** Those are two venue-level changes a trader can check against the call times. [Field observations](https://github.com/msmalls54/nyc-field-mcp/blob/field-data/demo/msg.json)
 
 The street cameras answered a different question. They showed pedestrians at Seventh Avenue and West 32nd Street, where Penn Station and the Garden share a frontage. Two runners submitted **seven field receipts** from the area. Their photos and clips let the researcher inspect the scene from the sidewalk. Each runner received a **$5 Stripe sandbox credit** and a receipt. [Runner workflow](field-mcp/RUNNER.md)
 
