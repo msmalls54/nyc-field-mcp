@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { mkdir, writeFile, rename } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
+import { approachTraffic } from "./approach-traffic.js";
 import { MongoClient } from "mongodb";
 
 const repo = "msmalls54/nyc-field-mcp";
@@ -53,6 +54,7 @@ async function buildFeed() {
     ...project(approachWindow,["start","end_exclusive","interval_seconds","intersection","source"]),samples:approachSamples
   } : null,event_id:"401909745",venue:"Madison Square Garden",timezone:"America/New_York",
     game:topic("msg_game").map(r=>project(r,["observed_at","phase","period","clock","scores","source"])),
+    approach_traffic:await approachTraffic(cameraRows, db.collection("watch_photos")),
     camera_samples:cameraSamples,restaurants:phones("msg_restaurant"),venue_desks:phones("msg_venue_desk"),
     bike_stations:bikes.map(r=>project(r,["station_id","station_name","reported_at","fetched_at","available_bikes","available_docks","disabled_bikes","disabled_docks"])),
     runner_receipts:topic("msg_runner").map(r=>({...project(r,["observed_at","phase","media_kind","verified_receipt","runner_reported_count","interval_seconds"]),

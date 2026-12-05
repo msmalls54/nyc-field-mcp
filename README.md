@@ -60,6 +60,7 @@ gh api -H 'Accept: application/vnd.github.raw+json' \
 | JSON field | How to use it |
 | --- | --- |
 | `game` | ESPN checks in time order. Use the last item for score and clock. |
+| `approach_traffic` | Compare visible person detections between the latest two distinct stills at each MSG approach. Pairs must pass a background similarity check. The counts measure people visible in each frame. Direction requires a sequence that shows movement. |
 | `camera_samples` | Group by `camera_id`, then by sweep. `observed_at` is retrieval time. `coordinates_lat_lon` is [latitude, longitude]. OpenCV counts are per frame. Check `same_as_previous` and camera angle before comparing. |
 | `photos` | Saved representative MSG and Target JPEGs. The hash and timestamp identify the observation. The DOT URL in a camera sample points to the latest public view. |
 | `restaurants`, `venue_desks` | Match the venue across phases. Preserve zero, unknown, ranges, and exclusive upper bounds. A valet estimate under ten minutes has an exclusive upper bound of 10. |
