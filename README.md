@@ -31,7 +31,9 @@ flowchart TD
 
 **[Connect Claude or Codex and run the live MSG camera demo →](field-mcp/README.md#connect-your-agent-for-the-live-demo)**
 
-The public demo exposes the field desk contact card, MSG event context, cameras, Citi Bike and Delphi tools. The field desk operates the phone, runner and payment tools through its private MCP connection. [Inspect the public tools](field-mcp/README.md)
+The public demo exposes the field desk contact card, MSG event context and historical attendance, NYC street cameras, Citi Bike and Delphi tools. The field desk operates the phone, runner and payment tools through its private MCP connection. [Inspect the public tools](field-mcp/README.md)
+
+See the [sourced pitch numbers](docs/pitch-numbers.md) for alternative-data spending estimates and illustrative customer billings at different adoption levels.
 
 ## What the agent observed at MSG
 
