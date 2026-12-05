@@ -1,6 +1,10 @@
 # Kenny
 
-**Kenny is an alternative-data MCP for traders.** A research desk connects its own agent to Kenny to call businesses, inspect cameras, and commission fieldwork. The desk can ask for a new observation or buy access to a dataset Kenny has already collected.
+**Kenny is the MCP that lets a trader’s agent collect real-world data on demand.** Ask how busy a venue is. The agent can retrieve a city camera frame, call a business for its current wait, or commission a person to record what the camera misses. Each observation comes back with a source and a time. At Madison Square Garden, the team combined all three methods in one research workflow.
+
+**How a runner fits in.** Luma carries the assignment invitation. A real person uses their phone to ask questions and send a photo or clip. The field desk records what arrived, and Stripe issues the runner’s sandbox credit. The phone, invitation, contributor and payment each play a distinct part in collecting the evidence. [Runner workflow](field-mcp/RUNNER.md)
+
+The same MCP could later give an agent a satellite view. A proposed SkyFi tool would let a freight analyst request archived imagery of a port and compare two dated scenes. [Satellite example](#beyond-nyc--a-proposed-satellite-connection)
 
 ## How Kenny can earn revenue
 
@@ -31,7 +35,7 @@ The public demo exposes the field desk contact card, MSG event context, cameras,
 
 At the December 5, 2026 Agentic Finance Hack in New York, we asked whether nearby bars quoted longer waits after the St. John’s game at Madison Square Garden. Gemini called hosts through AgentPhone and asked how long two people would wait for a table. At 12:58 p.m. ET, The Keg Room reported **no wait for two**. At 2:39 p.m. ET, the same bar quoted **10–15 minutes**. Both records include the survey question, call start time, host-reported estimate and a SHA-256 fingerprint of the private provider record. [Inspect the pinned MSG snapshot](https://github.com/msmalls54/nyc-field-mcp/blob/528ffe724295976ac2999bb87e5016d5e6e480b1/demo/msg.json)
 
-We built Kenny for the event’s **Markets & Trading** and **Agentic Payments** tracks. A second agent bought those same two Keg Room observations for **$1 in the Stripe sandbox** after checking the delivery terms. [Purchase receipt](demo/keg-wait-receipt.json) · [Hackathon brief](https://luma.com/financehack) · [Open the system map](https://nyc-field-production.up.railway.app/) · [Connect an MCP client](field-mcp/README.md)
+We built Kenny for the event’s **Markets & Trading** and **Agentic Payments** tracks. The public endpoint lets another agent repeat the camera lookup. [Hackathon brief](https://luma.com/financehack) · [Open the system map](https://nyc-field-production.up.railway.app/) · [Connect an MCP client](field-mcp/README.md)
 
 Gemini called **16 restaurants and bars** during the game. Six hosts quoted no wait for a walk-in party of two. In its first round of callbacks after the final, Gemini called seven restaurants. The Keg Room gave the only numeric wait in that round. Tír na Nóg gave a seating availability update, two calls yielded no estimate, and three went unanswered. Two venue desks were tracked separately.
 
