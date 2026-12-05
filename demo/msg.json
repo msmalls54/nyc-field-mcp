@@ -47,6 +47,17 @@
         "ARIZ": "41"
       },
       "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401909745"
+    },
+    {
+      "observed_at": "2026-12-05T18:38:09.869Z",
+      "phase": "STATUS_IN_PROGRESS",
+      "period": 2,
+      "clock": "10:57",
+      "scores": {
+        "SJU": "44",
+        "ARIZ": "48"
+      },
+      "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401909745"
     }
   ],
   "camera_samples": [
