@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f1">
+  <meta name="description" content="Field evidence Kenny collected around Madison Square Garden on December 5, 2026: wait quotes, cameras, Citi Bike, tickets and payments.">
+  <title>Kenny | MSG field evidence, Dec 5 2026</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f5f1; --white: #fff; --ink: #192a27; --muted: #596b66; --faint: #8a9a94;
+      --line: #d4dfd9; --grid: #e6ece8; --green: #176b54; --blue: #305f83; --amber: #a66019;
+      --band: #e4f2eb; --shadow: 0 14px 42px rgba(24,42,37,.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: var(--ink); line-height: 1.45;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(ellipse at 48% -12%, #dcebe1 0, transparent 48rem), var(--paper);
+    }
+    a { color: var(--green); text-underline-offset: .18em; }
+    .shell { width: min(1180px, calc(100% - 32px)); margin: auto; padding: 30px 0 40px; display: flex; flex-direction: column; gap: 22px; }
+    .eyebrow { color: var(--green); font-size: .72rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; margin: 0; }
+    h1 { margin: 6px 0 0; font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.08; letter-spacing: -.04em; }
+    .lede { max-width: 68ch; margin: 10px 0 0; color: var(--muted); font-size: 1rem; }
+    .lede b { color: var(--ink); }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .nav a { padding: 7px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--white); font-size: .82rem; font-weight: 700; text-decoration: none; }
+    .nav a.primary { background: var(--green); border-color: var(--green); color: #fff; }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .card { background: rgba(255,255,255,.82); border: 1px solid var(--line); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); min-width: 0; }
+    .label { margin: 0; color: var(--muted); font-size: .78rem; font-weight: 700; }
+    .big { margin: 6px 0; font-size: 2rem; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .sub { margin: 0; color: var(--muted); font-size: .8rem; }
+    h2 { margin: 0 0 4px; font-size: 1.15rem; letter-spacing: -.02em; }
+    h3 { margin: 0 0 4px; font-size: .95rem; }
+    .note { margin: 8px 0 0; color: var(--muted); font-size: .8rem; max-width: 78ch; }
+    .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+    .chart { position: relative; width: 100%; min-height: 220px; }
+    .chart svg { display: block; overflow: visible; }
+    .axis text, .lab { fill: var(--muted); font-size: 11.5px; font-family: inherit; }
+    .axis line, .axis path { stroke: #b9c7c0; }
+    .grid line { stroke: var(--grid); }
+    .ref { stroke: var(--faint); stroke-dasharray: 3 3; }
+    .band { fill: var(--band); }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 8px 0; padding: 0; list-style: none; color: var(--muted); font-size: .78rem; }
+    .legend li { display: flex; align-items: center; gap: 6px; }
+    .sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .sw.line { width: 14px; height: 3px; border-radius: 2px; }
+    .sw.hollow { border: 1.5px solid var(--faint); }
+    .sw.bandsw { width: 14px; border-radius: 2px; background: var(--band); border: 1px solid #c8dfd3; }
+    .tip { position: absolute; z-index: 3; pointer-events: none; background: var(--white); border: 1px solid var(--line); box-shadow: 0 8px 22px rgba(24,42,37,.14); border-radius: 9px; padding: 7px 9px; font-size: .78rem; max-width: 250px; }
+    .tip div:first-child { font-weight: 750; }
+    .tip div + div { color: var(--muted); }
+    .photo { width: 100%; height: auto; border-radius: 10px; display: block; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .8rem; font-variant-numeric: tabular-nums; }
+    th { text-align: left; color: var(--muted); font-weight: 700; border-bottom: 1px solid var(--line); padding: 7px 8px; white-space: nowrap; }
+    td { border-bottom: 1px solid var(--grid); padding: 7px 8px; vertical-align: top; }
+    td.num { text-align: right; }
+    details summary { cursor: pointer; font-weight: 750; }
+    footer { color: var(--muted); font-size: .78rem; }
+    footer code { font-size: .74rem; }
+    @media (max-width: 520px) { .big { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main class="shell">
+  <header>
+    <p class="eyebrow">Kenny · Agentic Finance Hack · Madison Square Garden · Dec 5, 2026</p>
+    <h1>Did bars near MSG get busier after the St. John’s game?</h1>
+    <p class="lede">One bar’s quote moved. The Keg Room told Gemini <b data-v="kegBefore">—</b> for a party of two during the game and <b data-v="kegAfter">—</b> after the final. Ticket data points to a lighter crowd: <b data-v="sold">—</b> of primary seats had sold by December 3.</p>
+    <nav class="nav"><a class="primary" href="/">System map</a><a href="https://github.com/msmalls54/nyc-field-mcp">Repository</a><a href="https://github.com/msmalls54/nyc-field-mcp/blob/main/field-mcp/README.md#connect-your-agent-for-the-live-demo">Connect an MCP client</a></nav>
+  </header>
+
+  <section class="tiles" aria-label="Headline numbers">
+    <div class="card"><p class="label">The Keg Room · during the game</p><p class="big" data-v="kegBefore">—</p><p class="sub">Walk-in wait for two, called at <span data-v="kegBeforeTime">—</span> ET</p></div>
+    <div class="card"><p class="label">The Keg Room · after the final</p><p class="big" data-v="kegAfter">—</p><p class="sub">Called at <span data-v="kegAfterTime">—</span> ET. Asked about more walk-ins, the host said “We do.”</p></div>
+    <div class="card"><p class="label">In-game calls quoting no wait</p><p class="big"><span data-v="igNoWait">—</span> of <span data-v="igCalls">—</span></p><p class="sub"><span data-v="igNone">—</span> calls gave no usable estimate.</p></div>
+    <div class="card"><p class="label">Primary seats sold by Dec 3</p><p class="big" data-v="sold">—</p><p class="sub">ESPN attendance <span data-v="att">—</span>, against <span data-v="prior">—</span> at St. John’s v. UConn in Feb 2025.</p></div>
+    <div class="card"><p class="label">Buyer agent paid</p><p class="big" data-v="paid">—</p><p class="sub">Stripe test mode, for both Keg Room observations after checking the delivery terms.</p></div>
+  </section>
+
+  <section class="card" id="calls">
+    <h2>Every wait quote, by call time</h2>
+    <p class="note">Gemini called 16 restaurants and bars during the game and called seven back after the final. Times are Eastern.</p>
+    <ul class="legend"><li><span class="sw" style="background:var(--green)"></span>No wait</li><li><span class="sw" style="background:var(--amber)"></span>Numeric wait</li><li><span class="sw hollow"></span>No estimate</li><li><span class="sw bandsw"></span>Game in progress</li></ul>
+    <div class="chart" style="min-height:380px" data-chart="timeline"></div>
+    <p class="note">Only <span data-v="pgNum">—</span> of <span data-v="pgCalls">—</span> postgame callbacks produced a numeric wait, and callbacks went to venues that had answered earlier. Read this as one venue’s quote changing, not as a neighborhood measure.</p>
+  </section>
+
+  <section id="street">
+    <h2>Street signals around the Garden</h2>
+    <div class="two">
+      <div class="card"><h3>People and vehicles detected per camera sweep</h3><ul class="legend"><li><span class="sw line" style="background:var(--green)"></span>People</li><li><span class="sw line" style="background:var(--blue)"></span>Vehicles</li></ul><div class="chart" data-chart="cams"></div><p class="note">Each point sums OpenCV detections across <span data-v="camsN">—</span> NYC DOT stills. They count objects in a frame, not unique people.</p></div>
+      <div class="card"><h3>Bikes available at two Citi Bike stations</h3><ul class="legend"><li><span class="sw line" style="background:var(--green)"></span>8 Ave &amp; W 33 St</li><li><span class="sw line" style="background:var(--blue)"></span>8 Ave &amp; W 31 St</li></ul><div class="chart" data-chart="bikes"></div><p class="note">Station readings from the Citi Bike feed. Archil kept the original bytes of a reading so another agent can verify it later.</p></div>
+      <div class="card"><h3>Seventh Avenue at West 32nd Street</h3><img class="photo" data-photo alt="NYC DOT camera still with OpenCV boxes around pedestrians and vehicles on the Seventh Avenue approach to MSG"><p class="note">NYC DOT frame, 2:22 p.m. ET. Two runners also sent <span data-v="rcpt">—</span> verified receipts from this frontage during the game, <span data-v="rcptVideo">—</span> of them video.</p></div>
+    </div>
+  </section>
+
+  <section id="tickets">
+    <h2>The ticket market pointed to soft demand</h2>
+    <div class="two">
+      <div class="card"><h3>Cheapest listed ticket, by marketplace</h3><ul class="legend"><li><span class="sw line" style="background:var(--green)"></span>Hello Tickets (fees in)</li><li><span class="sw line" style="background:var(--blue)"></span>Ticket Squeeze (before fees)</li><li><span class="sw line" style="background:var(--amber)"></span>TicketNetwork (before fees)</li><li><span class="sw hollow"></span>Left out</li></ul><div class="chart" data-chart="floor"></div><p class="note">The cheapest Hello Tickets listing fell <span data-v="floorDrop">—</span>, from <span data-v="floorHigh">—</span> on <span data-v="floorHighDate">—</span> to <span data-v="floorLatest">—</span> on game day. The $26 reading on Dec 3 sat far below every other marketplace that day, so it is drawn hollow and left out. Source: <a href="https://tixinfo.com/hall-of-fame-series-st-john-s-new-york-madison-square-garden-tickets/event/sg-18405277">TixInfo</a>.</p></div>
+      <div class="card"><h3>Tickets listed on Dec 3, by marketplace</h3><div class="chart" style="min-height:180px" data-chart="markets"></div><p class="note">Listed prices, not completed sales. The same seats can appear on several resale sites, so don’t add the counts. The Ticketmaster bar is unsold primary inventory. Source: <a href="https://ticketmarketdata.com/events/ev92131abrbh-arizona-at-st-johns-mens-basketball">Ticket Market Data</a>.</p></div>
+    </div>
+  </section>
+
+  <section class="card" id="payments">
+    <h2>How the evidence gets paid for</h2>
+    <p class="note">Kenny earns from hosted MCP access, commissioned fieldwork and dataset licenses. On Dec 5 both sides of the market ran in the Stripe sandbox: a buyer agent paid for evidence, and runners were paid for collecting it.</p>
+    <div class="table-wrap"><table><thead><tr><th>Flow</th><th>Party</th><th class="num">Amount</th><th>Mode</th><th>Evidence</th></tr></thead><tbody data-table="payments"></tbody></table></div>
+  </section>
+
+  <details class="card" id="call-log"><summary>Every call, with outcome and note</summary>
+    <div class="table-wrap"><table><thead><tr><th>Time (ET)</th><th>Venue</th><th>Phase</th><th>Outcome</th><th>Quote</th><th>Note</th></tr></thead><tbody data-table="calls"></tbody></table></div>
+  </details>
+
+  <footer>Built from <code>demo/msg.json</code> (SHA-256 <code data-v="snapshot">—</code>), <code>demo/msg-ticket-market.json</code> and <code>demo/keg-wait-receipt.json</code> in <a href="https://github.com/msmalls54/nyc-field-mcp">msmalls54/nyc-field-mcp</a>. Ticket figures come from TixInfo and Ticket Market Data, retrieved <span data-v="ticketAt">—</span>. TicketData and SeatData refused access and are not used.</footer>
+</main>
+
+<script type="application/json" id="kenny-data">/*KENNY_DATA*/null</script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script>
+(function () {
+  const D = JSON.parse(document.getElementById("kenny-data").textContent);
+  const C = { green: "#176b54", blue: "#305f83", amber: "#a66019", faint: "#8a9a94" };
+  const et = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" });
+  const dy = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric" });
+  const T = (s) => et.format(new Date(s));
+  const Dd = (s) => dy.format(typeof s === "string" && s.length === 10 ? new Date(s + "T00:00:00Z") : new Date(s));
+  const int = (n) => n.toLocaleString("en-US");
+
+  // Figures
+  const rest = D.calls.filter((c) => c.kind === "restaurant");
+  const ig = rest.filter((c) => c.phase === "during_game"), pg = rest.filter((c) => c.phase === "after_game");
+  const n = (rows, o) => rows.filter((c) => c.outcome === o).length;
+  const keg = (ph) => D.calls.find((c) => c.venue === "The Keg Room" && c.phase === ph) || {};
+  const a = D.attendance;
+  const hello = D.tickets.filter((r) => r.marketplace === "HelloTickets" && !r.outlier);
+  const high = hello.reduce((m, r) => (r.usd > m.usd ? r : m), hello[0]);
+  const latest = hello[hello.length - 1];
+  const values = {
+    kegBefore: keg("during_game").wait_label, kegAfter: keg("after_game").wait_label,
+    kegBeforeTime: T(keg("during_game").observed_at), kegAfterTime: T(keg("after_game").observed_at),
+    igNoWait: n(ig, "no wait"), igCalls: ig.length, igNone: n(ig, "no estimate"),
+    pgNum: n(pg, "numeric wait"), pgCalls: pg.length,
+    sold: Math.round((a.capacity - a.primary_available) / a.capacity * 100) + "%",
+    att: int(a.espn), prior: int(a.prior), paid: "$" + D.payments[0].usd.toFixed(2),
+    camsN: D.cameras[0].cameras, rcpt: D.receipts.length, rcptVideo: D.receipts.filter((r) => r.media_kind === "video").length,
+    floorDrop: Math.round((1 - latest.usd / high.usd) * 100) + "%", floorHigh: "$" + high.usd,
+    floorHighDate: Dd(high.date), floorLatest: "$" + latest.usd,
+    snapshot: D.snapshot_sha256.slice(0, 12) + "…", ticketAt: Dd(D.ticket_retrieved_at) + ", 2026",
+  };
+  document.querySelectorAll("[data-v]").forEach((el) => { el.textContent = values[el.dataset.v] ?? "—"; });
+  document.querySelector("[data-photo]").src = D.photo;
+
+  // Tables
+  function fill(name, rows) {
+    const tb = document.querySelector(`[data-table="${name}"]`);
+    tb.replaceChildren(...rows.map((cells) => {
+      const tr = document.createElement("tr");
+      cells.forEach(([v, cls]) => { const td = document.createElement("td"); if (cls) td.className = cls; td.textContent = v; tr.append(td); });
+      return tr;
+    }));
+  }
+  fill("payments", D.payments.map((p) => [[p.flow], [p.party], ["$" + p.usd.toFixed(2), "num"], [p.mode], [p.evidence]]));
+  fill("calls", D.calls.map((c) => [[T(c.observed_at)], [c.venue], [c.phase === "during_game" ? "During game" : "After final"], [c.outcome], [c.wait_label || "—"], [c.note]]));
+
+  if (!window.d3) {
+    document.querySelectorAll("[data-chart]").forEach((el) => { el.textContent = "Charts need the d3 library, which did not load. The numbers above and the tables below still apply."; el.className = "note"; });
+    return;
+  }
+
+  // Chart helpers
+  function tip(box) {
+    const t = document.createElement("div"); t.className = "tip"; t.hidden = true; box.append(t);
+    return {
+      show(ev, lines) {
+        t.replaceChildren(...lines.filter(Boolean).map((l) => { const e = document.createElement("div"); e.textContent = l; return e; }));
+        t.hidden = false;
+        const r = box.getBoundingClientRect();
+        let x = ev.clientX - r.left + 12;
+        if (x + t.offsetWidth > r.width) x = Math.max(0, ev.clientX - r.left - t.offsetWidth - 12);
+        t.style.left = x + "px"; t.style.top = (ev.clientY - r.top + 12) + "px";
+      },
+      hide() { t.hidden = true; },
+    };
+  }
+  function widest(svg, labels) {
+    const g = svg.append("g").attr("class", "axis"); let m = 0;
+    labels.forEach((l) => { m = Math.max(m, g.append("text").text(l).node().getComputedTextLength()); });
+    g.remove(); return m;
+  }
+  const finalAt = (D.game.find((g) => g.final) || {}).observed_at;
+
+  function lines(el, o) {
+    el.replaceChildren();
+    const W = el.clientWidth, H = 220, B = 24;
+    const svg = d3.select(el).append("svg").attr("width", W).attr("height", H).attr("role", "img").attr("aria-label", o.aria);
+    const pts = o.series.flatMap((s) => s.points.map((p) => ({ ...p, s })));
+    const ex = o.extras || [];
+    const y = d3.scaleLinear().domain([0, d3.max(pts.concat(ex), (p) => p.y) || 1]).nice().range([H - B, 10]);
+    const yt = y.ticks(4);
+    const m = { l: widest(svg, yt.map(o.yFmt)) + 10, r: 18 };
+    const x = d3.scaleUtc().domain(d3.extent(pts.concat(ex), (p) => p.x)).range([m.l, W - m.r]);
+    svg.append("g").attr("class", "grid").selectAll("line").data(yt).join("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y).attr("y2", y);
+    svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - B})`)
+      .call(d3.axisBottom(x).ticks(Math.max(2, Math.min(6, Math.floor((W - m.l - m.r) / 85)))).tickFormat(o.xFmt).tickSizeOuter(0));
+    svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`)
+      .call(d3.axisLeft(y).tickValues(yt).tickFormat(o.yFmt).tickSize(0).tickPadding(6)).call((g) => g.select(".domain").remove());
+    (o.markers || []).forEach((mk) => {
+      const mx = x(mk.x); if (mx < m.l || mx > W - m.r) return;
+      svg.append("line").attr("class", "ref").attr("x1", mx).attr("x2", mx).attr("y1", 10).attr("y2", H - B);
+      svg.append("text").attr("class", "lab").attr("x", mx > W - 60 ? mx - 4 : mx + 4).attr("text-anchor", mx > W - 60 ? "end" : "start").attr("y", 20).text(mk.label);
+    });
+    const ln = d3.line().x((p) => x(p.x)).y((p) => y(p.y));
+    o.series.forEach((s) => {
+      svg.append("path").attr("d", ln(s.points)).attr("fill", "none").attr("stroke", s.color).attr("stroke-width", 2);
+      if (o.dots !== false) svg.append("g").selectAll("circle").data(s.points).join("circle").attr("cx", (p) => x(p.x)).attr("cy", (p) => y(p.y)).attr("r", 2.5).attr("fill", s.color);
+    });
+    ex.forEach((p) => {
+      svg.append("circle").attr("cx", x(p.x)).attr("cy", y(p.y)).attr("r", 4).attr("fill", "none").attr("stroke", C.faint).attr("stroke-width", 1.5);
+      svg.append("text").attr("class", "lab").attr("x", x(p.x) - 8).attr("y", y(p.y) + 4).attr("text-anchor", "end").text(p.label);
+    });
+    const tp = tip(el);
+    const hi = svg.append("circle").attr("r", 5).attr("fill", "none").attr("stroke", "#192a27").style("display", "none");
+    svg.append("rect").attr("x", m.l).attr("width", Math.max(0, W - m.l - m.r)).attr("height", H - B).attr("fill", "transparent")
+      .on("pointermove", (ev) => {
+        const [px, py] = d3.pointer(ev);
+        const p = d3.least(pts, (q) => Math.hypot(x(q.x) - px, y(q.y) - py)); if (!p) return;
+        hi.style("display", null).attr("cx", x(p.x)).attr("cy", y(p.y));
+        tp.show(ev, [p.s.name, o.tipX(p.x), o.yFmt(p.y) + (o.unit || "")]);
+      })
+      .on("pointerleave", () => { hi.style("display", "none"); tp.hide(); });
+  }
+
+  const charts = {
+    timeline(el) {
+      el.replaceChildren();
+      const calls = rest.map((c) => ({ ...c, at: new Date(c.observed_at) }));
+      const venues = [...new Set(calls.map((c) => c.venue))];
+      const W = el.clientWidth, row = 20, top = 26, H = top + venues.length * row + 28;
+      const svg = d3.select(el).append("svg").attr("width", W).attr("height", H).attr("role", "img")
+        .attr("aria-label", `Timeline of wait-quote calls to ${venues.length} restaurants and bars, during and after the game`);
+      const lw = Math.min(widest(svg, venues), W * 0.4), m = { l: lw + 12, r: 62 };
+      const ext = d3.extent(calls, (c) => c.at);
+      const x = d3.scaleUtc().domain([d3.utcMinute.offset(ext[0], -6), d3.utcMinute.offset(ext[1], 6)]).range([m.l, W - m.r]);
+      const y = (v) => top + venues.indexOf(v) * row + row / 2;
+      if (finalAt) {
+        const fx = Math.max(m.l, Math.min(x(new Date(finalAt)), W - m.r));
+        svg.append("rect").attr("class", "band").attr("x", m.l).attr("y", top - 4).attr("width", fx - m.l).attr("height", venues.length * row + 8);
+        svg.append("line").attr("class", "ref").attr("x1", fx).attr("x2", fx).attr("y1", top - 4).attr("y2", H - 28);
+        svg.append("text").attr("class", "lab").attr("x", fx).attr("y", 14).attr("text-anchor", fx > W - 140 ? "end" : "middle").text("Final first seen " + T(finalAt));
+      }
+      svg.append("g").attr("class", "grid").selectAll("line").data(venues).join("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y).attr("y2", y);
+      svg.append("g").selectAll("text").data(venues).join("text").attr("class", "lab").attr("x", lw + 4).attr("y", y).attr("dy", "0.35em").attr("text-anchor", "end").text((v) => v)
+        .each(function (v) { let s = v; while (this.getComputedTextLength() > lw && s.length > 4) { s = s.slice(0, -2); this.textContent = s + "…"; } });
+      svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - 28})`)
+        .call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - m.l - m.r) / 90))).tickFormat(T).tickSizeOuter(0));
+      const color = (c) => (c.outcome === "no wait" ? C.green : c.outcome === "numeric wait" ? C.amber : null);
+      const g = svg.append("g").selectAll("g").data(calls).join("g").attr("transform", (c) => `translate(${x(c.at)},${y(c.venue)})`);
+      g.append("circle").attr("r", 5).attr("fill", (c) => color(c) || "none").attr("stroke", (c) => color(c) || C.faint).attr("stroke-width", 1.5);
+      g.filter((c) => c.outcome === "numeric wait").append("text").attr("class", "lab").attr("x", 9).attr("dy", "0.35em").text((c) => c.wait_label);
+      const tp = tip(el);
+      g.append("circle").attr("r", 10).attr("fill", "transparent")
+        .on("pointermove", (ev, c) => tp.show(ev, [c.venue, T(c.at) + " ET · " + (c.phase === "during_game" ? "during the game" : "after the final"), c.wait_label || c.outcome, c.note]))
+        .on("pointerleave", () => tp.hide());
+    },
+    cams(el) {
+      const pts = (k) => D.cameras.map((r) => ({ x: new Date(r.observed_at), y: r[k] }));
+      lines(el, { aria: "Line chart of people and vehicles detected per sweep of 22 cameras near MSG",
+        series: [{ name: "People", color: C.green, points: pts("people") }, { name: "Vehicles", color: C.blue, points: pts("vehicles") }],
+        xFmt: T, yFmt: int, tipX: (s) => T(s) + " ET", unit: " detected", markers: finalAt ? [{ x: new Date(finalAt), label: "Final" }] : [] });
+    },
+    bikes(el) {
+      const st = [["8 Ave & W 33 St", C.green], ["8 Ave & W 31 St", C.blue]];
+      lines(el, { aria: "Line chart of bikes available at two Citi Bike stations on Eighth Avenue",
+        series: st.map(([name, color]) => ({ name, color, points: D.bikes.filter((b) => b.station === name).map((b) => ({ x: new Date(b.fetched_at), y: b.bikes })) })),
+        xFmt: T, yFmt: int, tipX: (s) => T(s) + " ET", unit: " bikes", markers: finalAt ? [{ x: new Date(finalAt), label: "Final" }] : [] });
+    },
+    floor(el) {
+      const mk = [["HelloTickets", "Hello Tickets", C.green], ["Ticket Squeeze", "Ticket Squeeze", C.blue], ["TicketNetwork", "TicketNetwork", C.amber]];
+      const pt = (r) => ({ x: new Date(r.date + "T00:00:00Z"), y: r.usd });
+      lines(el, { aria: "Line chart of the cheapest listed ticket on three marketplaces from October 3 to December 5", dots: false,
+        series: mk.map(([key, name, color]) => ({ name, color, points: D.tickets.filter((r) => r.marketplace === key && !r.outlier).map(pt) })),
+        extras: D.tickets.filter((r) => r.outlier).map((r) => ({ ...pt(r), label: "$" + r.usd + " left out" })),
+        xFmt: Dd, yFmt: (v) => "$" + v, tipX: Dd });
+    },
+    markets(el) {
+      el.replaceChildren();
+      const rows = [...D.markets].sort((p, q) => q.tickets - p.tickets);
+      const W = el.clientWidth, bh = 28, H = rows.length * bh + 6;
+      const svg = d3.select(el).append("svg").attr("width", W).attr("height", H).attr("role", "img").attr("aria-label", "Bar chart of tickets listed on each marketplace on December 3");
+      const names = rows.map((r) => r.name + (r.side === "primary" ? " (primary)" : ""));
+      const vals = rows.map((r) => int(r.tickets) + (r.lowest_all_in ? " · from $" + r.lowest_all_in : ""));
+      const lw = widest(svg, names), vw = widest(svg, vals);
+      const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.tickets)]).range([0, Math.max(10, W - lw - vw - 28)]);
+      const g = svg.selectAll("g").data(rows).join("g").attr("transform", (r, i) => `translate(0,${i * bh + 3})`);
+      g.append("text").attr("class", "lab").attr("x", lw).attr("y", bh / 2).attr("dy", "0.35em").attr("text-anchor", "end").text((r, i) => names[i]);
+      g.append("rect").attr("x", lw + 8).attr("y", 5).attr("height", bh - 12).attr("rx", 2).attr("width", (r) => Math.max(1, x(r.tickets))).attr("fill", (r) => (r.side === "primary" ? C.faint : C.green));
+      g.append("text").attr("class", "lab").attr("x", (r) => lw + 14 + x(r.tickets)).attr("y", bh / 2).attr("dy", "0.35em").text((r, i) => vals[i]);
+      const tp = tip(el);
+      g.append("rect").attr("width", W).attr("height", bh).attr("fill", "transparent")
+        .on("pointermove", (ev, r) => tp.show(ev, [r.name + " · " + r.side, int(r.tickets) + " tickets listed", r.lowest_all_in ? `Lowest $${r.lowest_all_in} all-in · median $${r.median_all_in}` : "No price published"]))
+        .on("pointerleave", () => tp.hide());
+    },
+  };
+
+  const widths = new Map();
+  const ro = new ResizeObserver((entries) => {
+    for (const e of entries) {
+      const w = Math.round(e.contentRect.width);
+      if (widths.get(e.target) === w) continue;
+      widths.set(e.target, w);
+      charts[e.target.dataset.chart](e.target);
+    }
+  });
+  document.querySelectorAll("[data-chart]").forEach((el) => ro.observe(el));
+})();
+</script>
+</body>
+</html>

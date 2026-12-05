@@ -93,6 +93,8 @@ Build the single-file Railway Function source from this directory. Upload the ge
 npx --yes esbuild@0.27.0 railway.ts --bundle --format=esm --platform=node --target=es2022 --packages=external --alias:mcp-use=mcp-use@2.13.1 --alias:zod=zod@4.6.7 --alias:@techstark/opencv-js=@techstark/opencv-js@4.12.0-release.1 --alias:jpeg-js=jpeg-js@0.4.4 --loader:.html=text --outfile=/tmp/nyc-field-railway.tsx
 ```
 
+The same function serves the [December 5 MSG evidence dashboard](https://nyc-field-production.up.railway.app/dashboard) at `/dashboard`. It is one self-contained page with its data inlined. After changing `demo/msg.json` or `demo/msg-ticket-market.json`, run `node build-dashboard.mjs` to regenerate `dashboard.html` from `dashboard.template.html`, then rebuild the function source. The page loads d3 from jsDelivr for its charts.
+
 After deployment, check `/health`, then connect an MCP client to `/mcp`, list the tools, and call `find_citibike_stations` with `{"limit":1}`.
 
 ### MSG and Target watch

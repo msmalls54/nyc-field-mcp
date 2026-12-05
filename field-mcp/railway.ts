@@ -4,6 +4,7 @@ import { registerCitiBikeTools } from "./citibike.js";
 import { registerDelphiTool } from "./delphi.js";
 import { inspectStreetCamera, registerCameraTools } from "./cameras.js";
 import systemMap from "./system-map.html";
+import dashboard from "./dashboard.html";
 
 const server = new MCPServer({ name: "nyc-field", title: "Kenny", version: "0.1.0" });
 registerCitiBikeTools(server);
@@ -18,6 +19,11 @@ Bun.serve({
     const path = new URL(request.url).pathname;
     if (path === "/" && (request.method === "GET" || request.method === "HEAD")) {
       return new Response(request.method === "HEAD" ? null : systemMap, {
+        headers: { "Content-Type": "text/html; charset=utf-8", "X-Content-Type-Options": "nosniff" },
+      });
+    }
+    if (path === "/dashboard" && (request.method === "GET" || request.method === "HEAD")) {
+      return new Response(request.method === "HEAD" ? null : dashboard, {
         headers: { "Content-Type": "text/html; charset=utf-8", "X-Content-Type-Options": "nosniff" },
       });
     }
