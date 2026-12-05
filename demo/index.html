@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MSG Field Watch</title>
+<style>
+/* tokens — dark-only: single visual world */
+:root {
+  --bg:      #191919;
+  --card:    #232323;
+  --edge:    #2e2e2e;
+  --text:    #efefef;
+  --muted:   #9c9c9c;
+  --dim:     #444;
+  /* validated ref palette dark steps */
+  --c-sju:     #eb6263;   /* red · SJU */
+  --c-ariz:    #338ced;   /* blue · ARIZ */
+  --c-traffic: #d28e05;   /* yellow-amber · foot traffic */
+  --c-b33:     #00a888;   /* aqua · 8 Ave & W 33 St */
+  --c-b31:     #e76624;   /* orange · 8 Ave & W 31 St */
+  --good:      #0aac23;
+  --runner:    #9887ef;   /* violet · runner burst */
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-monospace, 'SF Mono', 'Cascadia Code', 'Fira Code', monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 20px;
+}
+h1 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.sub { font-size: 11px; color: var(--muted); margin-top: 2px; margin-bottom: 14px; }
+
+/* stat tiles */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+@media (max-width: 580px) { .tiles { grid-template-columns: 1fr 1fr; } }
+.tile {
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  padding: 12px 14px;
+}
+.tlabel {
+  font-size: 9px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tval {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 4px 0 3px;
+  font-variant-numeric: tabular-nums;
+}
+.tsub { font-size: 10px; color: var(--muted); }
+
+/* chart cards */
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+@media (max-width: 680px) { .row2 { grid-template-columns: 1fr; } }
+.card {
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  padding: 12px 14px 10px;
+  margin-bottom: 8px;
+}
+.clabel {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.leg { display: flex; align-items: center; gap: 5px; font-size: 10px; color: var(--muted); }
+.sw { width: 18px; height: 2px; border-radius: 1px; }
+
+/* restaurant grid */
+.rest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 5px;
+  margin-top: 8px;
+}
+.rest-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--bg);
+  border: 1px solid var(--edge);
+  border-radius: 3px;
+  padding: 5px 8px;
+  min-width: 0;
+}
+.dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.rname { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
+.rstatus { font-size: 10px; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+
+/* runner timeline strip */
+.burst-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0 4px;
+  border-top: 1px solid var(--edge);
+  margin-top: 10px;
+}
+.burst-label { font-size: 9px; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; flex-shrink: 0; }
+.burst-events { display: flex; gap: 4px; align-items: center; }
+.burst-ev {
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  background: var(--runner);
+  opacity: 0.9;
+}
+.burst-ev.vid { border-radius: 50%; }
+.burst-time { font-size: 10px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<h1>NYC Field MCP · MSG Dec 5</h1>
+<p class="sub">Hall of Fame Series · St. John's Red Storm vs Arizona Wildcats · Madison Square Garden</p>
+
+<div class="tiles">
+  <div class="tile">
+    <div class="tlabel">Final Score</div>
+    <div class="tval" style="color:var(--c-sju)">64–62</div>
+    <div class="tsub">SJU def. ARIZ · reg.</div>
+  </div>
+  <div class="tile">
+    <div class="tlabel">Attendance</div>
+    <div class="tval">16,358</div>
+    <div class="tsub">vs 19,812 historical</div>
+  </div>
+  <div class="tile">
+    <div class="tlabel">Runner Receipts</div>
+    <div class="tval" style="color:var(--runner)">7</div>
+    <div class="tsub">4 photos · 3 videos · all verified</div>
+  </div>
+  <div class="tile">
+    <div class="tlabel">Neon Restaurant Calls</div>
+    <div class="tval">6 / 16</div>
+    <div class="tsub">numeric estimate returned</div>
+  </div>
+</div>
+
+<div class="row2">
+  <div class="card">
+    <div class="clabel">Street Foot Traffic · 22 DOT cameras · total persons detected / sweep</div>
+    <canvas id="trafficChart" height="190"></canvas>
+    <div class="legend">
+      <div class="leg"><div class="sw" style="background:var(--c-traffic)"></div>Detections</div>
+      <div class="leg"><div class="sw" style="background:var(--runner);opacity:.7"></div>Runner burst window</div>
+    </div>
+    <div class="burst-strip">
+      <div class="burst-label">Runner evidence 1:54–1:59 PM</div>
+      <div class="burst-events">
+        <div class="burst-ev" title="photo 1:54 PM"></div>
+        <div class="burst-ev" title="photo 1:54 PM"></div>
+        <div class="burst-ev" title="photo 1:55 PM"></div>
+        <div class="burst-ev" title="photo 1:56 PM"></div>
+        <div class="burst-ev vid" title="video 1:57 PM"></div>
+        <div class="burst-ev vid" title="video 1:57 PM"></div>
+        <div class="burst-ev vid" title="video 1:59 PM"></div>
+      </div>
+      <div class="burst-time">■ photo &nbsp;● video</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="clabel">Score Timeline · 2nd Half · ESPN checks</div>
+    <canvas id="scoreChart" height="190"></canvas>
+    <div class="legend">
+      <div class="leg"><div class="sw" style="background:var(--c-sju)"></div>SJU</div>
+      <div class="leg"><div class="sw" style="background:var(--c-ariz)"></div>ARIZ</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="clabel">Citi Bike Available Docks · 8th Ave stations · bikes returning post-game</div>
+  <canvas id="bikeChart" height="130"></canvas>
+  <div class="legend">
+    <div class="leg"><div class="sw" style="background:var(--c-b33)"></div>8 Ave & W 33 St</div>
+    <div class="leg"><div class="sw" style="background:var(--c-b31)"></div>8 Ave & W 31 St</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="clabel">Restaurant walk-in status · Neon phone survey during game · 16 venues</div>
+  <div class="rest-grid" id="restGrid"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+// minutes past noon (12:00 PM ET = UTC 17:00:00)
+const GAME_END = 145;      // 2:25 PM
+const RUN_S = 114, RUN_E = 120; // runner burst 1:54–2:00 PM
+
+function minLabel(m) {
+  const h = Math.floor(m / 60), mn = m % 60;
+  return `${h === 0 ? 12 : h}:${String(mn).padStart(2,'0')}`;
+}
+
+// shared afterDraw: runner band + FINAL line
+function annotPlugin(opts) {
+  return {
+    id: 'annot',
+    afterDraw(chart) {
+      const {ctx, chartArea: ca, scales} = chart;
+      if (!scales.x) return;
+      const px = v => scales.x.getPixelForValue(v);
+
+      if (opts.runner) {
+        const x0 = Math.max(px(RUN_S), ca.left);
+        const x1 = Math.min(px(RUN_E), ca.right);
+        if (x1 > x0) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(152,135,239,0.07)';
+          ctx.fillRect(x0, ca.top, x1 - x0, ca.bottom - ca.top);
+          ctx.restore();
+        }
+      }
+
+      const gx = px(GAME_END);
+      if (gx >= ca.left && gx <= ca.right) {
+        ctx.save();
+        ctx.setLineDash([3, 4]);
+        ctx.strokeStyle = '#555';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(gx, ca.top);
+        ctx.lineTo(gx, ca.bottom);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.font = '10px ui-monospace, monospace';
+        ctx.fillStyle = '#666';
+        ctx.textAlign = 'left';
+        ctx.fillText('FINAL', gx + 4, ca.top + 11);
+        ctx.restore();
+      }
+    }
+  };
+}
+
+const TIP = {
+  backgroundColor: '#1c1c1c',
+  titleColor: '#9c9c9c',
+  bodyColor: '#efefef',
+  borderColor: '#333',
+  borderWidth: 1,
+  padding: 8,
+  titleFont: { family: 'ui-monospace, monospace', size: 10 },
+  bodyFont: { family: 'ui-monospace, monospace', size: 11 },
+};
+
+const XAX = {
+  type: 'linear',
+  min: 50, max: 165,
+  ticks: {
+    color: '#555',
+    font: { size: 10, family: 'ui-monospace, monospace' },
+    maxTicksLimit: 7,
+    stepSize: 15,
+    callback: v => minLabel(v),
+  },
+  grid: { color: '#262626' },
+  border: { color: '#333' },
+};
+
+const YAX = {
+  ticks: {
+    color: '#555',
+    font: { size: 10, family: 'ui-monospace, monospace' },
+    maxTicksLimit: 5,
+  },
+  grid: { color: '#262626' },
+  border: { color: '#333' },
+};
+
+// --- Foot traffic ---
+new Chart(document.getElementById('trafficChart'), {
+  type: 'scatter',
+  plugins: [annotPlugin({runner: true})],
+  data: {
+    datasets: [{
+      showLine: true,
+      data: [
+        {x:57,y:57},{x:75,y:47},{x:90,y:38},{x:99,y:46},
+        {x:104,y:38},{x:109,y:50},{x:116,y:34},{x:121,y:49},
+        {x:126,y:65},{x:131,y:53},{x:141,y:68},{x:146,y:65},{x:152,y:56}
+      ],
+      borderColor: '#d28e05',
+      backgroundColor: 'rgba(210,142,5,0.10)',
+      fill: true,
+      borderWidth: 2,
+      pointRadius: 4,
+      pointHoverRadius: 6,
+      pointBackgroundColor: '#d28e05',
+      tension: 0.25,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        ...TIP,
+        callbacks: {
+          title: i => minLabel(i[0].parsed.x) + ' PM ET',
+          label: i => `${i.parsed.y} persons detected`,
+        }
+      }
+    },
+    scales: { x: XAX, y: { ...YAX, min: 20, max: 85 } },
+  }
+});
+
+// --- Score ---
+new Chart(document.getElementById('scoreChart'), {
+  type: 'scatter',
+  plugins: [annotPlugin({runner: true})],
+  data: {
+    datasets: [
+      {
+        label: 'SJU',
+        showLine: true,
+        data: [
+          {x:77,y:29},{x:79,y:32},{x:85,y:36},{x:94,y:41},{x:98,y:44},
+          {x:102,y:44},{x:107,y:51},{x:113,y:52},{x:119,y:56},{x:125,y:56},
+          {x:130,y:62},{x:135,y:62},{x:145,y:64}
+        ],
+        borderColor: '#eb6263',
+        borderWidth: 2,
+        pointRadius: 3.5,
+        pointHoverRadius: 5,
+        pointBackgroundColor: '#eb6263',
+        tension: 0.1,
+      },
+      {
+        label: 'ARIZ',
+        showLine: true,
+        data: [
+          {x:77,y:30},{x:79,y:32},{x:85,y:35},{x:94,y:41},{x:98,y:48},
+          {x:102,y:51},{x:107,y:54},{x:113,y:54},{x:119,y:54},{x:125,y:56},
+          {x:130,y:61},{x:135,y:62},{x:145,y:62}
+        ],
+        borderColor: '#338ced',
+        borderWidth: 2,
+        pointRadius: 3.5,
+        pointHoverRadius: 5,
+        pointBackgroundColor: '#338ced',
+        tension: 0.1,
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        ...TIP,
+        mode: 'index',
+        intersect: false,
+        callbacks: {
+          title: i => minLabel(i[0].parsed.x) + ' PM ET',
+          label: i => `${i.dataset.label}: ${i.parsed.y}`,
+        }
+      }
+    },
+    scales: { x: XAX, y: { ...YAX, min: 25, max: 70 } },
+  }
+});
+
+// --- Bike docks ---
+new Chart(document.getElementById('bikeChart'), {
+  type: 'scatter',
+  plugins: [annotPlugin({runner: false})],
+  data: {
+    datasets: [
+      {
+        label: '8 Ave & W 33 St',
+        showLine: true,
+        data: [
+          {x:92,y:9},{x:105,y:13},{x:111,y:11},{x:117,y:11},
+          {x:122,y:12},{x:128,y:12},{x:133,y:13},{x:144,y:14},
+          {x:149,y:21},{x:154,y:23}
+        ],
+        borderColor: '#00a888',
+        borderWidth: 2,
+        pointRadius: 4,
+        pointHoverRadius: 6,
+        pointBackgroundColor: '#00a888',
+        tension: 0.2,
+      },
+      {
+        label: '8 Ave & W 31 St',
+        showLine: true,
+        data: [
+          {x:91,y:4},{x:105,y:5},{x:112,y:9},{x:118,y:12},
+          {x:123,y:12},{x:129,y:14},{x:133,y:14},{x:144,y:19},
+          {x:149,y:23},{x:154,y:25}
+        ],
+        borderColor: '#e76624',
+        borderWidth: 2,
+        pointRadius: 4,
+        pointHoverRadius: 6,
+        pointBackgroundColor: '#e76624',
+        tension: 0.2,
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        ...TIP,
+        mode: 'index',
+        intersect: false,
+        callbacks: {
+          title: i => minLabel(i[0].parsed.x) + ' PM ET',
+          label: i => `${i.dataset.label}: ${i.parsed.y} docks available`,
+        }
+      }
+    },
+    scales: { x: XAX, y: { ...YAX, min: 0, max: 32 } },
+  }
+});
+
+// --- Restaurant grid ---
+const restaurants = [
+  {n: 'Tír na Nóg',           ok: true,  s: 'no wait'},
+  {n: 'Pennsylvania 6',        ok: true,  s: 'no wait'},
+  {n: 'Stout NYC Penn Station', ok: true,  s: 'no wait'},
+  {n: 'The Chelsea Bell',      ok: true,  s: 'no wait · explicit'},
+  {n: "Jack Demsey's",         ok: true,  s: 'bar crowded, no queue'},
+  {n: 'The Keg Room',          ok: true,  s: 'no wait · explicit'},
+  {n: "Pig n' Whistle 36th",   ok: false, s: 'downstairs full'},
+  {n: "Jack Doyle's",          ok: false, s: 'call ended early'},
+  {n: 'Molly Wee Pub',         ok: false, s: 'no estimate'},
+  {n: 'Bar Primi Penn District',ok: false, s: 'auto menu'},
+  {n: 'The Tailor Public House',ok: false, s: 'call failed'},
+  {n: "John Sullivan's B&G",   ok: false, s: 'call ended early'},
+  {n: 'Féile',                 ok: false, s: 'call failed'},
+  {n: 'District Tap House',    ok: false, s: 'call failed'},
+  {n: 'Legends NYC',           ok: false, s: 'call failed'},
+  {n: "Mustang Harry's",       ok: false, s: '36s · no answer'},
+];
+
+const grid = document.getElementById('restGrid');
+restaurants.forEach(r => {
+  const el = document.createElement('div');
+  el.className = 'rest-row';
+  el.innerHTML =
+    `<div class="dot" style="background:${r.ok ? '#0aac23' : '#3a3a3a'};border:1px solid ${r.ok ? '#0aac23' : '#484848'}"></div>` +
+    `<div class="rname" title="${r.n}">${r.n}</div>` +
+    `<div class="rstatus">${r.s}</div>`;
+  grid.appendChild(el);
+});
+</script>
+</body>
+</html>
