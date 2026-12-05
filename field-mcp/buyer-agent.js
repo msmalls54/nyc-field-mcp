@@ -6,6 +6,8 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { pathToFileURL } from 'node:url';
 import { z } from 'zod';
+import { MongoClient } from 'mongodb';
+import { extractWaitPair, pairProduct } from './wait-pair.js';
 import { requestRunnerObservation } from './runner.js';
 
 const buyerSchema = readFileSync(new URL('./buyer-schema.sql', import.meta.url), 'utf8');
@@ -113,12 +115,16 @@ function runStripe(args) {
 }
 
 function stripeTestPayment(order) {
-  if (runStripe(['get', '/v1/account']).id !== stripeAccount) throw new Error('Stripe sandbox account mismatch.');
   const metadata = [
     ['buyer_order_id', order.order_id], ['runner_request_id', order.request_id],
     ['runner_evidence_id', order.accepted_evidence_id], ['buyer_id', order.buyer_id],
     ['transaction_type', 'buyer_observation_purchase'], ['synthetic_evidence', String(Boolean(order.synthetic))],
   ];
+  return createTestPayment(order, metadata);
+}
+
+function createTestPayment(order, metadata) {
+  if (runStripe(['get', '/v1/account']).id !== stripeAccount) throw new Error('Stripe sandbox account mismatch.');
   return runStripe([
     'payment_intents', 'create', '--idempotency', order.order_id,
     '-d', 'amount=' + order.amount_cents, '-d', 'currency=usd', '-d', 'payment_method=pm_card_visa',
@@ -189,9 +195,59 @@ export function settleBuyerObservation({ buyerId, orderId }) {
   }
 }
 
+// One purchase for this buyer and product, even if the feed is refreshed later.
+const waitPairOrder = 'bo_' + createHash('sha256').update('field-desk-internal/401909745/keg/two-seat-wait/v1').digest('hex');
+
+export async function buyPublishedWaitPair() {
+  const mongo = new MongoClient(process.env.FIELD_MONGODB_URI || 'mongodb://127.0.0.1:39767', {serverSelectionTimeoutMS:5000});
+  let delivery;
+  try {
+    const snapshot = await mongo.db('nyc_field').collection('interface_snapshots').findOne({_id:pairProduct.snapshot_sha256});
+    if (!snapshot) throw new Error('Pinned MSG evidence snapshot is unavailable.');
+    delivery = extractWaitPair(snapshot.payload);
+  } finally {
+    await mongo.close();
+  }
+
+  const db = buyerDb();
+  try {
+    const order = transaction(db, () => {
+      db.prepare(`INSERT INTO buyer_summary_purchases (order_id, delivery_sha256, accepted_ms)
+        VALUES (?, ?, ?) ON CONFLICT(order_id) DO NOTHING`).run(waitPairOrder, delivery.sha256, Date.now());
+      return db.prepare('SELECT * FROM buyer_summary_purchases WHERE order_id=?').get(waitPairOrder);
+    });
+    if (delivery.sha256 !== order.delivery_sha256) throw new Error('Published delivery has changed for the accepted order.');
+    const base = {status:'paid_test', order_id:waitPairOrder, buyer_id:pairProduct.buyer_id, amount_cents:100,
+      currency:'usd', stripe_mode:'test', synthetic_evidence:false, scope:pairProduct.scope,
+      snapshot_sha256:pairProduct.snapshot_sha256, delivery_sha256:delivery.sha256, delivery:delivery.summary};
+    if (order.payment_intent_id) return {...base, stripe_payment_intent_id:order.payment_intent_id, stripe_charge_id:order.charge_id, replayed:true};
+    if (Date.now() - order.accepted_ms >= maximumRetryAgeMs) throw new Error('Reconcile the previously accepted purchase in Stripe before retrying.');
+    const metadata = {buyer_order_id:waitPairOrder, buyer_id:base.buyer_id, transaction_type:'published_wait_pair',
+      evidence_sha256:delivery.sha256, snapshot_sha256:base.snapshot_sha256, synthetic_evidence:'false'};
+    const payment = createTestPayment({order_id:waitPairOrder,amount_cents:100}, Object.entries(metadata));
+    if (payment.status !== 'succeeded' || payment.livemode !== false || payment.amount_received !== 100 ||
+        payment.currency !== 'usd' || !/^pi_[a-zA-Z0-9]+$/.test(payment.id) || !/^ch_[a-zA-Z0-9]+$/.test(payment.latest_charge) ||
+        Object.entries(metadata).some(([k,v]) => payment.metadata?.[k] !== v)) throw new Error('Stripe did not confirm this evidence purchase.');
+    const updated = db.prepare(`UPDATE buyer_summary_purchases SET payment_intent_id=?,charge_id=? WHERE order_id=? AND payment_intent_id IS NULL`)
+      .run(payment.id,payment.latest_charge,waitPairOrder);
+    const saved = db.prepare('SELECT * FROM buyer_summary_purchases WHERE order_id=?').get(waitPairOrder);
+    if (saved.payment_intent_id !== payment.id || saved.charge_id !== payment.latest_charge) throw new Error('Conflicting settlement for this order.');
+    return {...base, stripe_payment_intent_id:saved.payment_intent_id, stripe_charge_id:saved.charge_id, replayed:updated.changes === 0};
+  } finally { db.close(); }
+}
+
 export function registerBuyerTools(server) {
   const buyerId = 'flatiron-research-buyer';
   const result = (data) => ({ structuredContent: data, content: [{ type: 'text', text: JSON.stringify(data) }] });
+  server.tool({
+    name:'buy_published_msg_wait_pair',
+    description:'Internal Field Desk buyer. Verify the pinned Keg Room during/postgame factual summary and settle the fixed one-dollar USD Stripe sandbox order. Replay returns its original receipt.',
+    inputSchema:z.object({confirm_stripe_test_payment:z.literal(true)}),
+    annotations:{readOnlyHint:false, destructiveHint:false, idempotentHint:true, openWorldHint:true},
+  }, async ({confirm_stripe_test_payment}) => {
+    if (confirm_stripe_test_payment !== true) throw new Error('Confirm the sandbox purchase.');
+    return result(await buyPublishedWaitPair());
+  });
   server.tool({
     name: 'request_buyer_observation',
     description: 'Queue a private observation for Flatiron Research, with a price in Stripe test USD cents. This queues the assignment. Use a stable client key for retries.',
@@ -315,7 +371,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   try {
     const [command, buyerId, clientKey, siteId, measurement, cents, sourceEvidenceId] = process.argv.slice(2);
     let result;
-    if (command === 'demo') result = demo();
+    if (command === 'buy-published-msg' && buyerId === '--confirm-stripe-test') result = await buyPublishedWaitPair();
+    else if (command === 'demo') result = demo();
     else if (command === 'demo-with-payable') result = demo(true);
     else if (command === 'request') {
       result = requestBuyerObservation({

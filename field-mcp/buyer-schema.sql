@@ -27,3 +27,11 @@ CREATE TABLE IF NOT EXISTS buyer_demo_runner_payables (
     amount_cents INTEGER NOT NULL CHECK(amount_cents > 0),
     recorded_ms INTEGER NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS buyer_summary_purchases (
+    order_id TEXT PRIMARY KEY,
+    delivery_sha256 TEXT NOT NULL,
+    accepted_ms INTEGER NOT NULL,
+    payment_intent_id TEXT UNIQUE,
+    charge_id TEXT UNIQUE
+);

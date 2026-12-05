@@ -1,6 +1,16 @@
-# Flatiron Research observation buyer
+# Field observation buyers
 
 The local buyer agent requests a field observation, checks the delivered summary and its runner-granted rights, and pays the observation price in the NYC hackathon Stripe sandbox. The payment is a test-mode purchase of the observation. Runner compensation is a separate workflow.
+
+## Completed MSG observation purchase
+
+A Gemini 4 Hydrogen buyer selected the private MCP tool `buy_published_msg_wait_pair`. It bought two host-reported observations from The Keg Room for **$1 USD in Stripe test mode**. The evidence records a two-seat wait of zero minutes during the game and 10–15 minutes after the game. The buyer is the team's internal research agent. Its purchase covers the published factual summary for internal research. [Offer and source hashes](../demo/keg-wait-product.json) · [Payment and replay receipt](../demo/keg-wait-receipt.json)
+
+1. The publisher matched the two provider call IDs to their private records and checked the SHA-256 of each record and its transcripts. The offer includes the two recorded questions, call times, game phases, estimates and source digests. [Pinned evidence feed](https://github.com/msmalls54/nyc-field-mcp/blob/528ffe724295976ac2999bb87e5016d5e6e480b1/demo/msg.json)
+2. The buyer read the price, scope and field results and selected the MCP purchase tool. The tool reopened the archived MongoDB snapshot, recomputed its SHA-256, and verified each observation against the offer before settlement.
+3. Stripe returned a successful test PaymentIntent and charge. The agent immediately retried the order. Its second receipt points to the same intent and charge. The persistent private order ledger and Stripe idempotency key bind retries to one purchase.
+
+To replay the buyer on the configured private Field MCP, set `FIELD_MCP_URL` to the loopback MCP endpoint and supply the operator's existing `GEMINI_API_KEY_FILE` or `GEMINI_API_KEY`. Run `python3 field-mcp/run_wait_buyer.py` from the repository root. An existing paid order returns the recorded receipt. The source-record check uses SHA-256 of exact provider file bytes. The transcript digest uses UTF-8 JSON of its transcript array with sorted keys, compact separators and unescaped Unicode. The published receipt contains the two agent questions and summarized estimates.
 
 ## Rehearse with synthetic evidence
 

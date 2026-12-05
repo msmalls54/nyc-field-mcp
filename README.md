@@ -29,7 +29,7 @@ The public demo exposes camera, Citi Bike and Delphi tools. The field desk opera
 
 At the December 5, 2026 Agentic Finance Hack in New York, we asked whether nearby bars quoted longer waits after the St. John’s game at Madison Square Garden. Neon, our phone agent, used AgentPhone and Gemini Hydrogen to ask hosts directly. At 12:58 p.m. ET, The Keg Room reported **no wait for two**. At 2:39 p.m. ET, the same bar quoted **10–15 minutes**. Both records include the survey question, call start time, host-reported estimate and a SHA-256 fingerprint of the private provider record. [Inspect the pinned MSG snapshot](https://github.com/msmalls54/nyc-field-mcp/blob/528ffe724295976ac2999bb87e5016d5e6e480b1/demo/msg.json)
 
-We built Kenny for the event’s **Markets & Trading** and **Agentic Payments** tracks. The MSG study demonstrates field collection. In the buyer demo, an agent specified what counted as delivery, checked research permission, and settled the agreed price in Stripe’s sandbox. [Hackathon brief](https://luma.com/financehack) · [Open the system map](https://nyc-field-production.up.railway.app/) · [Connect an MCP client](field-mcp/README.md)
+We built Kenny for the event’s **Markets & Trading** and **Agentic Payments** tracks. A second agent bought those same two Keg Room observations for **$1 in the Stripe sandbox** after checking the delivery terms. [Purchase receipt](demo/keg-wait-receipt.json) · [Hackathon brief](https://luma.com/financehack) · [Open the system map](https://nyc-field-production.up.railway.app/) · [Connect an MCP client](field-mcp/README.md)
 
 Neon called **16 restaurants and bars** during the game. Six hosts quoted no wait for a walk-in party of two. After the final, Neon called seven restaurants back. The Keg Room gave the only numeric postgame wait. Tír na Nóg gave a seating availability update, two calls yielded no estimate, and three went unanswered. Two venue desks were tracked separately.
 
@@ -43,7 +43,7 @@ Neon called **16 restaurants and bars** during the game. Six hosts quoted no wai
 
 **How much weight should a trader give it?** The two calls establish a change in what one venue quoted. Numeric coverage was **6 of 16** in-game calls and **1 of 7** selected restaurant callbacks. The selection favors venues that answered earlier. A study of neighborhood demand needs repeated measurements across venues and comparable Saturdays.
 
-**Planned comparison, Saturday, December 12, 2026.** Repeat the same table-for-two question at The Keg Room at **12:58 p.m. and 2:39 p.m. ET** and log the arena and theater schedules with each observation. The theater at MSG lists a fight card that day with doors at **4:45 p.m.** Classify December 12 as a pre-event comparison, then collect an additional Saturday with clear arena and theater calendars to estimate the ordinary weekend wait. [MSG event listing](https://www.msg.com/events-tickets/warriors-boxing-professional-boxing-infosys-theater-at-madison-square-garden-december-2026/3B0065568E6424E4)
+**Baseline plan.** On Saturday, December 12, 2026, repeat the table-for-two question at the same seven venues at their December 5 call times, label that sample as preceding evening shows at both MSG venues, and repeat on a schedule-cleared Saturday and on later game days to test whether the difference recurs. [Arena calendar](https://msg.com/madison-square-garden) · [Theater event](https://www.msg.com/events-tickets/warriors-boxing-professional-boxing-infosys-theater-at-madison-square-garden-december-2026/3B0065568E6424E4)
 
 The cameras covered a different part of the story. At Seventh Avenue and West 32nd Street, Penn Station and the Garden share a frontage. OpenCV marked people and vehicles in the crosswalk view. Two runners photographed and filmed the area from the sidewalk, submitting **seven field receipts**. MongoDB put those receipts on the same timeline as the frames and calls. [Runner workflow](field-mcp/RUNNER.md) · [Evidence writer](field-mcp/watch-evidence.js)
 
@@ -53,7 +53,9 @@ The cameras covered a different part of the story. At Seventh Avenue and West 32
 
 ## How the research gets bought
 
-The private phone worker issued each of the two MSG runners a **$5 Stripe sandbox customer-balance credit** and a receipt for their field session. We tested the buyer’s side with a separate **$8 synthetic order** for a Citi Bike station-sign observation. The buyer agent checked the submission against the assignment and verified the runner’s permission for that buyer to use the summary. Stripe then issued the test payment receipt. Replaying the order returned the same receipt. [Buyer walkthrough](field-mcp/BUYER.md)
+Our internal buyer, running Gemini Hydrogen, ordered the two Keg Room wait estimates for a party of two. Kenny checked the venue, game phases, timestamps, questions and evidence fingerprints against the pinned offer. The order covered the factual summaries for internal research. Stripe confirmed **$1.00 USD in test mode**. A second settlement request returned the original payment and charge IDs. [Buyer’s offer](demo/keg-wait-product.json) · [Delivery and payment receipt](demo/keg-wait-receipt.json) · [Buyer code](field-mcp/buyer-agent.js)
+
+Runner compensation had its own receipts. The private phone worker issued a **$5 Stripe sandbox customer-balance credit** to each of the two MSG runners for their field session. The buyer walkthrough also includes the earlier **$8 synthetic station-sign order**. [Buyer walkthrough](field-mcp/BUYER.md)
 
 ## How we used the hackathon partners
 

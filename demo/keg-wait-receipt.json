@@ -1,0 +1,57 @@
+{
+  "buyer_model": "gemini-4-hydrogen",
+  "approved_mcp_tool": "buy_published_msg_wait_pair",
+  "purchase": {
+    "status": "paid_test",
+    "order_id": "bo_ba1347150beecc406ec17e1d4f72ac167914ccd664b7785d686d7b462d959123",
+    "buyer_id": "field-desk-internal",
+    "amount_cents": 100,
+    "currency": "usd",
+    "stripe_mode": "test",
+    "synthetic_evidence": false,
+    "scope": "internal_research_demo_factual_wait_summary_only",
+    "snapshot_sha256": "623fc262b7a3a9e0f54cf81d0bca3311eb9a3dbacfe64df3dbbbc1b2d1302460",
+    "delivery_sha256": "76bc7481bba8181d65af210bca2d76596b0f6a8019a8b88650b3b3fe55592ab3",
+    "delivery": {
+      "event_id": "401909745",
+      "venue": "The Keg Room",
+      "venue_source": "https://www.thekegroom.nyc/",
+      "party_size": 2,
+      "measurement": "Current walk-in seating wait for two",
+      "observations": [
+        {
+          "phase": "during_game",
+          "observed_at": "2026-12-05T17:58:43.577Z",
+          "call_id": "cmxapuyd4t9a0uyxcpv0pnv1l",
+          "call_record_sha256": "5cbc0180511f3b538cb42ff33a5530105b37e6077cbe72a9fc8c2744702b3c33",
+          "transcript_sha256": "f001ee03521785f8776fab35ae33b7336e4efc03a55e4f0636a9d907574f6f26",
+          "question": "Hi, Neon with Field Desk. What's the walk-in wait for a table for two right now?",
+          "staff_estimate_minutes": 0,
+          "staff_estimate_range_minutes": null
+        },
+        {
+          "phase": "after_game",
+          "observed_at": "2026-12-05T19:39:00.585Z",
+          "call_id": "cmxatfx497ghmuyxc1mspfru5",
+          "call_record_sha256": "8ab6c781fe86546d2ce6ef28f807de786c3491b6e3c6091ba54607225bba9ec8",
+          "transcript_sha256": "3cc8d8157df29649359b7339a3913ca5d77b554493164f7e3ab52126b7a6fc78",
+          "question": "Hi, I’m inquiring about the walk-in wait. How long is it for a table for two right now?",
+          "staff_estimate_minutes": null,
+          "staff_estimate_range_minutes": [
+            10,
+            15
+          ]
+        }
+      ]
+    },
+    "stripe_payment_intent_id": "pi_3UjPDSD0C3QSk8On1YXYnfBz",
+    "stripe_charge_id": "ch_3UjPDSD0C3QSk8On1cDfULzm",
+    "replayed": false
+  },
+  "replay": {
+    "replayed": true,
+    "order_id": "bo_ba1347150beecc406ec17e1d4f72ac167914ccd664b7785d686d7b462d959123",
+    "stripe_payment_intent_id": "pi_3UjPDSD0C3QSk8On1YXYnfBz",
+    "stripe_charge_id": "ch_3UjPDSD0C3QSk8On1cDfULzm"
+  }
+}
