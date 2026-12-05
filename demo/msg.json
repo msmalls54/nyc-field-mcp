@@ -8963,6 +8963,26 @@
       "wait_upper_bound_exclusive_minutes": null,
       "access_without_ticket": null,
       "source": "https://www.thestumbleinnnyc.com/location/the-stumble-inn/"
+    },
+    {
+      "observed_at": "2026-12-05T20:13:46.396Z",
+      "venue": "The Spaniard",
+      "phase": "comparison_first",
+      "question": "Hi, I’m inquiring about the walk-in wait. How long is it for a table for two right now?",
+      "question_evidence": "script_only",
+      "call_id": "cmxauomjgbze8uyxcth0xteex",
+      "transcript_sha256": "495d63381a64465406037679c7ec9ca1b5b7339064314b317cf3ae77d7cc1704",
+      "call_record_sha256": "da22f44d55a08a8480c75caf7e303368d6687fe4aa60ac8e3ed4959281334fe8",
+      "staff_estimate_minutes": null,
+      "staff_estimate_range_minutes": null,
+      "note": "Call went through the automated menu. No intelligible table-wait estimate was captured.",
+      "staff_expected_walk_ins": null,
+      "staff_expectation_quote": null,
+      "response": "unknown_wait",
+      "wait_minutes": null,
+      "wait_upper_bound_exclusive_minutes": null,
+      "access_without_ticket": null,
+      "source": "https://www.thespaniardnyc.com/info/"
     }
   ],
   "venue_desks": [
