@@ -1,0 +1,5 @@
+node_modules/
+.manufact/
+.env
+.env.*
+.mcp-use/

@@ -1,0 +1,52 @@
+# NYC Field MCP
+
+From this folder, with Node 22.22.2 or newer, install dependencies and start the public observation tools.
+
+```sh
+npm ci
+npm test
+npm start
+```
+
+Connect a Streamable HTTP MCP client to `http://127.0.0.1:39765/mcp`. In Gemini CLI, set `mcpServers.nycField.httpUrl` to that URL. The server runs independently of the model.
+
+```sh
+npx mcp-use client connect nyc-field-public http://127.0.0.1:39765/mcp --no-oauth
+npx mcp-use client nyc-field-public tools call find_citibike_stations '{"radius_m":800,"limit":3}'
+```
+
+`find_citibike_stations` uses 19 W 24th St as its default center. `get_citibike_station` takes a returned `station_id`. Station coordinates, inventory, service flags, disabled inventory and timestamps come from the Citi Bike GBFS feed. Stations can update at different times. E-bikes count toward available bikes. A zero dock or bike count can reflect a service issue or rebalancing.
+
+`find_delphi_evidence_markets` searches open Delphi evidence bounties by terms and cutoff. Each market includes its own resolution sources.
+
+`find_nyc_cameras` lists online NYC DOT cameras near a coordinate. `get_nyc_camera_frame` returns the latest city JPEG as MCP image content for vision-capable clients. The retrieval timestamp records when the agent fetched it. Lens direction, capture time and visibility of a particular storefront can vary.
+
+`detect_nyc_street_objects` applies OpenCV DNN and the OpenCV Zoo YOLOX street-object classes to one frame. It returns pixel boxes, scores and a marked JPEG. The Railway example at [Fifth Avenue and 23rd Street](https://nyc-field-production.up.railway.app/vision/flatiron.jpg) runs the same detector. Workers load the revision-pinned model at first use and verify its checksum. Results are reused for 20 seconds.
+
+A low-confidence small pedestrian triggers one crop of that same frame. A result marked `crop_confirmed` passed the higher crop threshold and overlapped the first candidate. Heavily overlapping car, bus and truck boxes are counted once. Similar scores for different vehicle types produce the label `vehicle`. All reported coordinates use the original image. The two views are derived from the same pixels.
+
+## Local runner and evidence tools
+
+The operator can enable the runner module with `FIELD_ENABLE_RUNNER=1` and Archil with `FIELD_ENABLE_ARCHIL=1` on a loopback listener. Use a second `PORT` for this instance. Archil reads `ARCHIL_DISK_ID`, `ARCHIL_API_KEY` and optionally `ARCHIL_REGION` from its environment. Keep credentials in the operator's runtime.
+
+To preserve a reading, call the station tool and then `save_citibike_evidence` with the returned `observation_id` on that same running instance. The instance holds up to 4,096 recent observations for at most 30 minutes. A second client can call `verify_citibike_evidence` with the saved evidence ID. The saved evidence persists independently of the local observation cache.
+
+For a searchable station timeline, set `FIELD_MONGODB_URI` on the evidence-enabled instance. The local demo uses MongoDB Community at `mongodb://127.0.0.1:39767`. Each successful station save returns `history_indexed` when indexing is configured. If it is false, the Archil receipt is still valid and the same save can retry indexing. Call `get_station_evidence_history` with a station ID to find archived readings and their Archil evidence IDs. Missing disabled-inventory counts in older readings are returned as null.
+
+## Railway deployment
+
+The [system map](https://nyc-field-production.up.railway.app/) and the [public MCP endpoint](https://nyc-field-production.up.railway.app/mcp) run on the same Railway Function in the NYC Field MCP project. The public function imports the Citi Bike and Delphi readers. The private service on the operator’s Mac handles runner messages, evidence writes, and history.
+
+Build the single-file Railway Function source from this directory. Upload the generated file through Railway’s function source editor or its connector.
+
+```sh
+npx --yes esbuild@0.27.0 railway.ts --bundle --format=esm --platform=node --target=es2022 --packages=external --alias:mcp-use=mcp-use@2.13.1 --alias:zod=zod@4.6.7 --alias:@techstark/opencv-js=@techstark/opencv-js@4.12.0-release.1 --alias:jpeg-js=jpeg-js@0.4.4 --loader:.html=text --outfile=/tmp/nyc-field-railway.tsx
+```
+
+After deployment, check `/health`, then connect an MCP client to `/mcp`, list the tools, and call `find_citibike_stations` with `{"limit":1}`.
+
+### MSG and Target watch
+
+On the private field MCP, agents can call `sync_watch_evidence` to write completed camera sweeps, Target samples, game updates, restaurant wait surveys and acknowledged runner receipt summaries to MongoDB. Call `get_watch_history` with `msg_camera`, `target_camera`, `msg_game`, `msg_restaurant` or `msg_runner`. Use a camera observation’s `photo_sha256` with `get_watch_photo` for its saved JPEG. MSG camera photos have OpenCV annotations. Target camera photos preserve the original. Runner media stays in the phone worker’s private storage.
+
+`get_target_camera_frame` returns an original DOT photo and detections computed from that image. Concurrent agent inspections share the detector queue. The December 5 local collector is `run_field_watch.py`. Supply the Gemini credential through `GEMINI_API_KEY_FILE` and use Python with Pillow to enable Target sidewalk angle matching.

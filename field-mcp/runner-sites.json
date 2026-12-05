@@ -1,0 +1,45 @@
+{
+  "lulu-flatiron": {
+    "label": "lululemon Flatiron",
+    "address": "114 Fifth Avenue, Manhattan",
+    "ticker": "LULU",
+    "sign_names": [
+      "lululemon"
+    ]
+  },
+  "lulu-meatpacking": {
+    "label": "lululemon Meatpacking",
+    "address": "408 West 14th Street, Manhattan",
+    "ticker": "LULU",
+    "sign_names": [
+      "lululemon"
+    ]
+  },
+  "shak-madison-square-park": {
+    "label": "Shake Shack Madison Square Park",
+    "address": "Madison Square Park, Madison Avenue and East 23rd Street, Manhattan",
+    "ticker": "SHAK",
+    "sign_names": [
+      "shake shack"
+    ]
+  },
+  "esrt-observatory": {
+    "label": "Empire State Building Observatory entrance",
+    "address": "20 West 34th Street, Manhattan",
+    "ticker": "ESRT",
+    "sign_names": [
+      "empire state building",
+      "empire state observatory"
+    ]
+  },
+  "citibike-w21-6ave": {
+    "label": "Citi Bike station at W 21 St & 6 Ave",
+    "address": "West 21st Street and Sixth Avenue, Manhattan",
+    "ticker": null,
+    "sign_names": [
+      "citi bike",
+      "citibike"
+    ],
+    "site_type": "bike_station"
+  }
+}

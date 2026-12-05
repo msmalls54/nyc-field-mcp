@@ -1,0 +1,10 @@
+/outputs/
+/STRIPE.md
+/.ruff_cache/
+**/__pycache__/
+*.pyc
+**/.env
+**/.env.*
+*.sqlite*
+*.log
+.DS_Store

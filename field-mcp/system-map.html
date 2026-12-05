@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f1">
+  <meta name="description" content="Interactive architecture map for commissioning, verifying, and delivering field evidence with an MCP.">
+  <title>Field Evidence — System Architecture</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f5f1; --white: #fff; --ink: #192a27; --muted: #596b66;
+      --line: #d4dfd9; --green: #176b54; --mint: #e4f2eb; --blue: #305f83;
+      --sky: #e9f1f7; --amber: #a66019; --sand: #fbf1e3; --violet: #675a8e;
+      --lilac: #f0edf8; --shadow: 0 14px 42px rgba(24,42,37,.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.45;
+      background: radial-gradient(ellipse at 48% -12%, #dcebe1 0, transparent 48rem), var(--paper);
+    }
+    a { color: var(--green); text-underline-offset: .18em; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #cf6c3d; outline-offset: 3px; }
+    .shell { width: min(1240px, calc(100% - 36px)); margin: auto; padding: 30px 0 38px; }
+    header { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin: 0 4px 20px; }
+    .eyebrow { color: var(--green); font-size: .72rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 5px 0 0; font-size: clamp(1.8rem, 4vw, 2.65rem); line-height: 1.05; letter-spacing: -.045em; }
+    .intro { max-width: 510px; margin: 0; color: var(--muted); font-size: .94rem; }
+    .connect { flex: none; padding: 10px 14px; border-radius: 9px; background: var(--green); color: white; font-size: .85rem; font-weight: 800; text-decoration: none; }
+    .connect:hover { background: #10563f; }
+    .board { overflow: hidden; border: 1px solid #d7e1db; border-radius: 20px; background: rgba(255,255,255,.74); box-shadow: var(--shadow); }
+    .diagram-wrap { padding: 14px; }
+    svg.arch { display: block; width: 100%; height: auto; overflow: visible; }
+    .mobile-arch { display: none !important; }
+    .edge { fill: none; stroke: #73877f; stroke-width: 2.4; marker-end: url(#arrow); }
+    .edge.dashed { stroke-dasharray: 7 7; stroke: #8c79a9; }
+    .edge.pay { stroke: #bd7c36; stroke-dasharray: 6 6; }
+    .edge-label { fill: #586a64; font-size: 12px; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+    .edge-label.pay-label { fill: #995719; }
+    .node { cursor: pointer; outline: none; }
+    .node .shape { stroke-width: 1.7; transition: stroke-width .15s, filter .15s, transform .15s; }
+    .node:hover .shape, .node:focus .shape, .node[aria-pressed="true"] .shape { stroke-width: 3.2; filter: drop-shadow(0 4px 5px rgba(26,51,43,.13)); }
+    .node:focus-visible .shape { stroke: #cf6c3d; stroke-width: 3.2; }
+    .node-title { fill: var(--ink); font-size: 17px; font-weight: 800; letter-spacing: -.02em; pointer-events: none; }
+    .node-copy { fill: #52645e; font-size: 12.5px; pointer-events: none; }
+    .node-mini { fill: #61736d; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; pointer-events: none; }
+    .node-icon { fill: var(--green); font-size: 18px; font-weight: 900; pointer-events: none; }
+    .main-node .shape { fill: white; stroke: #b9cbc1; }
+    .agent-node .shape { fill: #f2f7fa; stroke: #bed0dc; }
+    .context-node .shape { fill: #f7faf7; stroke: #b9d1c2; }
+    .dispatch-node .shape { fill: #fbf6ed; stroke: #e1c99f; }
+    .verify-node .shape { fill: #edf4f8; stroke: #b9ccda; }
+    .delivery-node .shape { fill: #edf5ef; stroke: #b9d1c2; }
+    .mcp-node .shape { fill: #153f34; stroke: #153f34; }
+    .mcp-node .node-title { fill: white; font-size: 23px; }
+    .mcp-node .node-copy { fill: #c4dfd2; font-size: 13px; }
+    .mcp-node .node-mini { fill: #a9d2bd; }
+    .market-node .shape { fill: #f4f1fa; stroke: #d2c9e0; stroke-dasharray: 6 4; }
+    .payment-node .shape { fill: #fbf4e9; stroke: #e7cfaa; }
+    .money { fill: #754312; font-size: 20px; font-weight: 900; pointer-events: none; }
+    .section-kicker { fill: #708078; font-size: 11px; font-weight: 850; letter-spacing: .14em; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 0 20px 14px; color: var(--muted); font-size: .75rem; }
+    .legend span { display: inline-flex; align-items: center; gap: 7px; }
+    .swatch { width: 9px; height: 9px; border-radius: 3px; background: var(--green); }
+    .swatch.private { background: var(--blue); }
+    .swatch.money { background: var(--amber); }
+    .swatch.optional { background: var(--violet); }
+    .proof-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; padding: 18px 20px; border-top: 1px solid var(--line); background: #fffefa; }
+    .proof-title { margin: 0 0 5px; font-size: .86rem; }
+    .proof-copy { margin: 0; max-width: 830px; color: var(--muted); font-size: .82rem; }
+    .detail { display: grid; grid-template-columns: minmax(115px, .24fr) 1fr 1fr; gap: 15px; padding: 18px 20px; border-top: 1px solid var(--line); background: linear-gradient(100deg,#f4f8f5,#fff 70%); }
+    .detail .detail-name { margin: 0; color: var(--green); font-size: .88rem; font-weight: 850; }
+    .detail h2 { margin: 0 0 4px; color: #66756f; font-size: .69rem; letter-spacing: .1em; text-transform: uppercase; }
+    .detail p { margin: 0; color: var(--ink); font-size: .79rem; }
+    .detail .gap p { color: #715324; }
+    .sources { padding: 12px 20px 15px; border-top: 1px solid var(--line); color: var(--muted); font-size: .75rem; }
+    .sources a { margin-right: 12px; }
+    .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 20px, 520px); padding: 22px 0 28px; }
+      header { display: grid; align-items: start; gap: 12px; margin: 0 4px 15px; }
+      .intro { font-size: .87rem; }
+      .connect { justify-self: start; }
+      .board { border-radius: 15px; }
+      .diagram-wrap { padding: 8px 6px 2px; }
+      .desktop-arch { display: none !important; }
+      .mobile-arch { display: block !important; width: 100%; }
+      .legend { padding: 0 13px 12px; font-size: .7rem; }
+      .proof-row { grid-template-columns: 1fr; padding: 14px; gap: 8px; }
+      .detail { grid-template-columns: 1fr 1fr; padding: 15px 14px; gap: 12px; }
+      .detail .detail-name { grid-column: 1 / -1; }
+      .sources { padding: 11px 14px 14px; line-height: 1.9; }
+      .sources a { white-space: nowrap; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+<main class="shell">
+  <header>
+    <div><div class="eyebrow">Field evidence · system architecture</div><h1>From buyer question to verified evidence</h1></div>
+    <p class="intro">A buyer asks. An AI agent routes through the MCP, checks public context or dispatches a runner, then returns a verifiable result.</p>
+    <a class="connect" href="/mcp">Connect an agent ↗</a>
+  </header>
+
+  <section class="board" aria-label="Interactive architecture diagram">
+    <div class="diagram-wrap">
+      <svg class="arch desktop-arch" viewBox="0 0 1200 856" role="group" aria-labelledby="desk-title desk-desc">
+        <title id="desk-title">Field evidence architecture</title>
+        <desc id="desk-desc">Left-to-right flow from buyer to AI agent, central Manufact MCP, evidence verification, and delivery back to the buyer. Context and runner inputs feed the MCP. A lower lane shows optional markets and sandbox economics.</desc>
+        <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#73877f"/></marker></defs>
+        <!-- Context and field-input branches -->
+        <text class="section-kicker" x="38" y="34">EVIDENCE INPUTS</text>
+        <path class="edge" d="M315 108 C365 108 372 186 431 226"/>
+        <text class="edge-label" x="334" y="144">public context</text>
+        <g class="node context-node" data-node="context" role="button" tabindex="0" aria-pressed="false" aria-label="Public context: Citi Bike and DOT OpenCV. Select for proof and gaps.">
+          <rect class="shape" x="35" y="51" width="280" height="116" rx="16"/>
+          <text class="node-mini" x="55" y="77">LIVE / PUBLIC SOURCES</text>
+          <text class="node-title" x="55" y="104">Citi Bike + DOT / OpenCV</text>
+          <text class="node-copy" x="55" y="127">Inventory · camera context · observation</text>
+          <text class="node-copy" x="55" y="147">Runner photo / voice can add what feeds miss</text>
+        </g>
+        <path class="edge" d="M626 337 C654 365 656 406 641 438"/>
+        <path class="edge" d="M438 487 C411 462 411 412 440 371"/>
+        <text class="edge-label" x="658" y="393">commission</text>
+        <text class="edge-label" x="358" y="425">observation</text>
+        <g class="node dispatch-node" data-node="runner" role="button" tabindex="0" aria-pressed="false" aria-label="Runner dispatch through Luma and Neon phone workflow. Select for proof and gaps.">
+          <rect class="shape" x="423" y="438" width="270" height="105" rx="16"/>
+          <text class="node-mini" x="444" y="463">HUMAN FIELD INPUT · LIVE</text>
+          <text class="node-title" x="444" y="490">Luma → Neon runner</text>
+          <text class="node-copy" x="444" y="514">Plain-language SMS · phone · photo</text>
+          <text class="node-copy" x="444" y="532">Task-scoped consent</text>
+        </g>
+
+        <!-- Main request / evidence / delivery loop -->
+        <path class="edge" d="M181 273 H218"/><text class="edge-label" x="182" y="205">question</text>
+        <path class="edge" d="M378 273 H423"/><text class="edge-label" x="380" y="205">tool call</text>
+        <path class="edge" d="M654 273 H715"/><text class="edge-label" x="657" y="205">evidence ID</text>
+        <path class="edge" d="M891 273 H946"/><text class="edge-label" x="894" y="205">verified result</text>
+        <g class="node main-node" data-node="buyer" role="button" tabindex="0" aria-pressed="false" aria-label="Buyer request. Select for proof and gaps.">
+          <rect class="shape" x="24" y="226" width="157" height="94" rx="17"/>
+          <text class="node-mini" x="44" y="251">START</text><text class="node-title" x="44" y="280">Buyer</text>
+          <text class="node-copy" x="44" y="301">commissions a check</text>
+        </g>
+        <g class="node agent-node" data-node="agent" role="button" tabindex="0" aria-pressed="false" aria-label="AI agent. Select for proof and gaps.">
+          <rect class="shape" x="218" y="226" width="160" height="94" rx="17"/>
+          <text class="node-mini" x="238" y="251">INTERPRET / ROUTE</text><text class="node-title" x="238" y="280">AI agent</text>
+          <text class="node-copy" x="238" y="301">chooses tools and task</text>
+        </g>
+        <g class="node mcp-node" data-node="mcp" role="button" tabindex="0" aria-pressed="true" aria-label="Manufact MCP, central product. Select for proof and gaps.">
+          <rect class="shape" x="423" y="210" width="231" height="126" rx="20"/>
+          <text class="node-mini" x="448" y="239">PORTABLE TOOL INTERFACE</text><text class="node-title" x="448" y="276">Manufact MCP</text>
+          <text class="node-copy" x="448" y="300">commission · collect · verify</text>
+          <text class="node-copy" x="448" y="321">Agent ↔ tools · source records</text>
+        </g>
+        <g class="node verify-node" data-node="verify" role="button" tabindex="0" aria-pressed="false" aria-label="Evidence verification with Archil and MongoDB boundary. Select for proof and gaps.">
+          <rect class="shape" x="715" y="226" width="176" height="94" rx="17"/>
+          <text class="node-mini" x="735" y="251">PRIVATE EVIDENCE</text><text class="node-title" x="735" y="280">Verify</text>
+          <text class="node-copy" x="735" y="301">Archil + MongoDB index</text>
+        </g>
+        <g class="node delivery-node" data-node="delivery" role="button" tabindex="0" aria-pressed="false" aria-label="Delivery back to buyer. Select for proof and gaps.">
+          <rect class="shape" x="946" y="226" width="218" height="94" rx="17"/>
+          <text class="node-mini" x="966" y="251">FINISH</text><text class="node-title" x="966" y="280">Buyer receives</text>
+          <text class="node-copy" x="966" y="301">summary + verifiable reference</text>
+        </g>
+
+        <!-- Separate payment lane -->
+        <text class="section-kicker" x="35" y="594">PAYMENT EXAMPLE · TEST ORDER / LOCAL PAYABLE · NO TRANSFER</text>
+        <path class="edge pay" d="M270 657 H340"/>
+        <path class="edge pay" d="M580 657 H812"/>
+        <g class="node payment-node" data-node="payment" role="button" tabindex="0" aria-pressed="false" aria-label="Stripe sandbox payment example: 8 dollars test payment, 5 dollars local runner payable, 3 dollars before fees. Select for proof and gaps.">
+          <rect class="shape" x="35" y="615" width="235" height="83" rx="16"/>
+          <text class="node-mini" x="55" y="639">STRIPE · SANDBOX</text><text class="money" x="55" y="671">$8</text>
+          <text class="node-copy" x="93" y="670">buyer purchase</text>
+        </g>
+        <g class="node payment-node" data-node="payable" role="button" tabindex="0" aria-pressed="false" aria-label="Local runner payable is 5 dollars; transfer pending payout-enabled account. Select for proof and gaps.">
+          <rect class="shape" x="340" y="615" width="240" height="83" rx="16"/>
+          <text class="node-mini" x="360" y="639">LOCAL RUNNER PAYABLE</text><text class="money" x="360" y="671">$5 owed</text>
+          <text class="node-copy" x="465" y="670">transfer pending</text>
+        </g>
+        <g class="node payment-node" data-node="margin" role="button" tabindex="0" aria-pressed="false" aria-label="Three dollar contribution before fees, calculated from sandbox example only. Select for proof and gaps.">
+          <rect class="shape" x="812" y="615" width="350" height="83" rx="16"/>
+          <text class="node-mini" x="832" y="639">BEFORE FEES / OTHER DIRECT COSTS</text><text class="money" x="832" y="671">$3</text>
+          <text class="node-copy" x="878" y="670">$8 − $5 contribution example</text>
+        </g>
+
+        <!-- Optional market context, not a sale route -->
+        <text x="35" y="716" fill="#53665f" font-size="12" font-weight="800">P&amp;L: realized proceeds − runner compensation − fees / other direct costs = contribution margin</text>
+        <text class="section-kicker" x="35" y="753">OPTIONAL MARKET CONTEXT · DELPHI IS NOT A DATA-SALE PATH</text>
+        <g class="node market-node" data-node="kalshi" role="button" tabindex="0" aria-pressed="false" aria-label="Kalshi read-only line comparison. Local screener, not wired into MCP. Select for proof and gaps.">
+          <rect class="shape" x="35" y="770" width="545" height="70" rx="13"/>
+          <text class="node-title" x="55" y="801" style="font-size:14px">Kalshi · read-only line comparison</text>
+          <text class="node-copy" x="55" y="823" style="font-size:10px">local portfolio screener / public API · outside hosted MCP</text>
+        </g>
+        <g class="node market-node" data-node="delphi" role="button" tabindex="0" aria-pressed="false" aria-label="Delphi discovery, conditional bounty eligibility, and prospective line proposals only. No evidence sale. Select for proof and gaps.">
+          <rect class="shape" x="620" y="770" width="542" height="70" rx="13"/>
+          <text class="node-title" x="640" y="801" style="font-size:14px">Delphi · live read-only discovery / propose a line</text>
+          <text class="node-copy" x="640" y="823" style="font-size:10px">conditional bounty eligibility · no evidence sale or submission</text>
+        </g>
+      </svg>
+
+      <svg class="arch mobile-arch" viewBox="0 0 380 1470" role="group" aria-labelledby="mob-title mob-desc">
+        <title id="mob-title">Field evidence architecture, mobile view</title>
+        <desc id="mob-desc">Vertical flow from buyer to agent, central Manufact MCP, verification, and delivery. Public context and runner dispatch join the MCP; payment and optional markets are separate lanes.</desc>
+        <defs><marker id="arrow-m" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#73877f"/></marker></defs>
+        <style>.mobile-arch .edge{marker-end:url(#arrow-m)}.mobile-arch .node-title{font-size:15px}.mobile-arch .node-copy{font-size:11.5px}.mobile-arch .node-mini{font-size:9.5px}.mobile-arch .mcp-node .node-title{font-size:20px}</style>
+        <text class="section-kicker" x="18" y="26">BUYER → AGENT → EVIDENCE → BUYER</text>
+        <path class="edge" d="M190 112 V143"/><text class="edge-label" x="202" y="134">question</text>
+        <g class="node main-node" data-node="buyer" role="button" tabindex="0" aria-pressed="false" aria-label="Buyer request. Select for proof and gaps."><rect class="shape" x="48" y="42" width="284" height="70" rx="15"/><text class="node-mini" x="67" y="64">START</text><text class="node-title" x="67" y="91">Buyer commissions a check</text></g>
+        <path class="edge" d="M190 213 V244"/><text class="edge-label" x="202" y="235">intent + criteria</text>
+        <g class="node agent-node" data-node="agent" role="button" tabindex="0" aria-pressed="false" aria-label="AI agent. Select for proof and gaps."><rect class="shape" x="48" y="143" width="284" height="70" rx="15"/><text class="node-mini" x="67" y="165">INTERPRET / ROUTE</text><text class="node-title" x="67" y="192">AI agent chooses tools</text></g>
+        <path class="edge" d="M190 314 V345"/><text class="edge-label" x="202" y="336">MCP tool call</text>
+        <g class="node mcp-node" data-node="mcp" role="button" tabindex="0" aria-pressed="true" aria-label="Manufact MCP, central product. Select for proof and gaps."><rect class="shape" x="31" y="244" width="318" height="99" rx="18"/><text class="node-mini" x="53" y="269">PORTABLE TOOL INTERFACE</text><text class="node-title" x="53" y="300">Manufact MCP</text><text class="node-copy" x="53" y="324">commission · collect · verify · agent ↔ tools</text></g>
+
+        <path class="edge" d="M190 433 V464"/><text class="edge-label" x="202" y="455">public context</text>
+        <g class="node context-node" data-node="context" role="button" tabindex="0" aria-pressed="false" aria-label="Public context: Citi Bike and DOT OpenCV. Select for proof and gaps."><rect class="shape" x="30" y="363" width="320" height="70" rx="15"/><text class="node-mini" x="49" y="385">LIVE / PUBLIC SOURCES</text><text class="node-title" x="49" y="411">Citi Bike + DOT / OpenCV</text><text class="node-copy" x="49" y="427">Inventory · cameras · runner media</text></g>
+
+        <path class="edge" d="M190 533 V564"/><text class="edge-label" x="202" y="555">when a person is needed</text>
+        <g class="node dispatch-node" data-node="runner" role="button" tabindex="0" aria-pressed="false" aria-label="Runner dispatch through Luma and Neon phone workflow. Select for proof and gaps."><rect class="shape" x="30" y="463" width="320" height="70" rx="15"/><text class="node-mini" x="49" y="485">HUMAN FIELD INPUT · LIVE</text><text class="node-title" x="49" y="511">Luma → Neon runner</text><text class="node-copy" x="49" y="527">plain-language SMS · phone · photo</text></g>
+
+        <path class="edge" d="M190 633 V664"/><text class="edge-label" x="202" y="655">store + verify</text>
+        <g class="node verify-node" data-node="verify" role="button" tabindex="0" aria-pressed="false" aria-label="Evidence verification with Archil and MongoDB boundary. Select for proof and gaps."><rect class="shape" x="30" y="564" width="320" height="69" rx="15"/><text class="node-mini" x="49" y="586">PRIVATE EVIDENCE</text><text class="node-title" x="49" y="612">Archil original · MongoDB index</text><text class="node-copy" x="49" y="628">read-only hash verification</text></g>
+
+        <path class="edge" d="M190 734 V765"/><text class="edge-label" x="202" y="756">verified result</text>
+        <g class="node delivery-node" data-node="delivery" role="button" tabindex="0" aria-pressed="false" aria-label="Delivery back to buyer. Select for proof and gaps."><rect class="shape" x="30" y="664" width="320" height="70" rx="15"/><text class="node-mini" x="49" y="686">DELIVERY</text><text class="node-title" x="49" y="712">Buyer receives result</text><text class="node-copy" x="49" y="728">summary + verifiable reference</text></g>
+
+        <path class="edge pay" d="M112 856 H142"/><path class="edge pay" d="M238 856 H268"/>
+        <text class="section-kicker" x="20" y="797">PAYMENT · TEST ORDER / LOCAL PAYABLE</text>
+        <g class="node payment-node" data-node="payment" role="button" tabindex="0" aria-pressed="false" aria-label="Stripe sandbox buyer purchase example: 8 dollars, 5 dollars local runner payable, 3 dollars before fees. Select for proof and gaps."><rect class="shape" x="16" y="812" width="96" height="88" rx="13"/><text class="node-mini" x="25" y="834">STRIPE TEST</text><text class="money" x="25" y="861" style="font-size:17px">$8</text><text class="node-copy" x="25" y="882" style="font-size:10px">buyer purchase</text></g>
+        <g class="node payment-node" data-node="payable" role="button" tabindex="0" aria-pressed="false" aria-label="Local runner payable is 5 dollars; transfer pending payout-enabled account. Select for proof and gaps."><rect class="shape" x="142" y="812" width="96" height="88" rx="13"/><text class="node-mini" x="151" y="834">RUNNER</text><text class="money" x="151" y="861" style="font-size:17px">$5</text><text class="node-copy" x="151" y="882" style="font-size:10px">local payable</text></g>
+        <g class="node payment-node" data-node="margin" role="button" tabindex="0" aria-pressed="false" aria-label="Three dollar contribution before fees, calculated from sandbox example only. Select for proof and gaps."><rect class="shape" x="268" y="812" width="96" height="88" rx="13"/><text class="node-mini" x="277" y="834">BEFORE FEES</text><text class="money" x="277" y="861" style="font-size:17px">$3</text><text class="node-copy" x="277" y="882" style="font-size:10px">contribution</text></g>
+
+        <text class="section-kicker" x="20" y="947">OPTIONAL MARKETS · DELPHI IS NOT A DATA-SALE PATH</text>
+        <path class="edge dashed" d="M190 929 V965"/>
+        <g class="node market-node" data-node="kalshi" role="button" tabindex="0" aria-pressed="false" aria-label="Kalshi read-only line comparison. Local portfolio screener and public API, outside hosted MCP. Select for proof and gaps."><rect class="shape" x="25" y="968" width="330" height="78" rx="14"/><text class="node-title" x="44" y="996" style="font-size:15px">Kalshi · read-only comparison</text><text class="node-copy" x="44" y="1019">local portfolio screener / public API</text><text class="node-copy" x="44" y="1037">outside hosted MCP · no trades</text></g>
+        <path class="edge dashed" d="M190 1046 V1075"/>
+        <g class="node market-node" data-node="delphi" role="button" tabindex="0" aria-pressed="false" aria-label="Delphi live read-only discovery, conditional evidence bounty eligibility, and prospective line proposals only. No evidence sale. Select for proof and gaps."><rect class="shape" x="25" y="1075" width="330" height="90" rx="14"/><text class="node-title" x="44" y="1103" style="font-size:15px">Delphi · live discovery / propose</text><text class="node-copy" x="44" y="1126">conditional bounty check only</text><text class="node-copy" x="44" y="1145">no evidence sale / no submission</text></g>
+
+        <text class="section-kicker" x="20" y="1210">ECONOMICS · SANDBOX SAMPLE</text>
+        <g class="node payment-node" data-node="economics" role="button" tabindex="0" aria-pressed="false" aria-label="Contribution formula and caveats. Select for proof and gaps."><rect class="shape" x="25" y="1224" width="330" height="100" rx="14"/><text class="node-title" x="44" y="1253" style="font-size:14px">$8 − $5 = $3 before fees</text><text class="node-copy" x="44" y="1277">realized proceeds − runner pay</text><text class="node-copy" x="44" y="1297">− fees / other direct costs</text><text class="node-copy" x="44" y="1316">runner transfer outstanding</text></g>
+        <g class="node context-node" data-node="example" role="button" tabindex="0" aria-pressed="false" aria-label="Citi Bike observed example. Select for proof and gaps."><rect class="shape" x="25" y="1364" width="330" height="94" rx="14"/><text class="node-mini" x="44" y="1387">LIVE DATA EXAMPLE</text><text class="node-title" x="44" y="1412" style="font-size:14px">W 21 St &amp; 6 Ave: 0 → 68 bikes</text><text class="node-copy" x="44" y="1435">in 103 sec; timing shows change,</text><text class="node-copy" x="44" y="1452">not the reason why</text></g>
+      </svg>
+    </div>
+    <div class="legend" aria-label="Diagram legend"><span><i class="swatch"></i> core flow</span><span><i class="swatch private"></i> private evidence boundary</span><span><i class="swatch money"></i> sandbox / local payable</span><span><i class="swatch optional"></i> optional market context</span></div>
+    <div class="proof-row"><div><h2 class="proof-title">Select any node to inspect its build state</h2><p class="proof-copy">Solid arrows show the evidence path. Payment is separate from evidence handling. Dashed violet paths show where market prices and evidence bounties fit.</p></div><a href="/vision/flatiron.jpg">View camera / OpenCV example ↗</a></div>
+    <section class="detail" aria-live="polite" aria-atomic="true">
+      <p class="detail-name" id="detail-name">Manufact MCP</p>
+      <div><h2>Build state &amp; proof</h2><p id="detail-proof">Core agent interface is hosted on Railway; public read-only observation tools are served separately from private operator services.</p></div>
+      <div class="gap"><h2>Boundary / open gap</h2><p id="detail-gap">Runner intake and private evidence storage stay on the operator side of the boundary.</p></div>
+    </section>
+    <div class="sources"><strong>Market references:</strong> <a href="https://github.com/gensyn-ai/gensyn-delphi-skills/blob/main/reference/evidence.md">Delphi evidence guide</a><a href="https://delphi.fyi/">Predict Anything / Delphi</a></div>
+  </section>
+</main>
+<script>
+  const details = {
+    buyer: ["Buyer", "A demo buyer request was matched to a synthetic station observation; the example payment used Stripe test mode.", "A commercial buyer would agree on the question, price and permitted use before collection."],
+    agent: ["AI agent", "Agent workflows selected a field job, called MCP tools, and requested verification.", "Behavior depends on the connected model and client; no autonomous payment is implied."],
+    mcp: ["Manufact MCP", "Core agent interface is hosted on Railway; public read-only observation tools are served separately from private operator services.", "Runner intake and private evidence storage stay on the operator side of the boundary."],
+    context: ["Public context", "Citi Bike live feed and DOT/OpenCV camera context can scope a question. Citi Bike example: 0 to 68 available bikes in 103 seconds.", "At 11:43, four nearby DOT views showed street/crosswalks, with no identifiable kiosk window or continuous queue. Queue count requires a runner; the bike snapshots do not explain the change."],
+    runner: ["Runner dispatch", "Live Luma-to-Neon workflow: runner claims by plain-language SMS, then sends a phone voice report or camera photo.", "A queue count comes from an on-site runner. Check response, task scope, provenance, and consent for each job."],
+    verify: ["Private evidence verification", "Archil verifies archived station readings and consented queue summaries by hash. MongoDB indexes station history.", "MongoDB is an index, not the evidence object. Consent to private storage does not authorize resale."],
+    delivery: ["Delivery to buyer", "The demo returns a summary and a verifiable evidence reference after the buyer requirements are checked.", "Buyer-specific use permission does not expose private media or conversations."],
+    payment: ["Stripe sandbox", "Stripe returned a successful $8 sandbox purchase receipt for the synthetic station observation.", "The $5 runner payable is recorded separately. A payout-enabled account is needed for transfer."],
+    payable: ["Runner payable", "A $5 local payable is recorded for the example runner task.", "Transfer is pending a payout-enabled account; it has not been paid."],
+    margin: ["Contribution before fees", "Example arithmetic: $8 test payment minus $5 local runner payable equals $3 before fees.", "This is sandbox example math, not realized business revenue. Subtract actual fees and other direct costs."],
+    economics: ["Collection economics", "Contribution = realized proceeds − runner compensation − fees / other direct costs.", "The $8 purchase is in Stripe test mode. The $5 runner obligation is recorded in the local ledger."],
+    kalshi: ["Kalshi comparison", "Local portfolio screener uses public read-only API data to compare a field question with Kalshi lines.", "Outside the hosted MCP; no trades are placed."],
+    delphi: ["Delphi discovery / proposal", "Live read-only discovery can check conditional evidence-bounty eligibility or inform a prospective line proposal.", "No evidence is sold or submitted to Delphi in this flow. A bounty or proposal does not guarantee acceptance, payout, or revenue."],
+    example: ["Citi Bike example", "At W 21 St & 6 Ave, feed snapshots changed from 0 to 68 available bikes over 103 seconds.", "Timing shows a change in reported availability, not why it changed or what caused it."]
+  };
+  const nodes = [...document.querySelectorAll(".node[data-node]")];
+  const name = document.getElementById("detail-name");
+  const proof = document.getElementById("detail-proof");
+  const gap = document.getElementById("detail-gap");
+  function select(node) {
+    const data = details[node.dataset.node];
+    if (!data) return;
+    nodes.forEach(item => item.setAttribute("aria-pressed", String(item === node)));
+    [name.textContent, proof.textContent, gap.textContent] = data;
+  }
+  nodes.forEach(node => {
+    node.addEventListener("click", () => select(node));
+    node.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); select(node); }
+    });
+  });
+</script>
+</body>
+</html>

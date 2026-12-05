@@ -1,0 +1,24 @@
+{
+  "name": "nyc-field-observations",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test *.test.js"
+  },
+  "dependencies": {
+    "@techstark/opencv-js": "4.12.0-release.1",
+    "disk": "1.19.0",
+    "jpeg-js": "0.4.4",
+    "mcp-use": "2.13.1",
+    "mongodb": "7.10.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@mcp-use/client": "2.5.0"
+  }
+}

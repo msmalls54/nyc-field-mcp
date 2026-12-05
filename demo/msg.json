@@ -1,0 +1,1674 @@
+{
+  "schema_version": 1,
+  "event_id": "401909745",
+  "venue": "Madison Square Garden",
+  "timezone": "America/New_York",
+  "game": [
+    {
+      "observed_at": "2026-12-05T18:17:31.251Z",
+      "phase": "STATUS_IN_PROGRESS",
+      "period": 2,
+      "clock": "19:08",
+      "scores": {
+        "SJU": "29",
+        "ARIZ": "30"
+      },
+      "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401909745"
+    },
+    {
+      "observed_at": "2026-12-05T18:19:46.822Z",
+      "phase": "STATUS_IN_PROGRESS",
+      "period": 2,
+      "clock": "17:50",
+      "scores": {
+        "SJU": "32",
+        "ARIZ": "32"
+      },
+      "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401909745"
+    },
+    {
+      "observed_at": "2026-12-05T18:25:12.229Z",
+      "phase": "STATUS_IN_PROGRESS",
+      "period": 2,
+      "clock": "15:18",
+      "scores": {
+        "SJU": "36",
+        "ARIZ": "35"
+      },
+      "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401909745"
+    },
+    {
+      "observed_at": "2026-12-05T18:34:03.446Z",
+      "phase": "STATUS_IN_PROGRESS",
+      "period": 2,
+      "clock": "12:46",
+      "scores": {
+        "SJU": "41",
+        "ARIZ": "41"
+      },
+      "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401909745"
+    }
+  ],
+  "camera_samples": [
+    {
+      "camera_id": "6a85384f-d82e-4bff-b5f1-15c22cca70e6",
+      "intersection": "8th Ave @ 33rd St",
+      "observed_at": "2026-12-05T17:57:12.168Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "truck": 1,
+        "person": 7
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-125712",
+      "coordinates_lat_lon": [
+        40.751512,
+        -73.993913
+      ],
+      "view": "mixed",
+      "observation": "A yellow van crosses the intersection in front of pedestrians walking along the crosswalks and sidewalks.",
+      "image_sha256": "f0dafe39336cd4e6089163ae6b811552ee54f7a264d78b2a3c3c2c37e93e2014",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/6a85384f-d82e-4bff-b5f1-15c22cca70e6/image"
+    },
+    {
+      "camera_id": "ec9ffb62-e3bf-4352-8bcf-7c9adf5fbe9c",
+      "intersection": "8th Ave @ 31st St",
+      "observed_at": "2026-12-05T17:57:21.437Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "person": 5,
+        "car": 5
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-125712",
+      "coordinates_lat_lon": [
+        40.750297,
+        -73.99483
+      ],
+      "view": "mixed",
+      "observation": "Several yellow taxis and cars travel along the roadway while pedestrians walk on the crosswalk and adjacent sidewalks.",
+      "image_sha256": "acb4690dba0d94aa8d75f71425647d0447288ff476e562d0fa37bb36cb7ad3cd",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/ec9ffb62-e3bf-4352-8bcf-7c9adf5fbe9c/image"
+    },
+    {
+      "camera_id": "f2964d50-042c-4021-8b52-992c08c6ff6f",
+      "intersection": "8 Ave @ 34 St",
+      "observed_at": "2026-12-05T17:57:30.697Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "person": 4,
+        "car": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-125712",
+      "coordinates_lat_lon": [
+        40.7521973661027,
+        -73.9934562042021
+      ],
+      "view": "mixed",
+      "observation": "A dark sedan turns through the intersection as pedestrians cross along the upper crosswalks.",
+      "image_sha256": "2c43dcd9451558061a4684eb4f964ff4bcea39ed7cc1ab1410cc4838b7b35682",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/f2964d50-042c-4021-8b52-992c08c6ff6f/image"
+    },
+    {
+      "camera_id": "1e60ade7-c760-48cf-acd9-d9d6cbfa9420",
+      "intersection": "7 Ave @ 32 St",
+      "observed_at": "2026-12-05T17:57:40.007Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "car": 7,
+        "bus": 2,
+        "person": 3
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-125712",
+      "coordinates_lat_lon": [
+        40.749508,
+        -73.991493
+      ],
+      "view": "mixed",
+      "observation": "Moderate vehicle traffic moves along the multi-lane avenue while pedestrians walk on the right sidewalk and crosswalk.",
+      "image_sha256": "7943d9f5f10ea879d9e22acc31fb704466ddc32ccfe82e3130960305df48756a",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/1e60ade7-c760-48cf-acd9-d9d6cbfa9420/image"
+    },
+    {
+      "camera_id": "ee1b1d85-e8ce-485f-a539-12962933eb9f",
+      "intersection": "7 Ave @ 34 St",
+      "observed_at": "2026-12-05T17:57:49.211Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "person": 3,
+        "truck": 2,
+        "bus": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-125712",
+      "coordinates_lat_lon": [
+        40.7510195668227,
+        -73.9906285955498
+      ],
+      "view": "mixed",
+      "observation": "Trucks, buses, and cars occupy the roadway lanes alongside a densely crowded sidewalk.",
+      "image_sha256": "a8b895e91f9295df94de26a0cec6d3678a278bf97e30184897b09aeb4fba0bf3",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/ee1b1d85-e8ce-485f-a539-12962933eb9f/image"
+    },
+    {
+      "camera_id": "b0cbb042-de0a-449f-b5d1-49f68a9bf2ae",
+      "intersection": "7 Ave @ 36 St",
+      "observed_at": "2026-12-05T17:57:58.483Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "person": 10,
+        "bus": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-125712",
+      "coordinates_lat_lon": [
+        40.752128,
+        -73.989657
+      ],
+      "view": "mixed",
+      "observation": "Many pedestrians cross the street in the crosswalk while a few vehicles are visible on the upper roadway.",
+      "image_sha256": "d18fb3388c0da192851b33d202c3711c1c34d3d0e54ee5f7dbacd399630078eb",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/b0cbb042-de0a-449f-b5d1-49f68a9bf2ae/image"
+    },
+    {
+      "camera_id": "2191c11c-1757-4938-a608-a2c6ae0e6486",
+      "intersection": "9 Ave @ 30 St",
+      "observed_at": "2026-12-05T17:58:07.807Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "bus": 1,
+        "truck": 1,
+        "car": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-125712",
+      "coordinates_lat_lon": [
+        40.75092,
+        -73.99816
+      ],
+      "view": "roadway",
+      "observation": "A white box truck and two yellow taxis are positioned at the crosswalk on a multi-lane street with light traffic.",
+      "image_sha256": "e8bbde916fed5d063844daaed74af7e9fa6e1dadfc79ab312bb82cf47e3b28db",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/2191c11c-1757-4938-a608-a2c6ae0e6486/image"
+    },
+    {
+      "camera_id": "defa5e30-d6c7-4582-9ceb-03ff0fe7b93a",
+      "intersection": "9 Ave @ 34 St",
+      "observed_at": "2026-12-05T17:58:12.447Z",
+      "captured_at": null,
+      "full_frame_counts": {},
+      "same_as_previous": false,
+      "sweep": "20261205-125712",
+      "coordinates_lat_lon": [
+        40.7534082474864,
+        -73.9963142012874
+      ],
+      "view": "mixed",
+      "observation": "Heavy sun glare washes out the upper frame while a bus travels on the roadway and several pedestrians walk along the right sidewalk.",
+      "image_sha256": "edc4f125e118ec689b1654e8c234733ba0b1949ec902af74b481e00333d456ec",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/defa5e30-d6c7-4582-9ceb-03ff0fe7b93a/image"
+    },
+    {
+      "camera_id": "8ee72946-49e0-4f49-991d-4f52b1206ed7",
+      "intersection": "Broadway @ 6 Ave / 33 St",
+      "observed_at": "2026-12-05T17:58:17.122Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "truck": 1,
+        "car": 5,
+        "bus": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-125712",
+      "coordinates_lat_lon": [
+        40.749412,
+        -73.98806
+      ],
+      "view": "mixed",
+      "observation": "Moderate vehicle traffic moves along the roadway beside a densely crowded left sidewalk and bike-share dock.",
+      "image_sha256": "37ffc694a7651b149ff292542f816a8b6dc86aa0ce3d12916c916b0853ba07de",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/8ee72946-49e0-4f49-991d-4f52b1206ed7/image"
+    },
+    {
+      "camera_id": "0dc7c2b4-614d-46a3-9610-3ba09f3f1284",
+      "intersection": "6 Ave @ 30 St",
+      "observed_at": "2026-12-05T17:58:26.352Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "person": 1,
+        "vehicle": 1,
+        "car": 4,
+        "truck": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-125712",
+      "coordinates_lat_lon": [
+        40.747287,
+        -73.989615
+      ],
+      "view": "mixed",
+      "observation": "Multiple cars and a yellow taxi navigate the intersection as pedestrians and a cyclist cross the marked crosswalk.",
+      "image_sha256": "3ccaf4f1ad3c3d7df975845b7537216dc9ad27ba40c456ed6b7be303cdaa767e",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/0dc7c2b4-614d-46a3-9610-3ba09f3f1284/image"
+    },
+    {
+      "camera_id": "f06979b2-3497-4330-9882-a06c8a442b7c",
+      "intersection": "6 Ave @ 34 St",
+      "observed_at": "2026-12-05T17:58:35.602Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "person": 1,
+        "bus": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-125712",
+      "coordinates_lat_lon": [
+        40.749808,
+        -73.987746
+      ],
+      "view": "mixed",
+      "observation": "Pedestrians walk across a wide crosswalk while light vehicle traffic approaches and groups stand along the adjacent sidewalks.",
+      "image_sha256": "d175697df7e92b0ef949b877abc4242218bc4a6a9091c06c9f15eb402336412b",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/f06979b2-3497-4330-9882-a06c8a442b7c/image"
+    },
+    {
+      "camera_id": "f96c7b05-c0a1-4d3c-93ae-b025bdea422a",
+      "intersection": "Dyer Ave @ W 34 St",
+      "observed_at": "2026-12-05T17:58:44.834Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "car": 2
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-125712",
+      "coordinates_lat_lon": [
+        40.754,
+        -73.9976
+      ],
+      "view": "mixed",
+      "observation": "A few cars and a yellow taxi travel along a mostly open roadway while two pedestrians walk on the right sidewalk.",
+      "image_sha256": "4dab144d525d99be693d66a8b73bc9bca6e92af55bb1f464901fae41bba504ee",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/f96c7b05-c0a1-4d3c-93ae-b025bdea422a/image"
+    },
+    {
+      "camera_id": "326b2bab-d277-4c5a-9778-a7af791ad151",
+      "intersection": "9 Ave @ 37 St",
+      "observed_at": "2026-12-05T17:58:54.196Z",
+      "captured_at": null,
+      "full_frame_counts": {},
+      "same_as_previous": false,
+      "sweep": "20261205-125712",
+      "coordinates_lat_lon": [
+        40.7552720843545,
+        -73.9948547204017
+      ],
+      "view": "mixed",
+      "observation": "Moderate vehicle traffic moves along the multi-lane avenue while a few pedestrians are visible on the right sidewalk.",
+      "image_sha256": "faab19fc9d4dd8ce003759514c660e445e814245aeb9348d92424e08ba6c9688",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/326b2bab-d277-4c5a-9778-a7af791ad151/image"
+    },
+    {
+      "camera_id": "301002c0-fe39-4fad-998a-fdc66e531b1d",
+      "intersection": "Lincoln Tun Approach(Bet 9Ave & 10Ave) @ W31 ST ",
+      "observed_at": "2026-12-05T17:58:58.944Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "car": 1,
+        "person": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-125712",
+      "coordinates_lat_lon": [
+        40.752268,
+        -73.999448
+      ],
+      "view": "mixed",
+      "observation": "A white car travels through the tunnel approach while several pedestrians stand near the crosswalk on the right corner.",
+      "image_sha256": "7c52c6306dcf7c59f16883c84549471be7d49f0ad26d33b8f227b4599dc50e54",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/301002c0-fe39-4fad-998a-fdc66e531b1d/image"
+    },
+    {
+      "camera_id": "bb9ce48d-0458-4493-89ad-ae51065b5796",
+      "intersection": "Lincoln Tun Approach(Bet. 9Av & 10Av) @ W 33 St - 3.50",
+      "observed_at": "2026-12-05T17:59:03.716Z",
+      "captured_at": null,
+      "full_frame_counts": {},
+      "same_as_previous": false,
+      "sweep": "20261205-125712",
+      "coordinates_lat_lon": [
+        40.753522,
+        -73.998587
+      ],
+      "view": "roadway",
+      "observation": "The tunnel approach roadway is clear of vehicles, with parked trucks and trailers in an adjacent gated area on the right.",
+      "image_sha256": "df5bf62f60d4cd32499d0d8553362229a6dcbe55152be31963f304fca80d2386",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/bb9ce48d-0458-4493-89ad-ae51065b5796/image"
+    },
+    {
+      "camera_id": "5ed9017b-c053-4c5e-b858-752516683ada",
+      "intersection": "Dyer Ave @ W 36 St",
+      "observed_at": "2026-12-05T17:59:08.523Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "car": 3,
+        "truck": 4
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-125712",
+      "coordinates_lat_lon": [
+        40.75516,
+        -73.996557
+      ],
+      "view": "roadway",
+      "observation": "Multiple cars and SUVs occupy the multi-lane roadway approaching the crosswalk.",
+      "image_sha256": "2c0bfd3daedac99ff3e01886dcef349547278343bd432732cca666051dbff965",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/5ed9017b-c053-4c5e-b858-752516683ada/image"
+    },
+    {
+      "camera_id": "5d055599-875a-4010-991f-e7e454889052",
+      "intersection": "7 Ave @ 40 St",
+      "observed_at": "2026-12-05T17:59:13.195Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "truck": 1,
+        "person": 7,
+        "car": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-125712",
+      "coordinates_lat_lon": [
+        40.754746,
+        -73.987894
+      ],
+      "view": "mixed",
+      "observation": "Several pedestrians walk along the sidewalks and crosswalks while a truck and a few cars travel through the intersection.",
+      "image_sha256": "63b7a34d51e638089c21420ad668bfae0415d458f8056c81251e932639cbd287",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/5d055599-875a-4010-991f-e7e454889052/image"
+    },
+    {
+      "camera_id": "2bc8aef2-fc97-47e0-84cd-1efc8ee21bfe",
+      "intersection": "10 Ave @ W 34 St",
+      "observed_at": "2026-12-05T17:59:22.648Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "person": 1,
+        "bus": 1,
+        "car": 2
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-125712",
+      "coordinates_lat_lon": [
+        40.754591,
+        -73.999142
+      ],
+      "view": "mixed",
+      "observation": "Steady vehicle traffic fills the avenue alongside a truck on the left and pedestrians walking on the right sidewalk.",
+      "image_sha256": "0d018b3a7bb6f392c7849a31b4cbcc5e00626eb74868c5ecd1e69d28e4912a2d",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/2bc8aef2-fc97-47e0-84cd-1efc8ee21bfe/image"
+    },
+    {
+      "camera_id": "fcfbaa3d-13e5-4687-9688-ae1eab37c723",
+      "intersection": "7 Ave @ 23St",
+      "observed_at": "2026-12-05T17:59:27.345Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "person": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-125712",
+      "coordinates_lat_lon": [
+        40.7441114245984,
+        -73.9956503622239
+      ],
+      "view": "mixed",
+      "observation": "A bus roof crosses the foreground of a sunlit roadway with a few vehicles and a pedestrian on the right sidewalk.",
+      "image_sha256": "d8e6d04cb8d57427a552a55365719f07a71bbd21b8f059101ca6a150da4ccad7",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/fcfbaa3d-13e5-4687-9688-ae1eab37c723/image"
+    },
+    {
+      "camera_id": "3a3d7bc0-7f35-46ba-9cca-75fe83aac34d",
+      "intersection": "5 Ave @ 34 St",
+      "observed_at": "2026-12-05T17:59:32.053Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "bus": 2,
+        "person": 3,
+        "truck": 3,
+        "car": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-125712",
+      "coordinates_lat_lon": [
+        40.7484435553342,
+        -73.9845677012874
+      ],
+      "view": "mixed",
+      "observation": "Multiple vehicles travel along the avenue while pedestrians walk and stand on both sidewalks near the crosswalk.",
+      "image_sha256": "3f74ae196c52a5f620b17f34faeddea66adbbe07312a83789fe76a3b162517e7",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/3a3d7bc0-7f35-46ba-9cca-75fe83aac34d/image"
+    },
+    {
+      "camera_id": "aacb43bf-ed37-44c6-a2fe-8449a7851306",
+      "intersection": "5 Ave @ 35 St ",
+      "observed_at": "2026-12-05T17:59:41.542Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "person": 6,
+        "bus": 2,
+        "truck": 1,
+        "car": 2
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-125712",
+      "coordinates_lat_lon": [
+        40.749128,
+        -73.984083
+      ],
+      "view": "mixed",
+      "observation": "Pedestrians use the crosswalk in front of a double-decker bus and cars on the roadway, with additional people on the sidewalks.",
+      "image_sha256": "5658fa627fe1828fd59a246c8a53d724e54f3082b4ea0d0876ce0d8bf892a848",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/aacb43bf-ed37-44c6-a2fe-8449a7851306/image"
+    },
+    {
+      "camera_id": "d1c219c0-afdd-4fa4-a72c-cc1b1318b99d",
+      "intersection": "9 Ave @ 23 St",
+      "observed_at": "2026-12-05T17:59:50.993Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "truck": 1,
+        "person": 4
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-125712",
+      "coordinates_lat_lon": [
+        40.7465085991952,
+        -74.001366842392
+      ],
+      "view": "mixed",
+      "observation": "Vehicles travel and queue along the avenue behind the crosswalk while pedestrians and a cyclist are visible on the sidewalks.",
+      "image_sha256": "a8205c3c5cb54536e9f068653e6a785dde5bf23e388354a537d19f4af847c02a",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/d1c219c0-afdd-4fa4-a72c-cc1b1318b99d/image"
+    },
+    {
+      "camera_id": "6a85384f-d82e-4bff-b5f1-15c22cca70e6",
+      "intersection": "8th Ave @ 33rd St",
+      "observed_at": "2026-12-05T18:15:40.558Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "person": 6
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-131540",
+      "coordinates_lat_lon": [
+        40.751512,
+        -73.993913
+      ],
+      "view": "mixed",
+      "observation": "Pedestrians gather on both sidewalks and near the crosswalks while a few vehicles appear on the roadway.",
+      "image_sha256": "3cc0d9031ca3db9e521ed024bd11e7347b71f87ac367d09c7e1487cfbb6472cf",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/6a85384f-d82e-4bff-b5f1-15c22cca70e6/image"
+    },
+    {
+      "camera_id": "ec9ffb62-e3bf-4352-8bcf-7c9adf5fbe9c",
+      "intersection": "8th Ave @ 31st St",
+      "observed_at": "2026-12-05T18:15:49.797Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "car": 3,
+        "person": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-131540",
+      "coordinates_lat_lon": [
+        40.750297,
+        -73.99483
+      ],
+      "view": "mixed",
+      "observation": "Several vehicles travel along the roadway while pedestrians walk on the adjacent sidewalks.",
+      "image_sha256": "e13928cd42ed67d566335858640ef67ed180ce1e0386ea15d1e4be0b4acf661e",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/ec9ffb62-e3bf-4352-8bcf-7c9adf5fbe9c/image"
+    },
+    {
+      "camera_id": "f2964d50-042c-4021-8b52-992c08c6ff6f",
+      "intersection": "8 Ave @ 34 St",
+      "observed_at": "2026-12-05T18:15:59.006Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "car": 3,
+        "person": 4
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-131540",
+      "coordinates_lat_lon": [
+        40.7521973661027,
+        -73.9934562042021
+      ],
+      "view": "mixed",
+      "observation": "Multiple cars occupy the intersection roadway while pedestrians move along the upper crosswalk and sidewalks.",
+      "image_sha256": "82cb769c8cf0625734f6dcaf2c532ddea20fd4a88d35b9420e3382baf1defceb",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/f2964d50-042c-4021-8b52-992c08c6ff6f/image"
+    },
+    {
+      "camera_id": "1e60ade7-c760-48cf-acd9-d9d6cbfa9420",
+      "intersection": "7 Ave @ 32 St",
+      "observed_at": "2026-12-05T18:16:08.334Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "person": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-131540",
+      "coordinates_lat_lon": [
+        40.749508,
+        -73.991493
+      ],
+      "view": "mixed",
+      "observation": "Heavy lens condensation obscures much of the frame, though taxis, a crossing pedestrian, and sidewalk activity remain visible below.",
+      "image_sha256": "587e38fbe8f73e67d8a2c2ef7d20d8afda6ff902570fa5777b8cffc7bbfde2c2",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/1e60ade7-c760-48cf-acd9-d9d6cbfa9420/image"
+    },
+    {
+      "camera_id": "ee1b1d85-e8ce-485f-a539-12962933eb9f",
+      "intersection": "7 Ave @ 34 St",
+      "observed_at": "2026-12-05T18:16:17.570Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "person": 3,
+        "car": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-131540",
+      "coordinates_lat_lon": [
+        40.7510195668227,
+        -73.9906285955498
+      ],
+      "view": "mixed",
+      "observation": "Buses and vehicles fill the roadway while a dense crowd of pedestrians walks along the right sidewalk.",
+      "image_sha256": "49104ba181e0027101572a9f2c80a58458e302f6d2f52d2dc177c1c4984012a7",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/ee1b1d85-e8ce-485f-a539-12962933eb9f/image"
+    },
+    {
+      "camera_id": "b0cbb042-de0a-449f-b5d1-49f68a9bf2ae",
+      "intersection": "7 Ave @ 36 St",
+      "observed_at": "2026-12-05T18:16:26.820Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "car": 1,
+        "person": 4
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-131540",
+      "coordinates_lat_lon": [
+        40.752128,
+        -73.989657
+      ],
+      "view": "mixed",
+      "observation": "A yellow car approaches the crosswalk as a cyclist and pedestrians cross the intersection.",
+      "image_sha256": "a3fd1f46757e0f28fdc9f7e447f04e42f62d2fcc1bb2021d094f0b1771e5f1b3",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/b0cbb042-de0a-449f-b5d1-49f68a9bf2ae/image"
+    },
+    {
+      "camera_id": "2191c11c-1757-4938-a608-a2c6ae0e6486",
+      "intersection": "9 Ave @ 30 St",
+      "observed_at": "2026-12-05T18:16:36.042Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "car": 7,
+        "truck": 1,
+        "person": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-131540",
+      "coordinates_lat_lon": [
+        40.75092,
+        -73.99816
+      ],
+      "view": "mixed",
+      "observation": "Multiple vehicles move through the intersection while a pedestrian stands near the right curb.",
+      "image_sha256": "a51c09f48feff9b61e647edb48c1d34640460a0d18693d614d0cac0a46dc5f48",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/2191c11c-1757-4938-a608-a2c6ae0e6486/image"
+    },
+    {
+      "camera_id": "defa5e30-d6c7-4582-9ceb-03ff0fe7b93a",
+      "intersection": "9 Ave @ 34 St",
+      "observed_at": "2026-12-05T18:16:40.768Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "person": 6
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-131540",
+      "coordinates_lat_lon": [
+        40.7534082474864,
+        -73.9963142012874
+      ],
+      "view": "mixed",
+      "observation": "Heavy glare obscures the upper roadway while several pedestrians cross the street and walk along the right sidewalk.",
+      "image_sha256": "1c9f6bb88c49c84a90ae8782f58d9af83df91d4785b32026a0f5fd2cc91d6114",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/defa5e30-d6c7-4582-9ceb-03ff0fe7b93a/image"
+    },
+    {
+      "camera_id": "8ee72946-49e0-4f49-991d-4f52b1206ed7",
+      "intersection": "Broadway @ 6 Ave / 33 St",
+      "observed_at": "2026-12-05T18:16:50.186Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "car": 1,
+        "person": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-131540",
+      "coordinates_lat_lon": [
+        40.749412,
+        -73.98806
+      ],
+      "view": "mixed",
+      "observation": "A dense crowd of pedestrians occupies the left sidewalk while the central roadway has light vehicle traffic.",
+      "image_sha256": "082cadd9549b5a175b9321320cdf572bd4097d1a2fcde74f747cfbc0bb8059d4",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/8ee72946-49e0-4f49-991d-4f52b1206ed7/image"
+    },
+    {
+      "camera_id": "0dc7c2b4-614d-46a3-9610-3ba09f3f1284",
+      "intersection": "6 Ave @ 30 St",
+      "observed_at": "2026-12-05T18:16:59.414Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "car": 4,
+        "truck": 1,
+        "person": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-131540",
+      "coordinates_lat_lon": [
+        40.747287,
+        -73.989615
+      ],
+      "view": "mixed",
+      "observation": "Several vehicles travel along the roadway while pedestrians and a cyclist use the right side of the street.",
+      "image_sha256": "edd288c8bbf1643be9de4af77d2a99ff761515970db37d2b1ee6bdea2163197a",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/0dc7c2b4-614d-46a3-9610-3ba09f3f1284/image"
+    },
+    {
+      "camera_id": "f06979b2-3497-4330-9882-a06c8a442b7c",
+      "intersection": "6 Ave @ 34 St",
+      "observed_at": "2026-12-05T18:17:04.105Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "car": 1,
+        "bus": 1,
+        "person": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-131540",
+      "coordinates_lat_lon": [
+        40.749808,
+        -73.987746
+      ],
+      "view": "mixed",
+      "observation": "Vehicles pass through the intersection while crowds of pedestrians gather along both sidewalks and corners.",
+      "image_sha256": "bf5e46c44de8404c6b2fcddeb89a60fee5efe135aeccc12895fd4eacc869735a",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/f06979b2-3497-4330-9882-a06c8a442b7c/image"
+    },
+    {
+      "camera_id": "f96c7b05-c0a1-4d3c-93ae-b025bdea422a",
+      "intersection": "Dyer Ave @ W 34 St",
+      "observed_at": "2026-12-05T18:17:13.373Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "truck": 1,
+        "car": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-131540",
+      "coordinates_lat_lon": [
+        40.754,
+        -73.9976
+      ],
+      "view": "roadway",
+      "observation": "Light vehicle traffic moves along the multi-lane roadway beside an empty right sidewalk.",
+      "image_sha256": "7b0c9f99ba06a98be1b6e208df63727781cfbda77d2fd1cd1f253714c7dec543",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/f96c7b05-c0a1-4d3c-93ae-b025bdea422a/image"
+    },
+    {
+      "camera_id": "326b2bab-d277-4c5a-9778-a7af791ad151",
+      "intersection": "9 Ave @ 37 St",
+      "observed_at": "2026-12-05T18:17:18.012Z",
+      "captured_at": null,
+      "full_frame_counts": {},
+      "same_as_previous": false,
+      "sweep": "20261205-131540",
+      "coordinates_lat_lon": [
+        40.7552720843545,
+        -73.9948547204017
+      ],
+      "view": "mixed",
+      "observation": "Light vehicular traffic moves along the roadway while a few pedestrians walk on the right sidewalk.",
+      "image_sha256": "919db6482e83ed1e86b3a435eb7d2d2eb2d119f4b35fce6a468f0cdc61e851ca",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/326b2bab-d277-4c5a-9778-a7af791ad151/image"
+    },
+    {
+      "camera_id": "301002c0-fe39-4fad-998a-fdc66e531b1d",
+      "intersection": "Lincoln Tun Approach(Bet 9Ave & 10Ave) @ W31 ST ",
+      "observed_at": "2026-12-05T18:17:22.646Z",
+      "captured_at": null,
+      "full_frame_counts": {},
+      "same_as_previous": false,
+      "sweep": "20261205-131540",
+      "coordinates_lat_lon": [
+        40.752268,
+        -73.999448
+      ],
+      "view": "mixed",
+      "observation": "A dark car drives near the tunnel entrance as a few pedestrians cross the street in the crosswalk.",
+      "image_sha256": "14063c510249790c1c77e9d46ef76fec724ffe85d6da17ffd71baa264e48654e",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/301002c0-fe39-4fad-998a-fdc66e531b1d/image"
+    },
+    {
+      "camera_id": "bb9ce48d-0458-4493-89ad-ae51065b5796",
+      "intersection": "Lincoln Tun Approach(Bet. 9Av & 10Av) @ W 33 St - 3.50",
+      "observed_at": "2026-12-05T18:17:27.283Z",
+      "captured_at": null,
+      "full_frame_counts": {},
+      "same_as_previous": false,
+      "sweep": "20261205-131540",
+      "coordinates_lat_lon": [
+        40.753522,
+        -73.998587
+      ],
+      "view": "roadway",
+      "observation": "The tunnel approach roadway is clear of traffic, with parked service vehicles visible on the right.",
+      "image_sha256": "ec56d7d3a706b16bad457a506b270d07d9d1758d55fa26fcd59e66a76cf2cecf",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/bb9ce48d-0458-4493-89ad-ae51065b5796/image"
+    },
+    {
+      "camera_id": "5ed9017b-c053-4c5e-b858-752516683ada",
+      "intersection": "Dyer Ave @ W 36 St",
+      "observed_at": "2026-12-05T18:17:31.970Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "truck": 4,
+        "vehicle": 1,
+        "car": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-131540",
+      "coordinates_lat_lon": [
+        40.75516,
+        -73.996557
+      ],
+      "view": "roadway",
+      "observation": "Numerous cars and SUVs fill multiple lanes of the roadway with no pedestrians visible.",
+      "image_sha256": "0ecf91a5f8bdacffc018fef8ec755ccb6656c57319129125037848579cf9ba1f",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/5ed9017b-c053-4c5e-b858-752516683ada/image"
+    },
+    {
+      "camera_id": "5d055599-875a-4010-991f-e7e454889052",
+      "intersection": "7 Ave @ 40 St",
+      "observed_at": "2026-12-05T18:17:41.385Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "car": 1,
+        "person": 9,
+        "bicycle": 1,
+        "truck": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-131540",
+      "coordinates_lat_lon": [
+        40.754746,
+        -73.987894
+      ],
+      "view": "mixed",
+      "observation": "Several pedestrians walk along the sidewalk and use the crosswalks while a few cars travel in the background.",
+      "image_sha256": "3f52977f3efdfa1353e2578c962242969c21032f607b462a7eb65e6135b79568",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/5d055599-875a-4010-991f-e7e454889052/image"
+    },
+    {
+      "camera_id": "2bc8aef2-fc97-47e0-84cd-1efc8ee21bfe",
+      "intersection": "10 Ave @ W 34 St",
+      "observed_at": "2026-12-05T18:17:50.639Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "bus": 1,
+        "car": 2
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-131540",
+      "coordinates_lat_lon": [
+        40.754591,
+        -73.999142
+      ],
+      "view": "roadway",
+      "observation": "Heavy vehicular traffic, including a bus in the foreground and many cars, fills the avenue.",
+      "image_sha256": "2cace3f36164597bfa76cce5ffe4d803c0591856b0eda43c1bb7cbbc3c9c73e0",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/2bc8aef2-fc97-47e0-84cd-1efc8ee21bfe/image"
+    },
+    {
+      "camera_id": "fcfbaa3d-13e5-4687-9688-ae1eab37c723",
+      "intersection": "7 Ave @ 23St",
+      "observed_at": "2026-12-05T18:17:55.355Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "truck": 2
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-131540",
+      "coordinates_lat_lon": [
+        40.7441114245984,
+        -73.9956503622239
+      ],
+      "view": "mixed",
+      "observation": "Moderate vehicle traffic moves along the sunlit roadway with a few pedestrians visible near the crosswalks and sidewalks.",
+      "image_sha256": "49d4a2b592471b36ed75e4616170ad316729565868972585065b165066314042",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/fcfbaa3d-13e5-4687-9688-ae1eab37c723/image"
+    },
+    {
+      "camera_id": "3a3d7bc0-7f35-46ba-9cca-75fe83aac34d",
+      "intersection": "5 Ave @ 34 St",
+      "observed_at": "2026-12-05T18:18:00.076Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "truck": 3,
+        "bus": 1,
+        "person": 3
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-131540",
+      "coordinates_lat_lon": [
+        40.7484435553342,
+        -73.9845677012874
+      ],
+      "view": "mixed",
+      "observation": "Multiple vehicles travel through the intersection while pedestrians walk along the sidewalks on both sides.",
+      "image_sha256": "f3f335452d396dfe8b9fbd6804550f836f47136fa2f8eef473c9bcbe3d335a05",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/3a3d7bc0-7f35-46ba-9cca-75fe83aac34d/image"
+    },
+    {
+      "camera_id": "aacb43bf-ed37-44c6-a2fe-8449a7851306",
+      "intersection": "5 Ave @ 35 St ",
+      "observed_at": "2026-12-05T18:18:09.378Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "person": 4,
+        "vehicle": 1,
+        "car": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-131540",
+      "coordinates_lat_lon": [
+        40.749128,
+        -73.984083
+      ],
+      "view": "mixed",
+      "observation": "Light vehicle traffic travels along the avenue as pedestrians cross in the foreground crosswalk and walk on the sidewalks.",
+      "image_sha256": "57aae6dd3678413bf0007b39eece7063ba71d12c81910e3671f27465943a7046",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/aacb43bf-ed37-44c6-a2fe-8449a7851306/image"
+    },
+    {
+      "camera_id": "d1c219c0-afdd-4fa4-a72c-cc1b1318b99d",
+      "intersection": "9 Ave @ 23 St",
+      "observed_at": "2026-12-05T18:18:18.783Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "person": 2,
+        "bus": 1,
+        "truck": 1,
+        "car": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-131540",
+      "coordinates_lat_lon": [
+        40.7465085991952,
+        -74.001366842392
+      ],
+      "view": "mixed",
+      "observation": "A few vehicles move through the intersection while pedestrians walk along the sidewalks and corners.",
+      "image_sha256": "9cce6775676e57777049cd8b3ef8804a522b89366fe5c0b796aaa2f891bf735f",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/d1c219c0-afdd-4fa4-a72c-cc1b1318b99d/image"
+    },
+    {
+      "camera_id": "6a85384f-d82e-4bff-b5f1-15c22cca70e6",
+      "intersection": "8th Ave @ 33rd St",
+      "observed_at": "2026-12-05T18:30:51.117Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "person": 4
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-133038",
+      "coordinates_lat_lon": [
+        40.751512,
+        -73.993913
+      ],
+      "view": "mixed",
+      "observation": "Pedestrians are crossing at the crosswalk and walking along the sidewalks with light vehicle presence.",
+      "image_sha256": "2a7e909a7500af498797a8dbb5f97db1eaacb75810a5aa715161cda5d47157a5",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/6a85384f-d82e-4bff-b5f1-15c22cca70e6/image"
+    },
+    {
+      "camera_id": "ec9ffb62-e3bf-4352-8bcf-7c9adf5fbe9c",
+      "intersection": "8th Ave @ 31st St",
+      "observed_at": "2026-12-05T18:31:00.341Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "car": 5
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-133038",
+      "coordinates_lat_lon": [
+        40.750297,
+        -73.99483
+      ],
+      "view": "mixed",
+      "observation": "Multiple cars and taxis are stopped along the roadway while a few pedestrians use the crosswalk.",
+      "image_sha256": "2c20091c3a5b49d178d96f6d52b4561eb86a24bba7f875cc33b94340d882f0e9",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/ec9ffb62-e3bf-4352-8bcf-7c9adf5fbe9c/image"
+    },
+    {
+      "camera_id": "f2964d50-042c-4021-8b52-992c08c6ff6f",
+      "intersection": "8 Ave @ 34 St",
+      "observed_at": "2026-12-05T18:31:09.543Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "car": 3,
+        "person": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-133038",
+      "coordinates_lat_lon": [
+        40.7521973661027,
+        -73.9934562042021
+      ],
+      "view": "mixed",
+      "observation": "Several cars and taxis are moving through the intersection with pedestrians visible near the crosswalks.",
+      "image_sha256": "3f28032c9d497b0767ec6abb88bb4ffc4ac86dd20bacccb72020009241aa2886",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/f2964d50-042c-4021-8b52-992c08c6ff6f/image"
+    },
+    {
+      "camera_id": "1e60ade7-c760-48cf-acd9-d9d6cbfa9420",
+      "intersection": "7 Ave @ 32 St",
+      "observed_at": "2026-12-05T18:31:18.818Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "car": 2,
+        "person": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-133038",
+      "coordinates_lat_lon": [
+        40.749508,
+        -73.991493
+      ],
+      "view": "mixed",
+      "observation": "Lens condensation obscures the edges, while several cars and a pedestrian are visible in the center roadway and crosswalk.",
+      "image_sha256": "c48bd00a1e8777c9ed495288a1c026f0d2ebc3a206b4562a6d925f818bbbff89",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/1e60ade7-c760-48cf-acd9-d9d6cbfa9420/image"
+    },
+    {
+      "camera_id": "ee1b1d85-e8ce-485f-a539-12962933eb9f",
+      "intersection": "7 Ave @ 34 St",
+      "observed_at": "2026-12-05T18:31:23.484Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "person": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-133038",
+      "coordinates_lat_lon": [
+        40.7510195668227,
+        -73.9906285955498
+      ],
+      "view": "mixed",
+      "observation": "Buses and vehicles occupy the roadway alongside a busy sidewalk with numerous pedestrians.",
+      "image_sha256": "f056754824fc2ee9b92232a5ecb95fb9269b78b880f2153c7852f08bdc1fc07d",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/ee1b1d85-e8ce-485f-a539-12962933eb9f/image"
+    },
+    {
+      "camera_id": "b0cbb042-de0a-449f-b5d1-49f68a9bf2ae",
+      "intersection": "7 Ave @ 36 St",
+      "observed_at": "2026-12-05T18:31:32.647Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "person": 5
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-133038",
+      "coordinates_lat_lon": [
+        40.752128,
+        -73.989657
+      ],
+      "view": "mixed",
+      "observation": "Several pedestrians are walking across the crosswalks and along the adjacent sidewalk.",
+      "image_sha256": "9eaec0f21e3f5b3b9a95cddaec1a2f7daa00af1f1c6c796432dcba40ca9b4d8c",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/b0cbb042-de0a-449f-b5d1-49f68a9bf2ae/image"
+    },
+    {
+      "camera_id": "2191c11c-1757-4938-a608-a2c6ae0e6486",
+      "intersection": "9 Ave @ 30 St",
+      "observed_at": "2026-12-05T18:31:41.858Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "bus": 1,
+        "car": 3,
+        "vehicle": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-133038",
+      "coordinates_lat_lon": [
+        40.75092,
+        -73.99816
+      ],
+      "view": "mixed",
+      "observation": "A bus and several cars travel along the multi-lane roadway while a few pedestrians stand near the left crosswalk.",
+      "image_sha256": "1396b18409a3bc12533f29a184446d18cd1edc72804070e4c9c17fdbc51e8eaa",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/2191c11c-1757-4938-a608-a2c6ae0e6486/image"
+    },
+    {
+      "camera_id": "defa5e30-d6c7-4582-9ceb-03ff0fe7b93a",
+      "intersection": "9 Ave @ 34 St",
+      "observed_at": "2026-12-05T18:31:46.561Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "person": 3
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-133038",
+      "coordinates_lat_lon": [
+        40.7534082474864,
+        -73.9963142012874
+      ],
+      "view": "mixed",
+      "observation": "Heavy glare washes out the upper roadway while pedestrians cross the foreground crosswalk and walk along the right sidewalk.",
+      "image_sha256": "f8aad22bc3286322a3887121de06b794a35913e9b8342e63f91bd9de99c96cc5",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/defa5e30-d6c7-4582-9ceb-03ff0fe7b93a/image"
+    },
+    {
+      "camera_id": "8ee72946-49e0-4f49-991d-4f52b1206ed7",
+      "intersection": "Broadway @ 6 Ave / 33 St",
+      "observed_at": "2026-12-05T18:31:55.705Z",
+      "captured_at": null,
+      "full_frame_counts": {},
+      "same_as_previous": false,
+      "sweep": "20261205-133038",
+      "coordinates_lat_lon": [
+        40.749412,
+        -73.98806
+      ],
+      "view": "mixed",
+      "observation": "The foreground roadway is mostly clear of vehicles while pedestrians gather along the left plaza and right sidewalk.",
+      "image_sha256": "d3aafde6a3342a6eda50f9873822dc39851e791a06334af6f81a61790cac32da",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/8ee72946-49e0-4f49-991d-4f52b1206ed7/image"
+    },
+    {
+      "camera_id": "0dc7c2b4-614d-46a3-9610-3ba09f3f1284",
+      "intersection": "6 Ave @ 30 St",
+      "observed_at": "2026-12-05T18:32:00.310Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "car": 9,
+        "person": 1,
+        "truck": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-133038",
+      "coordinates_lat_lon": [
+        40.747287,
+        -73.989615
+      ],
+      "view": "mixed",
+      "observation": "Dense vehicle traffic including a van and multiple cars fills the avenue alongside a rider in the right lane.",
+      "image_sha256": "77bcf2821da1e033ee730a5f2fdcc01337e55147015759f4f940ad1e01a4273f",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/0dc7c2b4-614d-46a3-9610-3ba09f3f1284/image"
+    },
+    {
+      "camera_id": "f06979b2-3497-4330-9882-a06c8a442b7c",
+      "intersection": "6 Ave @ 34 St",
+      "observed_at": "2026-12-05T18:32:09.514Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "car": 2,
+        "person": 3,
+        "truck": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-133038",
+      "coordinates_lat_lon": [
+        40.749808,
+        -73.987746
+      ],
+      "view": "mixed",
+      "observation": "Crowds of pedestrians line both sidewalks while several vehicles and a cyclist move through the intersection.",
+      "image_sha256": "6b63e4f0e7860853c6d4452e4889ed567cad991dc21237b512a6b7819bdf6e9a",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/f06979b2-3497-4330-9882-a06c8a442b7c/image"
+    },
+    {
+      "camera_id": "f96c7b05-c0a1-4d3c-93ae-b025bdea422a",
+      "intersection": "Dyer Ave @ W 34 St",
+      "observed_at": "2026-12-05T18:32:18.795Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "car": 4,
+        "person": 3,
+        "motorcycle": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-133038",
+      "coordinates_lat_lon": [
+        40.754,
+        -73.9976
+      ],
+      "view": "mixed",
+      "observation": "A few distant cars travel on the mostly open roadway as a two-wheeled rider passes near the right sidewalk.",
+      "image_sha256": "22ee3dc014f798c6db6d05bf341409b59e995730e3d72674eddbc7c41de48011",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/f96c7b05-c0a1-4d3c-93ae-b025bdea422a/image"
+    },
+    {
+      "camera_id": "326b2bab-d277-4c5a-9778-a7af791ad151",
+      "intersection": "9 Ave @ 37 St",
+      "observed_at": "2026-12-05T18:32:23.455Z",
+      "captured_at": null,
+      "full_frame_counts": {},
+      "same_as_previous": false,
+      "sweep": "20261205-133038",
+      "coordinates_lat_lon": [
+        40.7552720843545,
+        -73.9948547204017
+      ],
+      "view": "mixed",
+      "observation": "Multiple vehicles travel along the left lanes while a few pedestrians walk on the right sidewalk.",
+      "image_sha256": "3f4a1d4be344c8827642afb17f3397c250aa5849df5678230ca4e6189520b873",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/326b2bab-d277-4c5a-9778-a7af791ad151/image"
+    },
+    {
+      "camera_id": "301002c0-fe39-4fad-998a-fdc66e531b1d",
+      "intersection": "Lincoln Tun Approach(Bet 9Ave & 10Ave) @ W31 ST ",
+      "observed_at": "2026-12-05T18:32:28.097Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "car": 2,
+        "person": 2
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-133038",
+      "coordinates_lat_lon": [
+        40.752268,
+        -73.999448
+      ],
+      "view": "mixed",
+      "observation": "A few cars navigate the tunnel approach intersection while pedestrians stand near the sidewalk and crosswalk.",
+      "image_sha256": "2de0f93b91d0159674a7642ad955b99c9d1a6e0df1ad63886d8a0dfedaf48bf2",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/301002c0-fe39-4fad-998a-fdc66e531b1d/image"
+    },
+    {
+      "camera_id": "bb9ce48d-0458-4493-89ad-ae51065b5796",
+      "intersection": "Lincoln Tun Approach(Bet. 9Av & 10Av) @ W 33 St - 3.50",
+      "observed_at": "2026-12-05T18:32:37.256Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "person": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-133038",
+      "coordinates_lat_lon": [
+        40.753522,
+        -73.998587
+      ],
+      "view": "roadway",
+      "observation": "The tunnel approach roadway is clear of traffic, with utility vehicles and equipment parked on the right.",
+      "image_sha256": "de73f7536afb46fd9866f0dd252082c8d9a0186a702a245d0eb45d0c22914fc5",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/bb9ce48d-0458-4493-89ad-ae51065b5796/image"
+    },
+    {
+      "camera_id": "5ed9017b-c053-4c5e-b858-752516683ada",
+      "intersection": "Dyer Ave @ W 36 St",
+      "observed_at": "2026-12-05T18:32:41.899Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "car": 4,
+        "vehicle": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-133038",
+      "coordinates_lat_lon": [
+        40.75516,
+        -73.996557
+      ],
+      "view": "roadway",
+      "observation": "Several cars and a large truck travel along the multi-lane roadway.",
+      "image_sha256": "e680c967052c1e0bad5bae5cddb747acc1b47f99d6b016885c73222cfe924291",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/5ed9017b-c053-4c5e-b858-752516683ada/image"
+    },
+    {
+      "camera_id": "5d055599-875a-4010-991f-e7e454889052",
+      "intersection": "7 Ave @ 40 St",
+      "observed_at": "2026-12-05T18:32:46.606Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "person": 3,
+        "motorcycle": 1,
+        "bicycle": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-133038",
+      "coordinates_lat_lon": [
+        40.754746,
+        -73.987894
+      ],
+      "view": "mixed",
+      "observation": "Pedestrians use the crosswalks and sidewalk while a car and an ambulance move through the intersection.",
+      "image_sha256": "ac2fa84ac1c9e9d7ceacaca8d2e43dcdcd1ac7fdaa44caf9ff477da4291527de",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/5d055599-875a-4010-991f-e7e454889052/image"
+    },
+    {
+      "camera_id": "2bc8aef2-fc97-47e0-84cd-1efc8ee21bfe",
+      "intersection": "10 Ave @ W 34 St",
+      "observed_at": "2026-12-05T18:32:55.837Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "car": 4,
+        "bus": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-133038",
+      "coordinates_lat_lon": [
+        40.754591,
+        -73.999142
+      ],
+      "view": "roadway",
+      "observation": "Cars and commercial trucks fill the roadway lanes under bright lens glare.",
+      "image_sha256": "a7cc0366ba8985d1e440a1198dae9de7f8f68042f904fe83370ebb350d79c1a0",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/2bc8aef2-fc97-47e0-84cd-1efc8ee21bfe/image"
+    },
+    {
+      "camera_id": "fcfbaa3d-13e5-4687-9688-ae1eab37c723",
+      "intersection": "7 Ave @ 23St",
+      "observed_at": "2026-12-05T18:33:00.489Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "person": 2
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-133038",
+      "coordinates_lat_lon": [
+        40.7441114245984,
+        -73.9956503622239
+      ],
+      "view": "mixed",
+      "observation": "Bright sunlight glare covers a roadway with light vehicle traffic and a few pedestrians near the sidewalks.",
+      "image_sha256": "bd0baa10152dd2a09201d2f016016acc5a043c06f64b11e6e1cb4b0e316f00fd",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/fcfbaa3d-13e5-4687-9688-ae1eab37c723/image"
+    },
+    {
+      "camera_id": "3a3d7bc0-7f35-46ba-9cca-75fe83aac34d",
+      "intersection": "5 Ave @ 34 St",
+      "observed_at": "2026-12-05T18:33:09.842Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "bus": 3,
+        "person": 4,
+        "car": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-133038",
+      "coordinates_lat_lon": [
+        40.7484435553342,
+        -73.9845677012874
+      ],
+      "view": "mixed",
+      "observation": "Vehicles travel along the avenue and bus lane while pedestrians walk along the sidewalks and near the crosswalk.",
+      "image_sha256": "78d4a838861728813bb0d36f2bc598eb48406c355d0811ef5ea542b03dd964a3",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/3a3d7bc0-7f35-46ba-9cca-75fe83aac34d/image"
+    },
+    {
+      "camera_id": "aacb43bf-ed37-44c6-a2fe-8449a7851306",
+      "intersection": "5 Ave @ 35 St ",
+      "observed_at": "2026-12-05T18:33:19.235Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "bus": 1,
+        "truck": 3,
+        "car": 3,
+        "person": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-133038",
+      "coordinates_lat_lon": [
+        40.749128,
+        -73.984083
+      ],
+      "view": "mixed",
+      "observation": "Several vehicles pass through the intersection and bus lane with light pedestrian activity on the sidewalks.",
+      "image_sha256": "71987764bbab4c259de66ed044f5556d42195bf744106ad02a47976c24b210ca",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/aacb43bf-ed37-44c6-a2fe-8449a7851306/image"
+    },
+    {
+      "camera_id": "d1c219c0-afdd-4fa4-a72c-cc1b1318b99d",
+      "intersection": "9 Ave @ 23 St",
+      "observed_at": "2026-12-05T18:33:23.989Z",
+      "captured_at": null,
+      "full_frame_counts": {
+        "bicycle": 2,
+        "person": 3,
+        "truck": 1,
+        "car": 2,
+        "bus": 1
+      },
+      "same_as_previous": false,
+      "sweep": "20261205-133038",
+      "coordinates_lat_lon": [
+        40.7465085991952,
+        -74.001366842392
+      ],
+      "view": "mixed",
+      "observation": "A few vehicles, cyclists, and pedestrians are visible crossing the intersection and moving along the sidewalks.",
+      "image_sha256": "6d353ae3869a1bef4b5e42f2969d32c08f458291bd448b158ab254230842ba93",
+      "latest_dot_image": "https://webcams.nyctmc.org/api/cameras/d1c219c0-afdd-4fa4-a72c-cc1b1318b99d/image"
+    }
+  ],
+  "restaurants": [
+    {
+      "observed_at": "2026-12-05T17:45:06.055Z",
+      "venue": "Tír na Nóg",
+      "phase": "during_game",
+      "staff_estimate_minutes": 0,
+      "staff_estimate_range_minutes": null,
+      "note": null,
+      "response": null,
+      "wait_minutes": null,
+      "wait_upper_bound_exclusive_minutes": null,
+      "access_without_ticket": null,
+      "source": "https://www.tirnanognyc.com/location/tir-na-nog/"
+    },
+    {
+      "observed_at": "2026-12-05T17:49:35.761Z",
+      "venue": "Pennsylvania 6",
+      "phase": "during_game",
+      "staff_estimate_minutes": 0,
+      "staff_estimate_range_minutes": null,
+      "note": "Host needed the table back around 3 p.m.",
+      "response": null,
+      "wait_minutes": null,
+      "wait_upper_bound_exclusive_minutes": null,
+      "access_without_ticket": null,
+      "source": "https://www.pennsylvania6nyc.com/visit/"
+    },
+    {
+      "observed_at": "2026-12-05T17:49:36.770Z",
+      "venue": "Jack Doyle’s",
+      "phase": "during_game",
+      "staff_estimate_minutes": null,
+      "staff_estimate_range_minutes": null,
+      "note": "Call ended without a staff estimate.",
+      "response": null,
+      "wait_minutes": null,
+      "wait_upper_bound_exclusive_minutes": null,
+      "access_without_ticket": null,
+      "source": "https://jackdoylesnyc.com/"
+    },
+    {
+      "observed_at": "2026-12-05T17:49:49.858Z",
+      "venue": "Stout NYC Penn Station",
+      "phase": "during_game",
+      "staff_estimate_minutes": 0,
+      "staff_estimate_range_minutes": null,
+      "note": null,
+      "response": null,
+      "wait_minutes": null,
+      "wait_upper_bound_exclusive_minutes": null,
+      "access_without_ticket": null,
+      "source": "https://www.stoutnyc.com/location/stout-nyc-penn-station/"
+    },
+    {
+      "observed_at": "2026-12-05T17:53:34.690Z",
+      "venue": "Molly Wee Pub & Restaurant",
+      "phase": "during_game",
+      "staff_estimate_minutes": null,
+      "staff_estimate_range_minutes": null,
+      "note": "Staff answered. No intelligible wait estimate.",
+      "response": null,
+      "wait_minutes": null,
+      "wait_upper_bound_exclusive_minutes": null,
+      "access_without_ticket": null,
+      "source": "https://themollywee.com/"
+    },
+    {
+      "observed_at": "2026-12-05T17:53:35.708Z",
+      "venue": "Bar Primi Penn District",
+      "phase": "during_game",
+      "staff_estimate_minutes": null,
+      "staff_estimate_range_minutes": null,
+      "note": "Automated phone menu. No staff estimate.",
+      "response": null,
+      "wait_minutes": null,
+      "wait_upper_bound_exclusive_minutes": null,
+      "access_without_ticket": null,
+      "source": "https://www.barprimi.com/location/bar-primi-penn-district/"
+    },
+    {
+      "observed_at": "2026-12-05T17:54:25.795Z",
+      "venue": "The Tailor Public House",
+      "phase": "during_game",
+      "staff_estimate_minutes": null,
+      "staff_estimate_range_minutes": null,
+      "note": "Provider marked the call failed.",
+      "response": null,
+      "wait_minutes": null,
+      "wait_upper_bound_exclusive_minutes": null,
+      "access_without_ticket": null,
+      "source": "https://thetailornyc.com/"
+    },
+    {
+      "observed_at": "2026-12-05T17:54:31.138Z",
+      "venue": "John Sullivan’s Bar & Grill",
+      "phase": "during_game",
+      "staff_estimate_minutes": null,
+      "staff_estimate_range_minutes": null,
+      "note": "Staff answered. No wait estimate before the call ended.",
+      "response": null,
+      "wait_minutes": null,
+      "wait_upper_bound_exclusive_minutes": null,
+      "access_without_ticket": null,
+      "source": "https://johnsullivansnyc.com/"
+    },
+    {
+      "observed_at": "2026-12-05T17:54:53.319Z",
+      "venue": "Pig n’ Whistle on 36th",
+      "phase": "during_game",
+      "staff_estimate_minutes": null,
+      "staff_estimate_range_minutes": null,
+      "note": "Downstairs full. Upstairs seating offered for two. No numeric wait quoted.",
+      "response": null,
+      "wait_minutes": null,
+      "wait_upper_bound_exclusive_minutes": null,
+      "access_without_ticket": null,
+      "source": "https://www.pignwhistleon36th.com/contact"
+    },
+    {
+      "observed_at": "2026-12-05T17:55:00.520Z",
+      "venue": "The Chelsea Bell",
+      "phase": "during_game",
+      "staff_estimate_minutes": 0,
+      "staff_estimate_range_minutes": null,
+      "note": "Explicit no-wait estimate for two.",
+      "response": null,
+      "wait_minutes": null,
+      "wait_upper_bound_exclusive_minutes": null,
+      "access_without_ticket": null,
+      "source": "https://www.thechelseabell.com/"
+    },
+    {
+      "observed_at": "2026-12-05T17:58:07.916Z",
+      "venue": "Féile",
+      "phase": "during_game",
+      "staff_estimate_minutes": null,
+      "staff_estimate_range_minutes": null,
+      "note": "Call failed without a staff estimate.",
+      "response": null,
+      "wait_minutes": null,
+      "wait_upper_bound_exclusive_minutes": null,
+      "access_without_ticket": null,
+      "source": "https://www.feilenyc.com/"
+    },
+    {
+      "observed_at": "2026-12-05T17:58:09.062Z",
+      "venue": "District Tap House",
+      "phase": "during_game",
+      "staff_estimate_minutes": null,
+      "staff_estimate_range_minutes": null,
+      "note": "Call failed without a staff estimate.",
+      "response": null,
+      "wait_minutes": null,
+      "wait_upper_bound_exclusive_minutes": null,
+      "access_without_ticket": null,
+      "source": "https://www.districttaphouse.com/"
+    },
+    {
+      "observed_at": "2026-12-05T17:58:23.902Z",
+      "venue": "Jack Demsey’s",
+      "phase": "during_game",
+      "staff_estimate_minutes": 0,
+      "staff_estimate_range_minutes": null,
+      "note": "First come, first served. Second floor just opened. Staff said the bar was getting crowded. The 15–20 minutes referred to expected availability, not a current wait.",
+      "response": null,
+      "wait_minutes": null,
+      "wait_upper_bound_exclusive_minutes": null,
+      "access_without_ticket": null,
+      "source": "https://jackdemseys.com/"
+    },
+    {
+      "observed_at": "2026-12-05T17:58:43.577Z",
+      "venue": "The Keg Room",
+      "phase": "during_game",
+      "staff_estimate_minutes": 0,
+      "staff_estimate_range_minutes": null,
+      "note": "Host explicitly reported no walk-in wait.",
+      "response": null,
+      "wait_minutes": null,
+      "wait_upper_bound_exclusive_minutes": null,
+      "access_without_ticket": null,
+      "source": "https://www.thekegroom.nyc/"
+    },
+    {
+      "observed_at": "2026-12-05T17:59:12.526Z",
+      "venue": "Legends NYC",
+      "phase": "during_game",
+      "staff_estimate_minutes": null,
+      "staff_estimate_range_minutes": null,
+      "note": "Call failed without a staff estimate.",
+      "response": null,
+      "wait_minutes": null,
+      "wait_upper_bound_exclusive_minutes": null,
+      "access_without_ticket": null,
+      "source": "https://www.legendsbarnyc.com/about-us"
+    }
+  ],
+  "venue_desks": [
+    {
+      "observed_at": "2026-12-05T18:27:42.145Z",
+      "venue": "MSG team store",
+      "phase": "during_game",
+      "staff_estimate_minutes": null,
+      "staff_estimate_range_minutes": null,
+      "note": null,
+      "response": "voicemail",
+      "wait_minutes": null,
+      "wait_upper_bound_exclusive_minutes": null,
+      "access_without_ticket": null,
+      "source": "https://www.nhl.com/rangers/arena/team-stores"
+    },
+    {
+      "observed_at": "2026-12-05T18:27:43.198Z",
+      "venue": "PENN 1 valet",
+      "phase": "during_game",
+      "staff_estimate_minutes": null,
+      "staff_estimate_range_minutes": null,
+      "note": null,
+      "response": "staff",
+      "wait_minutes": null,
+      "wait_upper_bound_exclusive_minutes": 10,
+      "access_without_ticket": null,
+      "source": "https://www.parkme.com/lot/77293/penn-1-new-york-ny"
+    }
+  ],
+  "bike_stations": [
+    {
+      "station_id": "66dc686c-0aca-11e7-82f6-3863bb44ef7c",
+      "station_name": "8 Ave & W 33 St",
+      "reported_at": "2026-12-05T18:32:03.000Z",
+      "fetched_at": "2026-12-05T18:33:38.353Z",
+      "available_bikes": 83,
+      "available_docks": 9,
+      "disabled_bikes": 3,
+      "disabled_docks": 0
+    },
+    {
+      "station_id": "66ddbd20-0aca-11e7-82f6-3863bb44ef7c",
+      "station_name": "8 Ave & W 31 St",
+      "reported_at": "2026-12-05T18:31:11.000Z",
+      "fetched_at": "2026-12-05T18:33:38.353Z",
+      "available_bikes": 84,
+      "available_docks": 4,
+      "disabled_bikes": 7,
+      "disabled_docks": 0
+    },
+    {
+      "station_id": "66dc686c-0aca-11e7-82f6-3863bb44ef7c",
+      "station_name": "8 Ave & W 33 St",
+      "reported_at": "2026-12-05T18:32:11.000Z",
+      "fetched_at": "2026-12-05T18:34:12.970Z",
+      "available_bikes": 83,
+      "available_docks": 9,
+      "disabled_bikes": 3,
+      "disabled_docks": 0
+    },
+    {
+      "station_id": "66ddbd20-0aca-11e7-82f6-3863bb44ef7c",
+      "station_name": "8 Ave & W 31 St",
+      "reported_at": "2026-12-05T18:32:28.000Z",
+      "fetched_at": "2026-12-05T18:34:12.970Z",
+      "available_bikes": 84,
+      "available_docks": 4,
+      "disabled_bikes": 7,
+      "disabled_docks": 0
+    }
+  ],
+  "runner_receipts": [],
+  "target": {
+    "observed_at": "2026-12-05T18:30:38.709Z",
+    "full_frame_counts": {
+      "car": 2,
+      "person": 4,
+      "bus": 1
+    },
+    "sidewalk_person_candidates": null,
+    "store_entries": null,
+    "store_exits": null,
+    "review": {
+      "target_sign_visible": "yes",
+      "target_door_visible": "unknown",
+      "view": "mixed_retail_corner",
+      "observation": "Target and Trader Joe's signage are visible on the corner building facade above a roadway with vehicles and pedestrians, but low resolution and a bus partially obscure the ground-level entrance thresholds.",
+      "model": "gemini-4-hydrogen",
+      "thinking_level": "MEDIUM",
+      "thought_tokens": 705
+    }
+  },
+  "photos": [
+    {
+      "topic": "msg_camera",
+      "observed_at": "2026-12-05T18:30:51.117Z",
+      "sha256": "2a7e909a7500af498797a8dbb5f97db1eaacb75810a5aa715161cda5d47157a5",
+      "kind": "opencv_annotated",
+      "data_url": "data:image/jpeg;base64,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"
+    },
+    {
+      "topic": "target_camera",
+      "observed_at": "2026-12-05T18:30:38.709Z",
+      "sha256": "7c6043463bcb14bdc7e0cc93fec13880b3287a0d280ac826d0a3c8a0c7b82ec0",
+      "kind": "original",
+      "data_url": "data:image/jpeg;base64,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"
+    }
+  ]
+}
