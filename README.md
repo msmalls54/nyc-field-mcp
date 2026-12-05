@@ -136,7 +136,7 @@ curl -fsSL 'https://raw.githubusercontent.com/msmalls54/nyc-field-mcp/field-data
 
 ## Historical MSG attendance
 
-The [historical attendance package](demo/msg-attendance/README.md) contains 3,156 game, concert and tournament-session records spanning 1968–2026, plus 148 separate multi-show concert reports. It includes source links, explicit unknowns, capacity provenance and validation results. Coverage is partial; 510 event attendance figures are unknown.
+The [historical attendance package](demo/msg-attendance/README.md), contributed by [@whaslettiv](https://github.com/whaslettiv), contains 3,156 game, concert and tournament-session records spanning 1968–2026, plus 148 separate multi-show concert reports. It includes source links, explicit unknowns, capacity provenance and validation results. Coverage is partial; 510 event attendance figures are unknown.
 
 Use the [JSON dataset](demo/msg-attendance/msg_attendance.json) for the site and agents, validate it against the [JSON Schema](demo/msg-attendance/msg_attendance.schema.json), or inspect the [event CSV](demo/msg-attendance/msg_events.csv). From the repository-root preview, load `fetch("/demo/msg-attendance/msg_attendance.json").then(r => r.json())`. Percentages use a 0–100 scale and identify nominal basketball-capacity benchmarks. Multi-show totals and related tournament game references are non-additive and remain separate from the main records.
 
