@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenny — field research MCP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ground: #0B0D0C; --surface: #141816; --line: #222A26; --line-2: #2A322E;
+  --text: #E8ECE9; --soft: #B7C0BB; --muted: #9AA59F; --dim: #6F7A74;
+  --accent: #3DDC84; --amber: #F5B841; --blue: #8FB8FF; --err: #FF8A7A;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --display: 'Space Grotesk', sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--ground); }
+body { display: flex; align-items: center; justify-content: center; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: var(--text); }
+a { color: var(--accent); }
+button { font: inherit; cursor: pointer; }
+input::placeholder { color: var(--dim); }
+
+.stage { width: 1280px; height: 720px; flex-shrink: 0; display: flex; flex-direction: column; transform-origin: center center; }
+.top { display: flex; align-items: center; justify-content: space-between; padding: 22px 56px 0; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.body { flex: 1 1 0; min-height: 0; padding: 0 56px; display: flex; flex-direction: column; justify-content: center; }
+.slide { display: none; }
+.slide.on { display: flex; }
+.bottom { display: flex; align-items: center; justify-content: space-between; padding: 0 56px 24px; }
+
+h1 { margin: 0; font-family: var(--display); font-size: 84px; line-height: 1.02; font-weight: 700; letter-spacing: -2px; }
+h2 { margin: 0; font-family: var(--display); font-size: 52px; line-height: 1.08; font-weight: 700; letter-spacing: -1px; }
+p { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 14px; color: var(--accent); }
+.lede { font-size: 24px; line-height: 1.45; color: var(--soft); }
+.soft { color: var(--soft); line-height: 1.5; }
+.muted { color: var(--muted); }
+.col { flex-direction: column; }
+.grid { display: grid; gap: 20px; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+.card.tight { padding: 22px; gap: 6px; }
+.card.hl { border-color: var(--accent); }
+.tag { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+.card-title { font-family: var(--display); font-size: 26px; font-weight: 700; }
+.price { font-family: var(--display); font-size: 48px; font-weight: 700; color: var(--accent); }
+.price small { font-size: 18px; color: var(--muted); font-weight: 500; }
+.stat { font-family: var(--display); font-size: 40px; font-weight: 700; }
+.pill { padding: 8px 14px; border: 1px solid var(--line-2); border-radius: 6px; color: var(--soft); font-family: var(--mono); font-size: 14px; }
+
+.cmds { width: 300px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; }
+.cmd { min-height: 44px; text-align: left; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--surface); color: var(--text); font-family: var(--mono); font-size: 13px; }
+.cmd:hover { border-color: #3F4A44; }
+.cmd.active { border-color: var(--accent); background: #13241A; }
+.term { flex: 1 1 0; min-width: 0; background: #060807; border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; }
+.term-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #1B211E; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #3A423E; }
+.term-bar span { margin-left: 10px; }
+.term-out { flex: 1 1 0; min-height: 0; overflow: auto; padding: 16px 20px; font-family: var(--mono); font-size: 13.5px; line-height: 1.6; }
+.term-out div { white-space: pre; }
+.term-in { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid #1B211E; font-family: var(--mono); }
+.term-in label { font-size: 14px; color: var(--accent); }
+.term-in input { flex: 1 1 0; min-height: 36px; background: transparent; border: none; outline: none; color: var(--text); font-family: var(--mono); font-size: 14px; }
+.term-in button { min-height: 36px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--line-2); background: var(--surface); color: var(--text); font-family: var(--mono); font-size: 13px; }
+.caret { display: inline-block; width: 8px; height: 15px; background: var(--accent); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.code { background: #060807; border: 1px solid var(--line); border-radius: 12px; padding: 22px 26px; font-family: var(--mono); font-size: 16px; line-height: 1.9; }
+.code b { color: var(--accent); font-weight: 400; }
+
+.dots { display: flex; gap: 6px; }
+.dot { width: 44px; height: 44px; padding: 0; border: none; background: transparent; display: flex; align-items: center; justify-content: center; }
+.dot span { width: 10px; height: 6px; border-radius: 3px; background: #3A423E; transition: width .2s, background .2s; }
+.dot.on span { width: 28px; background: var(--accent); }
+.nav { display: flex; gap: 10px; }
+.nav button { width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--surface); color: var(--text); display: flex; align-items: center; justify-content: center; }
+.nav button.next { border: none; background: var(--accent); color: var(--ground); }
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+
+<header class="top">
+  <div class="brand"><i></i><span>KENNY · FIELD RESEARCH MCP</span></div>
+  <div id="label"></div>
+</header>
+
+<div class="body">
+
+<section class="slide col" data-title="Title" style="gap: 28px; max-width: 980px">
+  <div class="eyebrow" style="font-size: 15px">Agentic Finance Hack · New York · Dec 5, 2026</div>
+  <h1>Your research agent,<br>out on the street.</h1>
+  <p class="lede" style="max-width: 820px">Kenny is an alternative-data MCP for traders. A desk connects its own agent to call businesses, read city cameras and commission fieldwork — then buys the evidence it trusts.</p>
+  <div style="display: flex; gap: 12px"><span class="pill">Markets &amp; Trading</span><span class="pill">Agentic Payments</span></div>
+</section>
+
+<section class="slide col" data-title="Problem" style="gap: 36px">
+  <h2 style="max-width: 900px">Markets move on what happens in the street. Most desks can't see it.</h2>
+  <div class="grid g3">
+    <div class="card"><div class="tag">01 · CALL</div><div class="card-title">Phone businesses</div><p class="soft" style="font-size: 17px">Gemini calls hosts through AgentPhone and records the quoted wait, with a fingerprint of each call.</p></div>
+    <div class="card"><div class="tag">02 · SEE</div><div class="card-title">Read city cameras</div><p class="soft" style="font-size: 17px">NYC DOT frames plus OpenCV detections count pedestrians and vehicles at any corner.</p></div>
+    <div class="card"><div class="tag">03 · SEND</div><div class="card-title">Commission runners</div><p class="soft" style="font-size: 17px">Runners film an agreed spot by deadline. Each clip arrives as a timestamped field receipt.</p></div>
+  </div>
+</section>
+
+<section class="slide col" data-title="Pricing" style="gap: 36px">
+  <h2>Three ways a desk pays</h2>
+  <div class="grid g3">
+    <div class="card" style="gap: 14px"><div class="muted" style="font-size: 15px">Hosted MCP access</div><div class="price">$99<small> / desk / month</small></div><p class="soft" style="font-size: 17px">Connect a research agent. Up to 1,000 camera or station lookups included.</p></div>
+    <div class="card" style="gap: 14px"><div class="muted" style="font-size: 15px">Commission fieldwork</div><div class="price">$25<small> / assignment</small></div><p class="soft" style="font-size: 17px">One timestamped clip from an agreed location, with delivery criteria and a deadline.</p></div>
+    <div class="card" style="gap: 14px"><div class="muted" style="font-size: 15px">License a dataset</div><div class="price">$49<small> / snapshot</small></div><p class="soft" style="font-size: 17px">A dated venue-wait dataset for internal research, reusable through the license term.</p></div>
+  </div>
+  <div class="muted" style="font-size: 14px">Illustrative USD prices.</div>
+</section>
+
+<section class="slide" data-title="Case study" style="gap: 48px; align-items: center">
+  <div style="flex: 1 1 0; display: flex; flex-direction: column; gap: 22px">
+    <div class="eyebrow">CASE STUDY · ST. JOHN'S vs. ARIZONA AT MSG</div>
+    <h2 style="font-size: 48px">Did nearby bars get busier after the game?</h2>
+    <p class="soft" style="font-size: 18px">Gemini called 16 restaurants and bars during the game and seven back after the final. The Keg Room gave the only numeric postgame wait.</p>
+    <p class="muted" style="font-size: 15px; line-height: 1.5">Coverage: 6 of 16 in-game calls, 1 of 7 callbacks. One venue's change, not a demand study.</p>
+  </div>
+  <div class="grid g2" style="flex: 1 1 0">
+    <div class="card tight"><div class="muted" style="font-size: 14px">Keg Room · 12:58 p.m.</div><div class="stat">0 min</div><div class="muted" style="font-size: 14px">wait for two, in game</div></div>
+    <div class="card tight hl"><div class="muted" style="font-size: 14px">Keg Room · 2:39 p.m.</div><div class="stat" style="color: var(--accent)">10–15 min</div><div class="muted" style="font-size: 14px">after the final</div></div>
+    <div class="card tight"><div class="muted" style="font-size: 14px">Reported attendance</div><div class="stat">16,358</div><div class="muted" style="font-size: 14px">vs. 19,812 in Feb 2025</div></div>
+    <div class="card tight"><div class="muted" style="font-size: 14px">Cheapest listing</div><div class="stat" style="color: var(--amber)">$238 → $72</div><div class="muted" style="font-size: 14px">Oct 6 to game day</div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Live terminal" style="gap: 28px; height: 560px">
+  <div class="cmds" id="cmds">
+    <h2 style="font-size: 34px; line-height: 1.1; margin-bottom: 4px">Try the MCP</h2>
+    <p class="muted" style="font-size: 15px; line-height: 1.45; margin-bottom: 6px">Click a tool, or type its name in the terminal and press Enter.</p>
+  </div>
+  <div class="term">
+    <div class="term-bar"><i></i><i></i><i></i><span>kenny · nyc-field-production.up.railway.app/mcp · demo replay</span></div>
+    <div class="term-out" id="out" aria-live="polite"></div>
+    <form class="term-in" id="form" autocomplete="off">
+      <label for="cmd">kenny ›</label>
+      <input id="cmd" type="text" placeholder="get_msg_event_context" spellcheck="false">
+      <button type="submit">Run</button>
+    </form>
+  </div>
+</section>
+
+<section class="slide col" data-title="Settlement" style="gap: 32px">
+  <h2 style="max-width: 980px">A second agent checked the terms, then paid.</h2>
+  <div class="grid g4">
+    <div class="card tight" style="gap: 8px"><div class="tag">1 · OFFER</div><p class="soft" style="font-size: 16px">Buyer on Gemini Hydrogen reads the pinned Keg Room offer.</p></div>
+    <div class="card tight" style="gap: 8px"><div class="tag">2 · VERIFY</div><p class="soft" style="font-size: 16px">Kenny checks venue, game phase, timestamps, questions and fingerprints.</p></div>
+    <div class="card tight" style="gap: 8px"><div class="tag">3 · SETTLE</div><p class="soft" style="font-size: 16px">Stripe confirms $1.00 USD in test mode. A retry returns the same charge.</p></div>
+    <div class="card tight" style="gap: 8px"><div class="tag">4 · PAY RUNNERS</div><p class="soft" style="font-size: 16px">Each MSG runner gets a $5 sandbox balance credit for the session.</p></div>
+  </div>
+  <div class="muted" style="font-family: var(--mono); font-size: 13px">order bo_ba1347150bee… · delivery sha256 76bc7481bba8… · status paid_test · <a href="../demo/keg-wait-receipt.json">receipt</a></div>
+</section>
+
+<section class="slide col" data-title="Connect" style="gap: 28px; max-width: 1000px">
+  <h2 style="font-size: 60px; letter-spacing: -1.5px">Connect your agent in one line.</h2>
+  <div class="code">
+    <div class="muted"># Claude Code</div>
+    <div><b>$</b> claude mcp add --transport http kenny https://nyc-field-production.up.railway.app/mcp</div>
+    <div class="muted" style="margin-top: 8px"># Codex</div>
+    <div><b>$</b> codex mcp add kenny --url https://nyc-field-production.up.railway.app/mcp</div>
+  </div>
+  <p class="soft" style="font-size: 18px">Streamable HTTP · no sign-in · public camera, Citi Bike, Delphi and MSG research tools. Phone, runner and payment tools stay on the desk's private connection. <a href="../field-mcp/README.md">Setup guide</a></p>
+</section>
+
+</div>
+
+<footer class="bottom">
+  <div class="dots" id="dots"></div>
+  <div class="nav">
+    <button type="button" id="prev" aria-label="Previous slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button type="button" id="next" class="next" aria-label="Next slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+</footer>
+
+</main>
+
+<script>
+// Sample responses replayed by the terminal. MSG, Keg Room and purchase values come from
+// demo/msg.json and demo/keg-wait-receipt.json. Camera IDs and detection counts are samples.
+const COLOR = { cmd: '#E8ECE9', dim: '#6F7A74', key: '#8FB8FF', ok: '#3DDC84', num: '#F5B841', err: '#FF8A7A', txt: '#B7C0BB' };
+const L = (k, t) => ({ k, t });
+const OUT = {
+  'tools/list': [
+    L('dim', '→ POST /mcp  · Streamable HTTP · no sign-in'),
+    L('dim', '← 200 OK  tools/list'),
+    L('txt', ''),
+    L('key', '  get_field_desk_contact        field desk phone + assignment inbox'),
+    L('key', '  get_msg_event_context         MSG game, attendance, waits, tickets'),
+    L('key', '  find_nyc_cameras              online NYC DOT cameras near a point'),
+    L('key', '  get_nyc_camera_frame          latest city JPEG as MCP image'),
+    L('key', '  detect_nyc_street_objects     OpenCV YOLOX boxes + marked frame'),
+    L('key', '  find_citibike_stations        GBFS dock and bike inventory'),
+    L('key', '  find_delphi_evidence_markets  open Delphi evidence bounties'),
+    L('txt', ''),
+    L('ok', '✓ 7 public tools · private desk adds phone, runner and Stripe tools')
+  ],
+  'get_field_desk_contact': [
+    L('dim', '→ tools/call get_field_desk_contact {}'),
+    L('txt', '{'),
+    L('txt', '  "desk": "Kenny Field Desk",'),
+    L('txt', '  "phone": "(240) 226-1926",'),
+    L('txt', '  "accepts": ["call", "text", "runner media"],'),
+    L('txt', '  "assignment_inbox": "email · see desk card"'),
+    L('txt', '}'),
+    L('ok', '✓ 1 result · 142 ms')
+  ],
+  'get_msg_event_context': [
+    L('dim', '→ tools/call get_msg_event_context {"event_id":"401909745"}'),
+    L('txt', '{'),
+    L('txt', '  "event": "St. John\'s vs. Arizona · Madison Square Garden",'),
+    L('txt', '  "starts_at": "2026-12-05 12:00 ET",'),
+    L('num', '  "reported_attendance": 16358,'),
+    L('num', '  "baseline_attendance": 19812,'),
+    L('txt', '  "tickets": { "primary_listed": 4122, "lowest_all_in_usd": 58 },'),
+    L('txt', '  "keg_room_wait_for_two": ['),
+    L('num', '    { "phase": "during_game", "at": "12:58 ET", "minutes": 0 },'),
+    L('num', '    { "phase": "after_game",  "at": "14:39 ET", "minutes": "10-15" }'),
+    L('txt', '  ],'),
+    L('txt', '  "coverage": "6 of 16 in-game calls · 1 of 7 callbacks",'),
+    L('txt', '  "snapshot_sha256": "623fc262b7a3…2460"'),
+    L('txt', '}'),
+    L('ok', '✓ pinned snapshot · 318 ms')
+  ],
+  'find_nyc_cameras': [
+    L('dim', '→ tools/call find_nyc_cameras {"lat":40.7505,"lng":-73.9934,"limit":3}'),
+    L('txt', '['),
+    L('txt', '  { "id": "cam-demo-01", "name": "8 Ave @ W 33 St",  "distance_m": 96,  "online": true },'),
+    L('txt', '  { "id": "cam-demo-02", "name": "7 Ave @ W 32 St",  "distance_m": 168, "online": true },'),
+    L('txt', '  { "id": "cam-demo-03", "name": "8 Ave @ W 31 St",  "distance_m": 214, "online": false }'),
+    L('txt', ']'),
+    L('dim', '  sample IDs for this replay; live calls return NYC DOT camera IDs'),
+    L('ok', '✓ 2 online · source NYC DOT')
+  ],
+  'detect_nyc_street_objects': [
+    L('dim', '→ tools/call detect_nyc_street_objects {"camera_id":"cam-demo-02"}'),
+    L('dim', '  fetching still · 352 × 240 JPEG · model OpenCV Zoo YOLOX (checksum ok)'),
+    L('txt', '{'),
+    L('num', '  "pedestrians": 11,'),
+    L('num', '  "vehicles": 4,'),
+    L('txt', '  "crop_confirmed": 2,'),
+    L('txt', '  "boxes": [ { "label": "person", "score": 0.81, "xywh": [212, 140, 14, 38] }, … ],'),
+    L('txt', '  "marked_frame": "image/jpeg · 31.4 KB",'),
+    L('txt', '  "retrieved_at": "2026-12-05 14:22 ET"'),
+    L('txt', '}'),
+    L('dim', '  counts are sample values; each count describes one frame'),
+    L('ok', '✓ 15 detections')
+  ],
+  'buy_published_msg_wait_pair': [
+    L('dim', '→ tools/call buy_published_msg_wait_pair {"venue":"The Keg Room","party_size":2}'),
+    L('dim', '  verifying venue, game phases, timestamps, questions, fingerprints …'),
+    L('ok', '  ✓ offer terms match pinned snapshot 623fc262…'),
+    L('txt', '{'),
+    L('txt', '  "status": "paid_test",'),
+    L('txt', '  "order_id": "bo_ba1347150beecc40…",'),
+    L('num', '  "amount_cents": 100, "currency": "usd", "stripe_mode": "test",'),
+    L('txt', '  "observations": 2,'),
+    L('txt', '  "delivery_sha256": "76bc7481bba8181d…"'),
+    L('txt', '}'),
+    L('ok', '✓ settled · retry returns the original charge')
+  ]
+};
+
+const $ = (id) => document.getElementById(id);
+const slides = [...document.querySelectorAll('.slide')];
+let current = 0;
+
+// Slides and navigation
+slides.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'dot';
+  b.setAttribute('aria-label', `Go to slide ${i + 1}: ${s.dataset.title}`);
+  b.appendChild(document.createElement('span'));
+  b.addEventListener('click', () => go(i));
+  $('dots').appendChild(b);
+});
+function go(i) {
+  current = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, j) => s.classList.toggle('on', j === current));
+  [...$('dots').children].forEach((d, j) => d.classList.toggle('on', j === current));
+  $('label').textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')} · ${slides[current].dataset.title}`;
+  history.replaceState(null, '', `#${current + 1}`);
+}
+$('prev').addEventListener('click', () => go(current - 1));
+$('next').addEventListener('click', () => go(current + 1));
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(current + 1); }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(current - 1); }
+});
+
+// Fit the 1280×720 stage to the window
+function fit() {
+  const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+  $('stage').style.transform = `scale(${scale})`;
+}
+window.addEventListener('resize', fit);
+fit();
+
+// Terminal
+const out = $('out');
+let timer;
+function print(lines, done) {
+  clearInterval(timer);
+  out.replaceChildren();
+  let i = 0;
+  timer = setInterval(() => {
+    if (i >= lines.length) { clearInterval(timer); if (done) done(); return; }
+    const row = document.createElement('div');
+    row.textContent = lines[i].t || ' ';
+    row.style.color = COLOR[lines[i].k];
+    out.appendChild(row);
+    out.scrollTop = out.scrollHeight;
+    i++;
+  }, 70);
+}
+function run(raw) {
+  const name = raw.trim();
+  if (!name) return;
+  const body = OUT[name] || [L('err', `error: unknown tool "${name}"`), L('dim', 'try tools/list')];
+  [...document.querySelectorAll('.cmd')].forEach((b) => b.classList.toggle('active', b.textContent === name));
+  print([L('cmd', `kenny › ${name}`), ...body]);
+}
+Object.keys(OUT).forEach((name) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'cmd';
+  b.textContent = name;
+  b.addEventListener('click', () => run(name));
+  $('cmds').appendChild(b);
+});
+$('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  run($('cmd').value);
+  $('cmd').value = '';
+});
+print([L('dim', 'Kenny MCP · demo replay with sample responses'), L('dim', 'Pick a tool on the left, or type tools/list and press Enter.')]);
+
+go((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>
