@@ -2,6 +2,50 @@
 
 This server gives MCP-compatible research agents tools to collect and buy field observations. The public service exposes city cameras, computer vision, station inventory and evidence-market discovery. The private service adds runner requests, evidence history and Stripe sandbox settlement. Gemini handles calls, texts and runner media through the operator’s phone worker. [Product and demo](../README.md) · [Runner tools](RUNNER.md) · [Buyer tools](BUYER.md)
 
+## Connect your agent for the live demo
+
+**Server URL** · `https://nyc-field-production.up.railway.app/mcp`
+
+**Transport** · Streamable HTTP · **Authentication** · No sign-in
+
+Use the hosted server from your own computer. A repo clone, API key and local server are unnecessary for the camera demo.
+
+### Claude on the web or desktop
+
+1. Go to **Customize → Connectors → Add → Custom → Web**.
+2. Name the connector **Kenny**, paste the full server URL above, and choose **No sign-in**. Save the connector.
+3. Start a new chat, enable **Kenny** in the chat’s tools or connectors menu, and paste the stage prompt below. If your team workspace restricts custom connectors, a workspace owner can add Kenny for the team. [Claude connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
+
+### Claude Code
+
+Run both commands from the directory where you will start Claude Code. Look for **Connected** in the second command’s output, then launch `claude` in that directory. [Claude Code MCP guide](https://code.claude.com/docs/en/mcp)
+
+```sh
+claude mcp add --transport http kenny https://nyc-field-production.up.railway.app/mcp
+claude mcp get kenny
+```
+
+### Codex
+
+Register the server on the demo laptop, then start a fresh Codex session with the same configuration. Run `/mcp` in the CLI to see the available tools. [Codex MCP guide](https://developers.openai.com/codex/mcp/)
+
+```sh
+codex mcp add kenny --url https://nyc-field-production.up.railway.app/mcp
+codex mcp get kenny
+```
+
+### Stage prompt
+
+> Use Kenny to show us what is visible outside Madison Square Garden right now. Call `find_nyc_cameras` near 40.7505, -73.9934. Pick an online camera at Eighth Avenue and West 33rd Street, or the nearest available intersection. Call `get_nyc_camera_frame` with its returned camera ID. Show the JPEG, name the intersection, give the retrieval time in New York, and include the NYC DOT source link so we can open it on the projector. Describe two things you can actually see.
+
+For a follow-up, ask **“Use `detect_nyc_street_objects` on that camera ID. Show the marked frame and tell us how many pedestrians and vehicles the detector picked up.”** The detector fetches its own still. Each count describes one frame. NYC DOT supplies snapshots and the retrieval time is when Kenny fetched the image.
+
+**Stage rehearsal, December 5.** Claude Code confirmed the public connection from a clean configuration. At 3:17 p.m. ET, a fresh Codex session fetched the Eighth Avenue and West 33rd Street camera and described a yellow taxi and pedestrians at the crosswalk. A separate MCP client decoded both the original and the annotated 352 × 240 JPEGs.
+
+**Projector fallback.** If the chat describes the image without displaying it, open the DOT source link returned by the tool. If the camera is unavailable, ask Kenny to fetch the next camera in the search. The public server also serves a browser-ready annotated view at a separate Flatiron intersection. [Open Fifth Avenue at 23rd Street](https://nyc-field-production.up.railway.app/vision/flatiron.jpg)
+
+## Run the server locally
+
 From this folder, with Node 22.22.2 or newer, install dependencies and start the public observation tools.
 
 ```sh
