@@ -1,0 +1,830 @@
+{
+  "schema_version": 1,
+  "event_id": "401909745",
+  "ticketmaster_event_id": "3B00654DE5B98143",
+  "companion_to": {
+    "path": "demo/msg.json",
+    "sha256": "623fc262b7a3a9e0f54cf81d0bca3311eb9a3dbacfe64df3dbbbc1b2d1302460",
+    "why_separate": "demo/msg.json is the snapshot pinned by the Keg Room offer and receipt. Ticket data sits here so that hash still verifies."
+  },
+  "coverage": "Third-party resale and primary listing data for this event, retrieved after the game. Listed prices only, not completed sales. Ticketmaster's own page returned HTTP 401, so these sources stand in for latest_ticket_observation.",
+  "retrieved_at": "2026-12-05T20:31:31Z",
+  "listing_snapshot": {
+    "source": "https://ticketmarketdata.com/events/ev92131abrbh-arizona-at-st-johns-mens-basketball",
+    "publisher": "Ticket Market Data (Ticker)",
+    "as_of_date": "2026-12-03",
+    "page_sha256": "820c00b2cfc333a56a6c2cc6fb9f27f66b351207aa4314e43492bee37f9074f8",
+    "venue_capacity": 19763,
+    "primary_seats_available": 4122,
+    "primary_taken_share": 0.79,
+    "primary_face_value_usd": {
+      "min_before_fees": 42,
+      "max_before_fees": 357,
+      "lowest_all_in": 58
+    },
+    "marketplaces": [
+      {
+        "name": "Ticketmaster",
+        "side": "primary",
+        "lowest_all_in": 58,
+        "lowest_before_fees": 42,
+        "median_all_in": 58,
+        "tickets": 4122
+      },
+      {
+        "name": "Gametime",
+        "side": "resale",
+        "lowest_all_in": 68,
+        "lowest_before_fees": 58,
+        "median_all_in": 139,
+        "tickets": 2339
+      },
+      {
+        "name": "StubHub",
+        "side": "resale",
+        "lowest_all_in": 77,
+        "lowest_before_fees": 60,
+        "median_all_in": 147,
+        "tickets": 15520
+      },
+      {
+        "name": "GoTickets",
+        "side": "resale",
+        "lowest_all_in": 92,
+        "lowest_before_fees": 83,
+        "median_all_in": 159,
+        "tickets": 886
+      },
+      {
+        "name": "Vivid Seats",
+        "side": "resale",
+        "lowest_all_in": 99,
+        "lowest_before_fees": 72,
+        "median_all_in": 163,
+        "tickets": 7989
+      },
+      {
+        "name": "AQ B2B",
+        "side": "resale",
+        "lowest_all_in": null,
+        "lowest_before_fees": null,
+        "median_all_in": null,
+        "tickets": 532
+      }
+    ],
+    "vivid_seats_week_change": {
+      "from": "2026-11-26",
+      "to": "2026-12-03",
+      "lowest_all_in_from": 85,
+      "lowest_all_in_to": 99,
+      "median_all_in_from": 163,
+      "median_all_in_to": 163
+    },
+    "vivid_seats_sections_listed": 69,
+    "vivid_seats_section_sample": [
+      {
+        "section": "225",
+        "lowest_all_in": 99,
+        "median_all_in": 162,
+        "lowest_before_fees": 72,
+        "tickets": 149
+      },
+      {
+        "section": "418",
+        "lowest_all_in": 100,
+        "median_all_in": 103,
+        "lowest_before_fees": 73,
+        "tickets": 167
+      },
+      {
+        "section": "222",
+        "lowest_all_in": 104,
+        "median_all_in": 142,
+        "lowest_before_fees": 76,
+        "tickets": 342
+      },
+      {
+        "section": "112",
+        "lowest_all_in": 125,
+        "median_all_in": 188,
+        "lowest_before_fees": 91,
+        "tickets": 298
+      },
+      {
+        "section": "102",
+        "lowest_all_in": 169,
+        "median_all_in": 188,
+        "lowest_before_fees": 123,
+        "tickets": 306
+      },
+      {
+        "section": "101",
+        "lowest_all_in": 146,
+        "median_all_in": 173,
+        "lowest_before_fees": 107,
+        "tickets": 69
+      }
+    ],
+    "notes": "Resale ticket counts can include the same seats listed on more than one marketplace. Do not add them together."
+  },
+  "daily_lowest_ask": {
+    "source": "https://tixinfo.com/hall-of-fame-series-st-john-s-new-york-madison-square-garden-tickets/event/sg-18405277",
+    "series_url": "https://tixinfo.com/history/sg-18405277.json",
+    "series_sha256": "59acff66a32815383dc8f9474f237cf6815d9d9f063cbb498d8afb977ce6fe5c",
+    "publisher": "TixInfo",
+    "fee_basis": {
+      "HelloTickets": "fees included",
+      "Ticket Squeeze": "before fees",
+      "TicketNetwork": "before fees"
+    },
+    "last_page_check": "2026-12-05T17:22:00Z",
+    "checkpoint_readings": [
+      {
+        "lead": "7d",
+        "date": "2026-11-28",
+        "HelloTickets": 84,
+        "Ticket Squeeze": 90.16,
+        "TicketNetwork": 97.75
+      },
+      {
+        "lead": "24h",
+        "date": "2026-12-04",
+        "HelloTickets": 72,
+        "Ticket Squeeze": 78.42,
+        "TicketNetwork": 73.6
+      },
+      {
+        "lead": "day_of",
+        "date": "2026-12-05",
+        "HelloTickets": 72,
+        "Ticket Squeeze": 72.71,
+        "TicketNetwork": 73.6,
+        "note": "Page check at 17:22 UTC, 22 minutes after the scheduled start. Not a 2h pre-event reading."
+      }
+    ],
+    "summary": {
+      "first_recorded": [
+        "2026-10-03",
+        231
+      ],
+      "highest_recorded": [
+        "2026-10-06",
+        238
+      ],
+      "latest": [
+        "2026-12-05",
+        72
+      ],
+      "change_from_high": -0.7
+    },
+    "outliers": [
+      {
+        "date": "2026-12-03",
+        "marketplace": "HelloTickets",
+        "usd": 26,
+        "reason": "Far below the other marketplaces that day (73.60 and 76.13 before fees) and below Ticket Market Data's lowest all-in price of $68 on Dec 3. Excluded from summary."
+      }
+    ],
+    "series": {
+      "HelloTickets": [
+        [
+          "2026-10-03",
+          231
+        ],
+        [
+          "2026-10-04",
+          237
+        ],
+        [
+          "2026-10-05",
+          237
+        ],
+        [
+          "2026-10-06",
+          238
+        ],
+        [
+          "2026-10-07",
+          225
+        ],
+        [
+          "2026-10-08",
+          225
+        ],
+        [
+          "2026-10-09",
+          231
+        ],
+        [
+          "2026-10-10",
+          203
+        ],
+        [
+          "2026-10-11",
+          203
+        ],
+        [
+          "2026-10-12",
+          203
+        ],
+        [
+          "2026-10-13",
+          198
+        ],
+        [
+          "2026-10-14",
+          198
+        ],
+        [
+          "2026-10-15",
+          213
+        ],
+        [
+          "2026-10-16",
+          213
+        ],
+        [
+          "2026-10-17",
+          213
+        ],
+        [
+          "2026-10-18",
+          209
+        ],
+        [
+          "2026-10-19",
+          209
+        ],
+        [
+          "2026-10-20",
+          206
+        ],
+        [
+          "2026-10-21",
+          152
+        ],
+        [
+          "2026-10-22",
+          124
+        ],
+        [
+          "2026-10-23",
+          134
+        ],
+        [
+          "2026-10-24",
+          132
+        ],
+        [
+          "2026-10-25",
+          132
+        ],
+        [
+          "2026-10-26",
+          128
+        ],
+        [
+          "2026-10-27",
+          128
+        ],
+        [
+          "2026-10-28",
+          117
+        ],
+        [
+          "2026-10-29",
+          112
+        ],
+        [
+          "2026-10-30",
+          112
+        ],
+        [
+          "2026-10-31",
+          112
+        ],
+        [
+          "2026-11-01",
+          112
+        ],
+        [
+          "2026-11-02",
+          112
+        ],
+        [
+          "2026-11-03",
+          112
+        ],
+        [
+          "2026-11-04",
+          108
+        ],
+        [
+          "2026-11-05",
+          108
+        ],
+        [
+          "2026-11-06",
+          108
+        ],
+        [
+          "2026-11-07",
+          108
+        ],
+        [
+          "2026-11-08",
+          109
+        ],
+        [
+          "2026-11-09",
+          114
+        ],
+        [
+          "2026-11-10",
+          99
+        ],
+        [
+          "2026-11-12",
+          97
+        ],
+        [
+          "2026-11-13",
+          97
+        ],
+        [
+          "2026-11-14",
+          99
+        ],
+        [
+          "2026-11-15",
+          99
+        ],
+        [
+          "2026-11-16",
+          99
+        ],
+        [
+          "2026-11-17",
+          99
+        ],
+        [
+          "2026-11-18",
+          99
+        ],
+        [
+          "2026-11-19",
+          95
+        ],
+        [
+          "2026-11-20",
+          95
+        ],
+        [
+          "2026-11-21",
+          97
+        ],
+        [
+          "2026-11-22",
+          99
+        ],
+        [
+          "2026-11-23",
+          99
+        ],
+        [
+          "2026-11-24",
+          99
+        ],
+        [
+          "2026-11-25",
+          92
+        ],
+        [
+          "2026-11-26",
+          92
+        ],
+        [
+          "2026-11-27",
+          81
+        ],
+        [
+          "2026-11-28",
+          84
+        ],
+        [
+          "2026-11-29",
+          84
+        ],
+        [
+          "2026-11-30",
+          84
+        ],
+        [
+          "2026-12-01",
+          96
+        ],
+        [
+          "2026-12-02",
+          96
+        ],
+        [
+          "2026-12-03",
+          26
+        ],
+        [
+          "2026-12-04",
+          72
+        ],
+        [
+          "2026-12-05",
+          72
+        ]
+      ],
+      "Ticket Squeeze": [
+        [
+          "2026-10-23",
+          152,
+          1
+        ],
+        [
+          "2026-10-24",
+          140.96
+        ],
+        [
+          "2026-10-25",
+          140.96
+        ],
+        [
+          "2026-10-26",
+          140.96
+        ],
+        [
+          "2026-10-27",
+          139.77
+        ],
+        [
+          "2026-10-28",
+          127.65
+        ],
+        [
+          "2026-10-29",
+          119.65
+        ],
+        [
+          "2026-10-30",
+          119.65
+        ],
+        [
+          "2026-10-31",
+          119.65
+        ],
+        [
+          "2026-11-01",
+          119.65
+        ],
+        [
+          "2026-11-02",
+          119.65
+        ],
+        [
+          "2026-11-03",
+          119.65
+        ],
+        [
+          "2026-11-04",
+          114.97
+        ],
+        [
+          "2026-11-05",
+          114.97
+        ],
+        [
+          "2026-11-06",
+          114.97
+        ],
+        [
+          "2026-11-07",
+          114.97
+        ],
+        [
+          "2026-11-08",
+          116.12
+        ],
+        [
+          "2026-11-09",
+          116.12
+        ],
+        [
+          "2026-11-10",
+          116.12
+        ],
+        [
+          "2026-11-12",
+          111.55
+        ],
+        [
+          "2026-11-13",
+          105.67
+        ],
+        [
+          "2026-11-14",
+          111.55
+        ],
+        [
+          "2026-11-15",
+          111.55
+        ],
+        [
+          "2026-11-16",
+          111.55
+        ],
+        [
+          "2026-11-17",
+          111.55
+        ],
+        [
+          "2026-11-18",
+          111.55
+        ],
+        [
+          "2026-11-19",
+          101.4
+        ],
+        [
+          "2026-11-20",
+          101.4
+        ],
+        [
+          "2026-11-21",
+          102.44
+        ],
+        [
+          "2026-11-22",
+          111.55
+        ],
+        [
+          "2026-11-23",
+          111.55
+        ],
+        [
+          "2026-11-24",
+          111.55
+        ],
+        [
+          "2026-11-25",
+          109.5
+        ],
+        [
+          "2026-11-26",
+          97.34
+        ],
+        [
+          "2026-11-27",
+          97.34
+        ],
+        [
+          "2026-11-28",
+          90.16
+        ],
+        [
+          "2026-11-29",
+          90.16
+        ],
+        [
+          "2026-11-30",
+          90.16
+        ],
+        [
+          "2026-12-01",
+          90.16
+        ],
+        [
+          "2026-12-02",
+          106.15
+        ],
+        [
+          "2026-12-03",
+          76.13
+        ],
+        [
+          "2026-12-04",
+          78.42
+        ],
+        [
+          "2026-12-05",
+          72.71
+        ]
+      ],
+      "TicketNetwork": [
+        [
+          "2026-10-23",
+          134.55,
+          1
+        ],
+        [
+          "2026-10-24",
+          134.55,
+          1
+        ],
+        [
+          "2026-10-25",
+          134.55,
+          1
+        ],
+        [
+          "2026-10-26",
+          134.55,
+          1
+        ],
+        [
+          "2026-10-27",
+          134.55,
+          1
+        ],
+        [
+          "2026-10-28",
+          134.55,
+          1
+        ],
+        [
+          "2026-10-29",
+          134.55,
+          1
+        ],
+        [
+          "2026-10-30",
+          134.55,
+          1
+        ],
+        [
+          "2026-10-31",
+          134.55,
+          1
+        ],
+        [
+          "2026-11-01",
+          134.55,
+          1
+        ],
+        [
+          "2026-11-02",
+          134.55,
+          1
+        ],
+        [
+          "2026-11-03",
+          134.55,
+          1
+        ],
+        [
+          "2026-11-04",
+          134.55,
+          1
+        ],
+        [
+          "2026-11-05",
+          134.55,
+          1
+        ],
+        [
+          "2026-11-06",
+          134.55,
+          1
+        ],
+        [
+          "2026-11-07",
+          134.55,
+          1
+        ],
+        [
+          "2026-11-08",
+          134.55,
+          1
+        ],
+        [
+          "2026-11-09",
+          134.55,
+          1
+        ],
+        [
+          "2026-11-10",
+          134.55,
+          1
+        ],
+        [
+          "2026-11-12",
+          134.55,
+          1
+        ],
+        [
+          "2026-11-13",
+          129.95,
+          1
+        ],
+        [
+          "2026-11-14",
+          103.5,
+          1
+        ],
+        [
+          "2026-11-15",
+          103.5,
+          1
+        ],
+        [
+          "2026-11-16",
+          103.5,
+          1
+        ],
+        [
+          "2026-11-17",
+          103.5,
+          1
+        ],
+        [
+          "2026-11-18",
+          103.5
+        ],
+        [
+          "2026-11-19",
+          103.5
+        ],
+        [
+          "2026-11-20",
+          103.5
+        ],
+        [
+          "2026-11-21",
+          103.5
+        ],
+        [
+          "2026-11-22",
+          103.5
+        ],
+        [
+          "2026-11-23",
+          103.5
+        ],
+        [
+          "2026-11-24",
+          103.5
+        ],
+        [
+          "2026-11-25",
+          103.5
+        ],
+        [
+          "2026-11-26",
+          103.5
+        ],
+        [
+          "2026-11-27",
+          97.75
+        ],
+        [
+          "2026-11-28",
+          97.75
+        ],
+        [
+          "2026-11-29",
+          97.75
+        ],
+        [
+          "2026-11-30",
+          97.75
+        ],
+        [
+          "2026-12-01",
+          97.75
+        ],
+        [
+          "2026-12-02",
+          94.3
+        ],
+        [
+          "2026-12-03",
+          73.6
+        ],
+        [
+          "2026-12-04",
+          73.6
+        ],
+        [
+          "2026-12-05",
+          73.6
+        ]
+      ]
+    },
+    "series_notes": "Rows are [date, usd] as TixInfo published them. Some rows carry a third value of 1. TixInfo does not document that flag. The time of day of each daily reading is not published."
+  },
+  "unverified_sources": [
+    {
+      "source": "https://www.ticketdata.com/events/144461909",
+      "status": "HTTP 403 on retrieval"
+    },
+    {
+      "source": "https://seatdata.io/events/st-johns-red-storm-new-york-dec-05-2026/1400018/",
+      "status": "HTTP 403 on retrieval; API needs a paid key"
+    }
+  ]
+}
