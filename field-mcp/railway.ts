@@ -3,19 +3,24 @@ import { MCPServer } from "mcp-use";
 import { registerCitiBikeTools } from "./citibike.js";
 import { registerDelphiTool } from "./delphi.js";
 import { inspectStreetCamera, registerCameraTools } from "./cameras.js";
-import systemMap from "./system-map.html";
+import { createAttendanceHandler, registerAttendanceTool } from "./attendance.js";
+import { systemMap, attendanceAssets } from "./web-assets.generated.js";
 
 const server = new MCPServer({ name: "nyc-field", title: "Kenny", version: "0.1.0" });
 registerCitiBikeTools(server);
 registerDelphiTool(server);
 registerFieldDeskTools(server);
 registerCameraTools(server);
+registerAttendanceTool(server);
+const attendance = createAttendanceHandler({ assets: attendanceAssets });
 
 Bun.serve({
   port: Number(Bun.env.PORT || 8080),
   idleTimeout: 90,
   async fetch(request: Request) {
     const path = new URL(request.url).pathname;
+    const attendanceResponse = await attendance(request);
+    if (attendanceResponse) return attendanceResponse;
     if (path === "/" && (request.method === "GET" || request.method === "HEAD")) {
       return new Response(request.method === "HEAD" ? null : systemMap, {
         headers: { "Content-Type": "text/html; charset=utf-8", "X-Content-Type-Options": "nosniff" },

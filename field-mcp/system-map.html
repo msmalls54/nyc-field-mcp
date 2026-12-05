@@ -30,6 +30,9 @@
     .intro { max-width: 510px; margin: 0; color: var(--muted); font-size: .94rem; }
     .connect { flex: none; padding: 10px 14px; border-radius: 9px; background: var(--green); color: white; font-size: .85rem; font-weight: 800; text-decoration: none; }
     .connect:hover { background: #10563f; }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .attendance-link { color: var(--green); border: 1px solid var(--line); background: white; }
+    .attendance-link:hover { background: var(--mint); }
     .board { overflow: hidden; border: 1px solid #d7e1db; border-radius: 20px; background: rgba(255,255,255,.74); box-shadow: var(--shadow); }
     .diagram-wrap { padding: 14px; }
     svg.arch { display: block; width: 100%; height: auto; overflow: visible; }
@@ -102,7 +105,10 @@
   <header>
     <div><div class="eyebrow">Field research MCP · system architecture</div><h1>Kenny</h1></div>
     <p class="intro">A buyer asks. An AI agent routes through the MCP, checks public context or dispatches a runner, then returns a verifiable result.</p>
-    <a class="connect" href="https://github.com/msmalls54/nyc-field-mcp/blob/main/field-mcp/README.md#connect-your-agent-for-the-live-demo">Connect an agent ↗</a>
+    <nav class="header-actions" aria-label="Kenny navigation">
+      <a class="connect attendance-link" href="/attendance/">Explore attendance</a>
+      <a class="connect" href="https://github.com/msmalls54/nyc-field-mcp/blob/main/field-mcp/README.md#connect-your-agent-for-the-live-demo">Connect an agent ↗</a>
+    </nav>
   </header>
 
   <section class="board" aria-label="Interactive architecture diagram">

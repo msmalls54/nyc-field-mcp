@@ -87,15 +87,38 @@ For a searchable station timeline, set `FIELD_MONGODB_URI` on the evidence-enabl
 
 ## Railway deployment
 
+### Historical attendance explorer
+
+The Railway entry point serves `/attendance/`, its same-origin assets, and `/api/msg-attendance`. The static explorer also works at `/demo/msg-attendance/` when serving the repository with `python3 -m http.server 8080`. UI and API use `demo/msg-attendance/query.js` for identical filtering. The hosted MCP exposes `query_msg_attendance`; the standalone `index.js` server retains its existing tools.
+
+The read-only API accepts these optional parameters. Unknown, repeated or invalid parameters return HTTP 400 with a structured error. Date values are inclusive local dates, not timestamps.
+
+| Parameter | Values / default |
+| --- | --- |
+| `type` | `all` (default), `nba_basketball`, `college_basketball`, `music` |
+| `from`, `to` | Real ISO calendar dates, `YYYY-MM-DD`; a multi-show report matches when its range overlaps the selected dates |
+| `q` | Performance search, up to 200 characters |
+| `view` | `events` (default), `concert_aggregates` |
+| `sort` | `date_desc` (default), `date_asc`, `attendance_desc`, `capacity_desc` |
+| `limit` | 1–200, default 50. MCP: 1–100, default 25 |
+| `offset` | Nonnegative integer, default 0 |
+
+`records` contains one page. `summary` describes all matched records, not just the page, and includes unknown-attendance counts. `links.next` is null at the last page. There is no combined attendance total or average capacity percentage across unlike event types. Nulls stay unknown, real zeros stay zero, and percentages above 100 are preserved. Percentages have a 0–100 scale. The original dataset schema is available at `/attendance/msg_attendance.schema.json`; API pagination and semantics wrap those unchanged source records.
+
+The 5.5 MB dataset is not embedded in the Railway Function, which has a 96 KB source limit. `attendance.js` fetches the commit-pinned public snapshot once per process, verifies its SHA-256, and reuses that snapshot for UI, API and MCP requests. Failed loads can retry and return HTTP 503 rather than a false empty result. Updating the data requires changing both `ATTENDANCE_SOURCE` and `ATTENDANCE_SHA256`. UI assets are bundled, not fetched from a mutable branch.
+
+Run `node --test demo/msg-attendance/query.test.js field-mcp/attendance.test.js` from the repository root before deployment.
+
 The [system map](https://nyc-field-production.up.railway.app/) and the [public MCP endpoint](https://nyc-field-production.up.railway.app/mcp) run on the same Railway Function in the NYC Field MCP project. The public function registers the field desk contact card, MSG event context, NYC camera, Citi Bike and Delphi tools. The private service on the operator’s Mac handles runner requests, evidence writes, payment tools and history.
 
 Build the single-file Railway Function source from this directory. Upload the generated file through Railway’s function source editor or its connector.
 
 ```sh
-npx --yes esbuild@0.27.0 railway.ts --bundle --format=esm --platform=node --target=es2022 --packages=external --alias:mcp-use=mcp-use@2.13.1 --alias:zod=zod@4.6.7 --alias:@techstark/opencv-js=@techstark/opencv-js@4.12.0-release.1 --alias:jpeg-js=jpeg-js@0.4.4 --loader:.html=text --outfile=/tmp/nyc-field-railway.tsx
+node build-web-assets.mjs
+npx --yes esbuild@0.28.0 railway.ts --bundle --minify --format=esm --platform=node --target=es2022 --packages=external --alias:mcp-use=mcp-use@2.13.1 --alias:zod=zod@4.6.7 --alias:@techstark/opencv-js=@techstark/opencv-js@4.12.0-release.1 --alias:jpeg-js=jpeg-js@0.4.4 --loader:.html=text --outfile=/tmp/nyc-field-railway.tsx
 ```
 
-After deployment, check `/health`, then connect an MCP client to `/mcp`, list the tools, and call `find_citibike_stations` with `{"limit":1}`.
+Confirm the bundle is at most 96 KB before uploading. After deployment, check `/health`, `/attendance/` and `/api/msg-attendance?type=music&limit=1`, then connect an MCP client to `/mcp`, list the tools, and call `find_citibike_stations` with `{"limit":1}` and `query_msg_attendance` with `{"type":"nba_basketball","limit":1}`.
 
 ### MSG and Target watch
 

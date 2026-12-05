@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f1">
+  <meta name="description" content="Explore historical Madison Square Garden attendance by date, NBA, college basketball and concerts, with capacity context and source records.">
+  <title>MSG Attendance | Kenny</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="alternate" type="application/json" title="MSG attendance dataset" href="./msg_attendance.json">
+  <link rel="describedby" type="application/schema+json" href="./msg_attendance.schema.json">
+</head>
+<body>
+<a class="skip-link" href="#results">Skip to results</a>
+<div class="shell">
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Kenny home"><span class="brand-mark" aria-hidden="true">k</span>kenny<span class="brand-divider"></span><span class="brand-context">Field research</span></a>
+    <nav aria-label="Resources"><a href="./README.md">Data notes</a><a href="#agent-access">For agents <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow">Historical venue data</div>
+      <h1 id="page-title">Madison Square Garden<br><span>attendance</span></h1>
+      <p class="intro-copy">Explore reported crowds for NBA games, college basketball and live music. Every number keeps its source and capacity context.</p>
+      <div class="dataset-line"><span class="status-dot" aria-hidden="true"></span><span id="dataset-span">Loading historical records</span><span class="dataset-divider" aria-hidden="true">/</span><span id="dataset-cutoff">Current main arena only</span></div>
+    </section>
+
+    <section class="explorer" aria-label="Attendance explorer">
+      <form id="filter-form" class="filters" novalidate>
+        <div class="filter-top">
+          <fieldset class="type-fieldset"><legend>Event type</legend><div class="type-options">
+            <label><input type="radio" name="type" value="all" checked><span>All events</span></label>
+            <label><input type="radio" name="type" value="nba_basketball"><span>NBA</span></label>
+            <label><input type="radio" name="type" value="college_basketball"><span>College basketball</span></label>
+            <label><input type="radio" name="type" value="music"><span>Concerts</span></label>
+          </div></fieldset>
+          <div class="view-control"><label for="view">Report view</label><select name="view" id="view"><option value="events">Individual events &amp; sessions</option><option value="concert_aggregates">Multi-show concert reports</option></select></div>
+        </div>
+        <div class="filter-grid">
+          <div class="field"><label for="from">From date</label><input type="date" id="from" name="from" aria-describedby="filter-error"></div>
+          <div class="field"><label for="to">Through date</label><input type="date" id="to" name="to" aria-describedby="filter-error"></div>
+          <div class="field search-field"><label for="q">Team, artist or event</label><input type="search" id="q" name="q" placeholder="Search the archive" maxlength="180" autocomplete="off"></div>
+          <div class="field"><label for="sort">Sort by</label><select id="sort" name="sort"><option value="date_desc">Newest first</option><option value="date_asc">Oldest first</option><option value="attendance_desc">Highest attendance</option><option value="capacity_desc">Highest capacity %</option></select></div>
+          <div class="filter-actions"><button class="button primary" type="submit">Apply filters</button><button class="reset-button" id="reset" type="button">Reset</button></div>
+        </div>
+        <p id="filter-error" class="inline-error" role="alert" hidden></p>
+      </form>
+      <div class="scope-note" id="scope-note"><span aria-hidden="true">i</span><p>College attendance may cover a ticketed session with several games. Multi-show concert totals have their own view.</p></div>
+
+      <section id="results" class="results" aria-labelledby="results-heading" aria-busy="true" tabindex="-1">
+        <div id="load-state" class="state-panel" role="status"><span class="loader" aria-hidden="true"></span><h2>Loading the archive</h2><p>Retrieving attendance records and their sources.</p></div>
+        <div id="load-error" class="state-panel error-panel" hidden><h2>The archive could not be loaded</h2><p id="load-error-message"></p><button class="button primary" id="retry" type="button">Try again</button></div>
+        <div id="result-content" hidden>
+          <div class="results-top"><div><h2 id="results-heading">Attendance records</h2><p id="results-description" aria-live="polite" aria-atomic="true"></p></div><div class="export-actions"><button id="export-json" class="button secondary" type="button">Download JSON</button><button id="export-csv" class="button secondary" type="button">Download CSV</button></div></div>
+          <dl class="result-metrics" aria-label="Filtered record coverage"><div><dt>Matching records</dt><dd id="metric-total">—</dd></div><div><dt>Attendance reported</dt><dd id="metric-reported">—</dd></div><div><dt>Attendance unknown</dt><dd id="metric-missing">—</dd></div></dl>
+          <div id="empty-state" class="state-panel empty-panel" hidden><div class="empty-symbol" aria-hidden="true">∅</div><h3>No records match these filters</h3><p>Try a wider date range or a different event type. Missing records do not mean an event did not take place.</p><button class="button secondary" id="empty-reset" type="button">Clear filters</button></div>
+          <div id="table-wrap" class="table-wrap"><table id="attendance-table"><caption class="visually-hidden">Filtered Madison Square Garden attendance. Percentages use each record’s documented capacity basis.</caption><thead><tr><th scope="col">Date</th><th scope="col">Performance</th><th scope="col">Type</th><th scope="col" class="numeric">Attendance</th><th scope="col" class="numeric">Capacity %</th><th scope="col">Source</th></tr></thead><tbody id="attendance-rows"></tbody></table></div>
+          <nav class="pagination" id="pagination" aria-label="Results pages"><p id="page-description"></p><div><button class="button secondary" id="previous" type="button">← Previous</button><button class="button secondary" id="next" type="button">Next →</button></div></nav>
+        </div>
+      </section>
+    </section>
+
+    <section class="interpretation" aria-labelledby="interpretation-title"><h2 id="interpretation-title">Read the numbers with their context.</h2><div class="interpretation-grid"><div><h3>Reported, not counted at the door</h3><p>Basketball figures are reported attendance. Music boxscores usually report tickets sold. Unknown values stay unknown; a reported zero remains zero.</p></div><div><h3>Capacity depends on the event</h3><p>Basketball percentages generally use a historical nominal capacity. Concerts use reported configured inventory when available. Ratios above 100% are preserved and flagged.</p></div><div><h3>An archive with gaps</h3><p>Coverage varies by year and event type. Public concert boxscores favor successful shows. This collection is not a complete calendar or a representative crowd sample.</p></div></div></section>
+
+    <section class="agent-access" id="agent-access" aria-labelledby="agent-title"><div><div class="eyebrow">The same evidence, machine readable</div><h2 id="agent-title">Built for your next query.</h2><p>Download the complete filtered result set, including stable IDs, numeric values, provenance and record scope. Sources and unknown values travel with the records.</p></div><div class="agent-links"><a href="./msg_attendance.json">Full JSON dataset <span aria-hidden="true">↗</span></a><a href="./msg_attendance.schema.json">JSON Schema <span aria-hidden="true">↗</span></a><a href="./collection_coverage.json">Coverage &amp; source exceptions <span aria-hidden="true">↗</span></a><a href="./README.md">Ingestion guide <span aria-hidden="true">↗</span></a><a id="api-link" href="/api/msg-attendance" hidden>Filtered JSON API <span aria-hidden="true">↗</span></a></div><details class="agent-semantics"><summary>Data contract and aggregation rules</summary><p><code>attendance_pct_of_capacity</code> uses a 0–100 scale: 100 means 100%. A null numerator or denominator gives a null percentage. Never coerce null to zero or cap ratios at 100%.</p><p><code>records</code> includes games, concerts and admission sessions. <code>aggregate_reports</code> contains combined concert runs; <code>related_game_records</code> and <code>review_records</code> are non-additive. Do not combine these collections into one attendance total or split multi-show figures into invented per-night counts.</p><p>Dates are local ISO dates in America/New_York. In the multi-show view, date filters match a report’s date-range overlap and do not allocate attendance to the selected dates. Filter URLs preserve the view for users and agents.</p></details></section>
+  </main>
+  <footer><span>Kenny / Madison Square Garden attendance</span><span id="footer-version">Public historical records</span></footer>
+</div>
+<noscript><div class="noscript">Enable JavaScript to filter the archive, or download the <a href="./msg_events.csv">event CSV</a> and <a href="./msg_attendance.json">complete JSON dataset</a>.</div></noscript>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
