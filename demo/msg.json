@@ -1,5 +1,157 @@
 {
   "schema_version": 1,
+  "event_context": {
+    "calendar_coverage": "Upcoming listings shown on each venue page. Earlier or unlisted shows can be absent.",
+    "calendar_sources": [
+      "https://www.msg.com/madison-square-garden",
+      "https://www.msg.com/infosys-theater-at-msg"
+    ],
+    "confirmed_theater_overlap": null,
+    "current_box_score": {
+      "id": "401909745",
+      "teams": [
+        "St. John's Red Storm",
+        "Arizona Wildcats"
+      ],
+      "starts_at": "2026-12-05T17:00:00.000Z",
+      "venue": "Madison Square Garden",
+      "reported_attendance": null,
+      "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401909745"
+    },
+    "event": {
+      "id": "3B00654DE5B98143",
+      "title": "Hall of Fame Series NYC: St. John's vs. Arizona",
+      "venue": "Madison Square Garden",
+      "starts_at": "2026-12-05T17:00:00.000Z",
+      "doors_local": "11:00 AM",
+      "timezone": "America/New_York",
+      "source": "https://www.msg.com/events-tickets/st-johns-red-storm-mens-basketball-arizona-wildcats-mens-basketball-college-basketball-at-madison-square-garden-basketball-hall-of-fame-madison-square-garden-december-2026/3B00654DE5B98143",
+      "event_url": "https://www.msg.com/events-tickets/st-johns-red-storm-mens-basketball-arizona-wildcats-mens-basketball-college-basketball-at-madison-square-garden-basketball-hall-of-fame-madison-square-garden-december-2026/3B00654DE5B98143",
+      "sale_status": "offsale",
+      "ticket_url": "https://www.ticketmaster.com/hall-of-fame-new-york-city-new-york-new-york-12-05-2026/event/3B00654DE5B98143",
+      "entrance_map": "https://www.msg.com/madison-square-garden/entrances",
+      "seating_chart": "https://www.msg.com/madison-square-garden/seating/"
+    },
+    "historical_box_scores": [
+      {
+        "id": "401719156",
+        "teams": [
+          "St. John's Red Storm",
+          "UConn Huskies"
+        ],
+        "starts_at": "2025-02-23T17:00:00.000Z",
+        "venue": "Madison Square Garden",
+        "reported_attendance": 19812,
+        "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401719156"
+      },
+      {
+        "id": "401719148",
+        "teams": [
+          "St. John's Red Storm",
+          "Creighton Bluejays"
+        ],
+        "starts_at": "2025-02-16T20:00:00.000Z",
+        "venue": "Madison Square Garden",
+        "reported_attendance": 19812,
+        "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401719148"
+      }
+    ],
+    "latest_ticket_observation": {
+      "event_id": "3B00654DE5B98143",
+      "observed_at": "2026-12-05T19:18:35.450Z",
+      "venue_sale_status": "offsale",
+      "source": "https://www.msg.com/events-tickets/st-johns-red-storm-mens-basketball-arizona-wildcats-mens-basketball-college-basketball-at-madison-square-garden-basketball-hall-of-fame-madison-square-garden-december-2026/3B00654DE5B98143",
+      "ticket_url": "https://www.ticketmaster.com/hall-of-fame-new-york-city-new-york-new-york-12-05-2026/event/3B00654DE5B98143",
+      "ticket_page_http_status": 401,
+      "ticket_page_checked_at": "2026-12-05T19:18:09.291Z",
+      "available_seats": null,
+      "resale_ask": null,
+      "resale_supply": null,
+      "_id": "6b14638b85df5f71f7636a3e"
+    },
+    "observed_at": "2026-12-05T19:18:35.450Z",
+    "published_same_day_listings": [
+      {
+        "id": "3B0064F1B1DF4466",
+        "title": "New York Rangers vs. Colorado Avalanche",
+        "venue": "Madison Square Garden",
+        "starts_at": "2026-12-06T00:00:00.000Z",
+        "sale_status": "onsale",
+        "event_url": "https://www.msg.com/events-tickets/new-york-rangers-colorado-avalanche-madison-square-garden-december-2026/3B0064F1B1DF4466",
+        "source": "https://www.msg.com/madison-square-garden"
+      },
+      {
+        "id": "3B00654DE5B98143",
+        "title": "Hall of Fame Series NYC: St. John's vs. Arizona",
+        "venue": "Madison Square Garden",
+        "starts_at": "2026-12-05T17:00:00.000Z",
+        "doors_local": "11:00 AM",
+        "timezone": "America/New_York",
+        "source": "https://www.msg.com/events-tickets/st-johns-red-storm-mens-basketball-arizona-wildcats-mens-basketball-college-basketball-at-madison-square-garden-basketball-hall-of-fame-madison-square-garden-december-2026/3B00654DE5B98143",
+        "event_url": "https://www.msg.com/events-tickets/st-johns-red-storm-mens-basketball-arizona-wildcats-mens-basketball-college-basketball-at-madison-square-garden-basketball-hall-of-fame-madison-square-garden-december-2026/3B00654DE5B98143",
+        "sale_status": "offsale",
+        "ticket_url": "https://www.ticketmaster.com/hall-of-fame-new-york-city-new-york-new-york-12-05-2026/event/3B00654DE5B98143",
+        "entrance_map": "https://www.msg.com/madison-square-garden/entrances",
+        "seating_chart": "https://www.msg.com/madison-square-garden/seating/"
+      }
+    ],
+    "theater_next_listed": {
+      "id": "3B0065568E6424E4",
+      "title": "Warriors Series IV",
+      "venue": "Infosys Theater at MSG",
+      "starts_at": "2026-12-12T22:45:00.000Z",
+      "sale_status": "onsale",
+      "event_url": "https://www.msg.com/events-tickets/warriors-boxing-professional-boxing-infosys-theater-at-madison-square-garden-december-2026/3B0065568E6424E4",
+      "source": "https://www.msg.com/infosys-theater-at-msg"
+    },
+    "ticket_checkpoints": [
+      {
+        "due_at": "2026-11-28T17:00:00.000Z",
+        "event_id": "3B00654DE5B98143",
+        "lead": "7d",
+        "status": "missed"
+      },
+      {
+        "due_at": "2026-12-04T17:00:00.000Z",
+        "event_id": "3B00654DE5B98143",
+        "lead": "24h",
+        "status": "missed"
+      },
+      {
+        "due_at": "2026-12-05T15:00:00.000Z",
+        "event_id": "3B00654DE5B98143",
+        "lead": "2h",
+        "status": "missed"
+      }
+    ]
+  },
+  "approach_window": {
+    "start": "2026-12-05T19:17:00.000Z",
+    "end_exclusive": "2026-12-05T19:32:00.000Z",
+    "interval_seconds": 60,
+    "intersection": "7 Ave @ 32 St",
+    "source": "https://webcams.nyctmc.org/api/cameras/1e60ade7-c760-48cf-acd9-d9d6cbfa9420/image",
+    "samples": [
+      {
+        "captured_at": null,
+        "height": 240,
+        "photo_sha256": "cf0b98cdac9951af14bb7409a1985b884bdcdb48487b34b5492e275cb147c8b0",
+        "retrieved_at": "2026-12-05T19:17:31.668Z",
+        "slot": "2026-12-05T19:17:00.000Z",
+        "status": "available",
+        "width": 352
+      },
+      {
+        "captured_at": null,
+        "height": 240,
+        "photo_sha256": "753c730934d30ee6005a19d27d6c46d2d3e402531c4c9dd00f87b1257b72bf15",
+        "retrieved_at": "2026-12-05T19:18:00.007Z",
+        "slot": "2026-12-05T19:18:00.000Z",
+        "status": "available",
+        "width": 352
+      }
+    ]
+  },
   "event_id": "401909745",
   "venue": "Madison Square Garden",
   "timezone": "America/New_York",
