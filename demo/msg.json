@@ -3478,7 +3478,8 @@
       "media_kind": "photo",
       "verified_receipt": true,
       "runner_reported_count": null,
-      "interval_seconds": null
+      "interval_seconds": null,
+      "game_phase_at_receipt": "in_game"
     },
     {
       "observed_at": "2026-12-05T18:54:52.710Z",
@@ -3486,7 +3487,8 @@
       "media_kind": "photo",
       "verified_receipt": true,
       "runner_reported_count": null,
-      "interval_seconds": null
+      "interval_seconds": null,
+      "game_phase_at_receipt": "in_game"
     },
     {
       "observed_at": "2026-12-05T18:55:01.812Z",
@@ -3494,7 +3496,8 @@
       "media_kind": "photo",
       "verified_receipt": true,
       "runner_reported_count": null,
-      "interval_seconds": null
+      "interval_seconds": null,
+      "game_phase_at_receipt": "in_game"
     },
     {
       "observed_at": "2026-12-05T18:56:33.785Z",
@@ -3502,7 +3505,8 @@
       "media_kind": "photo",
       "verified_receipt": true,
       "runner_reported_count": null,
-      "interval_seconds": null
+      "interval_seconds": null,
+      "game_phase_at_receipt": "in_game"
     },
     {
       "observed_at": "2026-12-05T18:57:05.088Z",
@@ -3510,7 +3514,8 @@
       "media_kind": "video",
       "verified_receipt": true,
       "runner_reported_count": null,
-      "interval_seconds": null
+      "interval_seconds": null,
+      "game_phase_at_receipt": "in_game"
     },
     {
       "observed_at": "2026-12-05T18:57:16.234Z",
@@ -3518,7 +3523,8 @@
       "media_kind": "video",
       "verified_receipt": true,
       "runner_reported_count": null,
-      "interval_seconds": null
+      "interval_seconds": null,
+      "game_phase_at_receipt": "in_game"
     },
     {
       "observed_at": "2026-12-05T18:59:41.947Z",
@@ -3526,7 +3532,8 @@
       "media_kind": "video",
       "verified_receipt": true,
       "runner_reported_count": null,
-      "interval_seconds": null
+      "interval_seconds": null,
+      "game_phase_at_receipt": "in_game"
     }
   ],
   "target": {
