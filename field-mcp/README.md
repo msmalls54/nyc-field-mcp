@@ -1,5 +1,7 @@
 # NYC Field MCP
 
+This server gives MCP-compatible research agents tools to collect and buy field observations. The public service exposes city cameras, computer vision, station inventory and evidence-market discovery. The private service adds runner requests, evidence history and Stripe sandbox settlement. Neon handles calls, texts and runner media through the operator’s phone worker. [Product and demo](../README.md) · [Runner tools](RUNNER.md) · [Buyer tools](BUYER.md)
+
 From this folder, with Node 22.22.2 or newer, install dependencies and start the public observation tools.
 
 ```sh
@@ -35,7 +37,7 @@ For a searchable station timeline, set `FIELD_MONGODB_URI` on the evidence-enabl
 
 ## Railway deployment
 
-The [system map](https://nyc-field-production.up.railway.app/) and the [public MCP endpoint](https://nyc-field-production.up.railway.app/mcp) run on the same Railway Function in the NYC Field MCP project. The public function imports the Citi Bike and Delphi readers. The private service on the operator’s Mac handles runner messages, evidence writes, and history.
+The [system map](https://nyc-field-production.up.railway.app/) and the [public MCP endpoint](https://nyc-field-production.up.railway.app/mcp) run on the same Railway Function in the NYC Field MCP project. The public function registers the NYC camera, Citi Bike and Delphi tools. The private service on the operator’s Mac handles runner requests, evidence writes, payment tools and history.
 
 Build the single-file Railway Function source from this directory. Upload the generated file through Railway’s function source editor or its connector.
 

@@ -1,6 +1,19 @@
 # NYC Field MCP
 
-The hackathon demo follows Madison Square Garden through a game and its aftermath. The field desk collects NYC DOT camera observations, local business wait estimates, Citi Bike inventory and optional runner observations. The member-facing interface can be built entirely from the JSON feed.
+NYC Field MCP gives a trader’s research agent a way to collect alternative data on demand. When the answer to a question is out on the street, the agent can check a camera or commission an observation from someone on the ground. Neon, the field desk’s phone agent, can call a business for a measurement. The buyer receives evidence with a time and source and can pay for it through Stripe.
+
+| What the agent needs | How the field desk gets it |
+| --- | --- |
+| Eyes on a location | An MCP client can find a nearby NYC DOT camera, inspect its latest image, and run OpenCV to locate people and vehicles in that frame. |
+| An answer from a person | Neon uses the operator’s phone service to call a public business line. A host’s estimate can appear alongside the camera evidence with its own timestamp and source. |
+| A better view | The private MCP queues a task for an opt-in runner. Runners can speak or text with Neon and submit field photos or short videos. Private media stays with the operator. |
+| A purchase receipt | The buyer’s private MCP tool checks the delivered evidence and the runner’s permission to use it before making a Stripe sandbox purchase. The demo also records the amount owed to the runner. [Buyer and runner payment flow](field-mcp/BUYER.md) |
+
+An agent can connect over Streamable HTTP. The public Railway server exposes observation tools. The operator runs the private tools and the phone service. [System map](https://nyc-field-production.up.railway.app/) · [Connect an MCP client](field-mcp/README.md)
+
+### Demo at Madison Square Garden
+
+Did nearby walk-in waits change after the game? Neon asks for a table-for-two estimate before and after. A camera shows how busy the approach looks, and a runner can capture a signed doorway when the camera angle misses it. A trader can inspect each observation and decide how much weight to give it. The interface below reads the demo’s JSON feed.
 
 ## Build the interface
 
