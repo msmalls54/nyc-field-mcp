@@ -3013,7 +3013,32 @@
       "disabled_docks": 2
     }
   ],
-  "runner_receipts": [],
+  "runner_receipts": [
+    {
+      "observed_at": "2026-12-05T18:54:52.710Z",
+      "phase": null,
+      "media_kind": "photo",
+      "verified_receipt": true,
+      "runner_reported_count": null,
+      "interval_seconds": null
+    },
+    {
+      "observed_at": "2026-12-05T18:54:52.710Z",
+      "phase": null,
+      "media_kind": "photo",
+      "verified_receipt": true,
+      "runner_reported_count": null,
+      "interval_seconds": null
+    },
+    {
+      "observed_at": "2026-12-05T18:55:01.812Z",
+      "phase": null,
+      "media_kind": "photo",
+      "verified_receipt": true,
+      "runner_reported_count": null,
+      "interval_seconds": null
+    }
+  ],
   "target": {
     "observed_at": "2026-12-05T18:49:40.543Z",
     "full_frame_counts": {
