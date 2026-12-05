@@ -2,11 +2,34 @@
 
 **Kenny is an alternative-data MCP for traders.** A research desk connects its own agent to Kenny to call businesses, inspect cameras, and commission fieldwork. The desk can ask for a new observation or buy access to a dataset Kenny has already collected.
 
+## How Kenny can earn revenue
+
+A research desk can pay for tool access, a specific field assignment, or the right to use data already collected.
+
+| What the buyer wants | What Kenny would charge for | Example |
+| --- | --- | --- |
+| **Use the hosted MCP** | A desk subscription or metered tool calls. The desk’s agent runs its own research. | Check a street camera each Saturday and compare the observations. |
+| **Commission a new observation** | A quoted fee for a completed assignment. The buyer defines the evidence and deadline. The quote covers collection, including runner compensation when needed. | Request a timestamped clip of one venue entrance before tipoff. |
+| **License existing data** | A one-time historical license or a subscription to updates, within the rights granted by sources and contributors. | License a series of venue wait estimates for game days and comparable Saturdays. |
+
+```mermaid
+flowchart TD
+    Desk["Research desk (buyer)"] --> Kenny["Kenny MCP"]
+    Kenny --> Tools["Use the tools"]
+    Kenny --> Commission["Pay for a new observation"]
+    Kenny --> License["License existing data"]
+    Tools --> Access["Subscription or metered use"]
+    Commission --> Delivery["Fee per completed assignment"]
+    License --> Dataset["Historical license or recurring feed"]
+```
+
+The public demo exposes camera, Citi Bike and Delphi tools. The field desk operates the phone, runner and payment tools through its private MCP connection. [Inspect the public tools](field-mcp/README.md)
+
+## What the agent found at MSG
+
 At the December 5, 2026 Agentic Finance Hack in New York, we asked whether nearby bars quoted longer waits after the St. John’s game at Madison Square Garden. Neon, our phone agent, used AgentPhone and Gemini Hydrogen to ask hosts directly. At 12:58 p.m. ET, The Keg Room reported **no wait for two**. At 2:39 p.m. ET, the same bar quoted **10–15 minutes**. A trader can open the two observations, see the question and compare the answers. [Inspect the MSG evidence](https://github.com/msmalls54/nyc-field-mcp/blob/field-data/demo/msg.json)
 
 We built Kenny for the event’s **Markets & Trading** and **Agentic Payments** tracks. The MSG study demonstrates field collection. In the buyer demo, an agent specified what counted as delivery, checked research permission, and settled the agreed price in Stripe’s sandbox. [Hackathon brief](https://luma.com/financehack) · [Open the system map](https://nyc-field-production.up.railway.app/) · [Connect an MCP client](field-mcp/README.md)
-
-## What the agent found at MSG
 
 Neon called **16 restaurants and bars** during the game. Six hosts quoted no wait for a walk-in party of two. After the final, Neon called seven venues back with the same question. It also followed up with two venue desks. The clearest comparisons came from three places.
 
@@ -24,31 +47,9 @@ The cameras covered a different part of the story. At Seventh Avenue and West 32
 
 *Seventh Avenue at West 32nd Street. NYC DOT frame retrieved December 5 at 2:22 p.m. ET. Each box marks a detection in this still.*
 
-## How Kenny can earn revenue
-
-| What the desk buys | How Kenny can charge | Example |
-| --- | --- | --- |
-| **Access to the hosted MCP** | A subscription for a desk or a usage fee for tool calls | A desk connects its agent and runs its own weekly research across several cities. |
-| **An observation on demand** | A collection fee per completed assignment, with the runner’s compensation included in the quoted price | A buyer commissions a timestamped clip of a specific entrance and defines what the clip must show. |
-| **A dataset license** | A license for a historical dataset or a subscription to recurring updates, subject to the source and contributor permissions for that use | A desk licenses a series of venue wait estimates across game days and comparable Saturdays. |
-
 ## How the research gets bought
 
 The two MSG runners each received a **$5 Stripe sandbox customer-balance credit** and a receipt for their field session. We tested the buyer’s side with a separate **$8 synthetic order** for a Citi Bike station-sign observation. The buyer agent checked the submission against the assignment and verified the runner’s permission for that buyer to use the summary. Stripe then issued the test payment receipt. Replaying the order returned the same receipt. [Buyer walkthrough](field-mcp/BUYER.md)
-
-```mermaid
-flowchart LR
-    T[Trader asks a question] --> M[Kenny MCP]
-    M --> C[Check a camera]
-    M --> V[Call a venue]
-    M --> R[Commission a runner]
-    C --> E[Research evidence with time and source]
-    V --> E
-    R --> E
-    R --> P[Runner credit and receipt]
-    Q[Buyer specifies an observation] --> D[Check delivery and research permission]
-    D --> B[Buyer payment and receipt]
-```
 
 ## How we used the hackathon partners
 
