@@ -59,11 +59,13 @@ At 3:37 p.m. ET, The Keg Room initially said the wait could exceed two hours, th
 
 **Baseline plan.** On Saturday, December 12, 2026, repeat the table-for-two question at the same seven venues at their December 5 call times, label that sample as preceding evening shows at both MSG venues, and repeat on a schedule-cleared Saturday and on later game days to test whether the difference recurs. [Arena calendar](https://msg.com/madison-square-garden) · [Theater event](https://www.msg.com/events-tickets/warriors-boxing-professional-boxing-infosys-theater-at-madison-square-garden-december-2026/3B0065568E6424E4)
 
-The cameras covered a different part of the story. At Seventh Avenue and West 32nd Street, Penn Station and the Garden share a frontage. OpenCV marked people and vehicles in the crosswalk view. Two runners photographed and filmed the area from the sidewalk, submitting **seven field receipts**. MongoDB put those receipts on the same timeline as the frames and calls. [Runner workflow](field-mcp/RUNNER.md) · [Evidence writer](field-mcp/watch-evidence.js)
+At Seventh Avenue and West 32nd Street, Penn Station and the Garden share a frontage. OpenCV marked people and vehicles in the crosswalk view. Two runners photographed and filmed the area from the sidewalk, submitting **seven field receipts**. MongoDB put those receipts on the same timeline as the frames and calls. [Runner workflow](field-mcp/RUNNER.md) · [Evidence writer](field-mcp/watch-evidence.js)
 
 ![OpenCV boxes around pedestrians and vehicles on the Seventh Avenue approach to MSG](demo/msg-seventh-and-32nd.jpg)
 
 *Seventh Avenue at West 32nd Street. NYC DOT frame retrieved December 5 at 2:22 p.m. ET. Each box marks a detection in this still.*
+
+The final field watch archived **638 camera sample records across 29 sweeps**. The last sweep started at 4:16 p.m. ET. Pedestrian detections moved in different directions across the two Eighth Avenue approaches. These counts describe people visible in individual frames. [Field watch recap](https://github.com/msmalls54/nyc-field-mcp/blob/0a63907f32cae4c5eef6dc44ca4a49c918a8f410/demo/msg-watch-recap.md)
 
 ## How the research gets bought
 
