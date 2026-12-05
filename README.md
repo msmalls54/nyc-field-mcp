@@ -6,6 +6,8 @@
 
 The same MCP could later give an agent a satellite view. A proposed SkyFi tool would let a freight analyst request archived imagery of a port and compare two dated scenes. [Satellite example](#beyond-nyc--a-proposed-satellite-connection)
 
+[Open the presentation and try the live MSG camera](https://nyc-field-production.up.railway.app/slides)
+
 ## How Kenny can earn revenue
 
 These illustrative USD prices show what a research desk would buy. The Stripe sandbox transactions below have their own recorded amounts.

@@ -102,7 +102,7 @@ p { margin: 0; }
   <h2 style="max-width: 900px">Markets move on what happens in the street. Most desks can't see it.</h2>
   <div class="grid g3">
     <div class="card"><div class="tag">01 · CALL</div><div class="card-title">Phone businesses</div><p class="soft" style="font-size: 17px">Gemini calls hosts through AgentPhone and records the quoted wait, with a fingerprint of each call.</p></div>
-    <div class="card"><div class="tag">02 · SEE</div><div class="card-title">Read city cameras</div><p class="soft" style="font-size: 17px">NYC DOT frames plus OpenCV detections count pedestrians and vehicles at any corner.</p></div>
+    <div class="card"><div class="tag">02 · SEE</div><div class="card-title">Read city cameras</div><p class="soft" style="font-size: 17px">NYC DOT frames plus OpenCV detections count pedestrians and vehicles visible in individual street frames.</p></div>
     <div class="card"><div class="tag">03 · SEND</div><div class="card-title">Commission runners</div><p class="soft" style="font-size: 17px">Runners film an agreed spot by deadline. Each clip arrives as a timestamped field receipt.</p></div>
   </div>
 </section>
@@ -121,7 +121,7 @@ p { margin: 0; }
   <div style="flex: 1 1 0; display: flex; flex-direction: column; gap: 22px">
     <div class="eyebrow">CASE STUDY · ST. JOHN'S vs. ARIZONA AT MSG</div>
     <h2 style="font-size: 48px">Did nearby bars get busier after the game?</h2>
-    <p class="soft" style="font-size: 18px">Gemini called 16 restaurants and bars during the game and seven back after the final. The Keg Room gave the only numeric postgame wait.</p>
+    <p class="soft" style="font-size: 18px">Gemini called 16 restaurants and bars during the game and seven back after the final. The Keg Room gave the only numeric wait in the first callback round. At 3:37 p.m., staff checked a table and estimated about an hour.</p>
     <p class="muted" style="font-size: 15px; line-height: 1.5">Coverage: 6 of 16 in-game calls, 1 of 7 callbacks. One venue's change, not a demand study.</p>
   </div>
   <div class="grid g2" style="flex: 1 1 0">
@@ -132,9 +132,9 @@ p { margin: 0; }
   </div>
 </section>
 
-<section class="slide" data-title="Live terminal" style="gap: 28px; height: 560px">
+<section class="slide" data-title="Recorded tool replay" style="gap: 28px; height: 560px">
   <div class="cmds" id="cmds">
-    <h2 style="font-size: 34px; line-height: 1.1; margin-bottom: 4px">Try the MCP</h2>
+    <h2 style="font-size: 34px; line-height: 1.1; margin-bottom: 4px">Replay a tool call</h2>
     <p class="muted" style="font-size: 15px; line-height: 1.45; margin-bottom: 6px">Click a tool, or type its name in the terminal and press Enter.</p>
   </div>
   <div class="term">
@@ -148,15 +148,28 @@ p { margin: 0; }
   </div>
 </section>
 
+<section class="slide" data-title="Live MSG camera" style="gap: 48px; align-items:center">
+  <div class="col" style="flex:1; gap:24px">
+    <h2>Ask Kenny for a street view.</h2>
+    <p class="soft">Find an online camera near Madison Square Garden and retrieve its latest still through the public MCP.</p>
+    <button type="button" class="cmd" id="load-camera">Fetch MSG camera frame</button>
+    <p id="camera-status" class="muted" role="status"></p>
+  </div>
+  <div class="card" style="flex:1; min-height:340px; justify-content:center">
+    <img id="camera-frame" hidden alt="Street camera view near Madison Square Garden" style="width:100%;object-fit:contain">
+    <a id="camera-source" hidden target="_blank" rel="noopener">Open NYC DOT source</a>
+  </div>
+</section>
+
 <section class="slide col" data-title="Settlement" style="gap: 32px">
-  <h2 style="max-width: 980px">A second agent checked the terms, then paid.</h2>
+  <h2 style="max-width: 980px">Kenny can license the evidence it collects.</h2>
   <div class="grid g4">
     <div class="card tight" style="gap: 8px"><div class="tag">1 · OFFER</div><p class="soft" style="font-size: 16px">Buyer on Gemini Hydrogen reads the pinned Keg Room offer.</p></div>
     <div class="card tight" style="gap: 8px"><div class="tag">2 · VERIFY</div><p class="soft" style="font-size: 16px">Kenny checks venue, game phase, timestamps, questions and fingerprints.</p></div>
     <div class="card tight" style="gap: 8px"><div class="tag">3 · SETTLE</div><p class="soft" style="font-size: 16px">Stripe confirms $1.00 USD in test mode. A retry returns the same charge.</p></div>
     <div class="card tight" style="gap: 8px"><div class="tag">4 · PAY RUNNERS</div><p class="soft" style="font-size: 16px">Each MSG runner gets a $5 sandbox balance credit for the session.</p></div>
   </div>
-  <div class="muted" style="font-family: var(--mono); font-size: 13px">order bo_ba1347150bee… · delivery sha256 76bc7481bba8… · status paid_test · <a href="../demo/keg-wait-receipt.json">receipt</a></div>
+  <div class="muted" style="font-family: var(--mono); font-size: 13px">order bo_ba1347150bee… · delivery sha256 76bc7481bba8… · status paid_test · <a href="https://github.com/msmalls54/nyc-field-mcp/blob/6b591e8/demo/keg-wait-receipt.json">receipt</a></div>
 </section>
 
 <section class="slide col" data-title="Connect" style="gap: 28px; max-width: 1000px">
@@ -167,7 +180,7 @@ p { margin: 0; }
     <div class="muted" style="margin-top: 8px"># Codex</div>
     <div><b>$</b> codex mcp add kenny --url https://nyc-field-production.up.railway.app/mcp</div>
   </div>
-  <p class="soft" style="font-size: 18px">Streamable HTTP · no sign-in · public camera, Citi Bike, Delphi and MSG research tools. Phone, runner and payment tools stay on the desk's private connection. <a href="../field-mcp/README.md">Setup guide</a></p>
+  <p class="soft" style="font-size: 18px">Streamable HTTP · no sign-in · public camera, Citi Bike, Delphi and MSG research tools. The operator handles runner assignments and payments privately. A proposed SkyFi tool would give the same agent dated satellite views of a port. <a href="https://github.com/msmalls54/nyc-field-mcp/blob/main/field-mcp/README.md#connect-your-agent-for-the-live-demo">Setup guide</a></p>
 </section>
 
 </div>
@@ -304,6 +317,53 @@ function fit() {
 }
 window.addEventListener('resize', fit);
 fit();
+
+// This slide calls the public MCP; the adjacent terminal replays the recorded example.
+async function publicTool(name, args) {
+  const response = await fetch('https://nyc-field-production.up.railway.app/mcp', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }),
+    signal: AbortSignal.timeout(15000)
+  });
+  if (!response.ok) throw new Error('Kenny returned HTTP ' + response.status);
+  const raw = await response.text();
+  const event = raw.split(/\r?\n/).find(line => line.startsWith('data:'));
+  const rpc = JSON.parse(event ? event.slice(5).trim() : raw);
+  if (rpc.error || !rpc.result || rpc.result.isError) throw new Error('Camera tool unavailable');
+  return rpc.result;
+}
+
+$('load-camera').addEventListener('click', async () => {
+  const button = $('load-camera'), frame = $('camera-frame'), source = $('camera-source'), status = $('camera-status');
+  button.disabled = true;
+  frame.hidden = true;
+  source.hidden = true;
+  status.textContent = 'Finding a camera near MSG…';
+  try {
+    const found = await publicTool('find_nyc_cameras', { center: { latitude: 40.7505, longitude: -73.9934 }, limit: 3 });
+    for (const camera of found.structuredContent.cameras) {
+      try {
+        status.textContent = 'Fetching ' + camera.intersection + '…';
+        const result = await publicTool('get_nyc_camera_frame', { camera_id: camera.camera_id });
+        const image = result.content.find(item => item.type === 'image' && item.mimeType === 'image/jpeg');
+        if (!image) continue;
+        frame.src = 'data:image/jpeg;base64,' + image.data;
+        await frame.decode();
+        const info = result.structuredContent;
+        source.href = info.source;
+        frame.hidden = source.hidden = false;
+        status.textContent = info.intersection + ' · retrieved ' + new Date(info.retrieved_at).toLocaleTimeString('en-US', { timeZone: 'America/New_York' }) + ' ET';
+        return;
+      } catch { /* Try the next nearby camera. */ }
+    }
+    throw new Error('No nearby camera returned a frame');
+  } catch {
+    status.textContent = 'Live frame unavailable. Retry or use the recorded tool replay on the previous slide.';
+  } finally {
+    button.disabled = false;
+  }
+});
 
 // Terminal
 const out = $('out');
