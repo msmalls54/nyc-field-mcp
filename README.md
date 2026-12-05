@@ -1,10 +1,10 @@
 # Kenny
 
-**Give a trader an agent that can go check.**
+**Kenny is an alternative-data MCP for traders.** A research desk connects its own agent to Kenny to call businesses, inspect cameras, and commission fieldwork. The desk can ask for a new observation or buy access to a dataset Kenny has already collected.
 
 At the December 5, 2026 Agentic Finance Hack in New York, we asked whether nearby bars quoted longer waits after the St. John’s game at Madison Square Garden. Neon, our phone agent, used AgentPhone and Gemini Hydrogen to ask hosts directly. At 12:58 p.m. ET, The Keg Room reported **no wait for two**. At 2:39 p.m. ET, the same bar quoted **10–15 minutes**. A trader can open the two observations, see the question and compare the answers. [Inspect the MSG evidence](https://github.com/msmalls54/nyc-field-mcp/blob/field-data/demo/msg.json)
 
-Kenny is an alternative-data MCP that gives agents a phone, street cameras and a way to commission a local runner. We built it for the event’s **Markets & Trading** and **Agentic Payments** tracks. An agent can collect fresh evidence for a research question. A buyer can specify what counts as delivery, check research permission and settle the agreed price. [Hackathon brief](https://luma.com/financehack) · [Open the system map](https://nyc-field-production.up.railway.app/) · [Connect an MCP client](field-mcp/README.md)
+We built Kenny for the event’s **Markets & Trading** and **Agentic Payments** tracks. The MSG study demonstrates field collection. In the buyer demo, an agent specified what counted as delivery, checked research permission, and settled the agreed price in Stripe’s sandbox. [Hackathon brief](https://luma.com/financehack) · [Open the system map](https://nyc-field-production.up.railway.app/) · [Connect an MCP client](field-mcp/README.md)
 
 ## What the agent found at MSG
 
@@ -23,6 +23,14 @@ The cameras covered a different part of the story. At Seventh Avenue and West 32
 ![OpenCV boxes around pedestrians and vehicles on the Seventh Avenue approach to MSG](demo/msg-seventh-and-32nd.jpg)
 
 *Seventh Avenue at West 32nd Street. NYC DOT frame retrieved December 5 at 2:22 p.m. ET. Each box marks a detection in this still.*
+
+## How Kenny can earn revenue
+
+| What the desk buys | How Kenny can charge | Example |
+| --- | --- | --- |
+| **Access to the hosted MCP** | A subscription for a desk or a usage fee for tool calls | A desk connects its agent and runs its own weekly research across several cities. |
+| **An observation on demand** | A collection fee per completed assignment, with the runner’s compensation included in the quoted price | A buyer commissions a timestamped clip of a specific entrance and defines what the clip must show. |
+| **A dataset license** | A license for a historical dataset or a subscription to recurring updates, subject to the source and contributor permissions for that use | A desk licenses a series of venue wait estimates across game days and comparable Saturdays. |
 
 ## How the research gets bought
 
